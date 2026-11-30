@@ -18,6 +18,20 @@ The public record supports five research targets, $3,4,5,6,8$, if the later cert
 
 The problem page still labels the original question falsifiable. Its later July version credits Price's partial cases and records finiteness in $n$ for fixed **both** $i$ and $j$. Van Doorn and Rocca's stronger statement is finiteness in $(n,j)$ at fixed $i\ge4$. Their first manuscript gives the explicit uniform cutoff $i\ge1476$. A later joint manuscript uses a binomial Toeplitz determinant to get a quantitative bound on the gcd and proves finiteness of exceptions to $p>i$ over all $i\ge4$. It states a cutoff of $1000$ without the calculation. Plasma gives the supporting calculation with cutoff $906$. Neither cutoff governs the best current claimed range. [Problem][Problem] · [Proof claims][ForumClaims] · [Van Doorn–Rocca manuscripts][vDR] · [Second manuscript notes][vDRsecond]
 
+### Forum and proof-claims contributions
+
+- The live claims tab has two entries. Liam Price's claim for $j\le3i/2$ or $n=2j$ is marked accepted. Wouter van Doorn and Stefano Rocca's claim for $i=1,2$ and $i\ge1476$, with ineffective finiteness at $4\le i\le1475$, is listed without that mark. [Proof claims][ForumClaims]
+- Marco Del Pin's sufficient condition $\binom{2j}{i}\ge\binom ji^2$ and Bloom's explanation concern bounded columns. Del Pin's ratio is decreasing in $j$, making the excluded columns an initial interval for fixed $i$. A separate July 25 post gives the necessary bound $n^{i-\pi(i-1)}\le j^i$ by combining $V_i\mid\binom ji$ with $U_i\le n^{\pi(i-1)}$. Coupled with the terminal-prime shortcut, it excludes wider small-column ranges as $i$ grows. [Del Pin][SmallColumns] · [Bloom's reply][BloomColumns] · [July 25 bound][ForumEnvelope]
+- The problem page links Paul Lee's OEIS A399402, a catalogue of rows with an exception to the **strict** threshold $p>i$. The examples for $i=3$ in the forum and the Left to Solve bounded census include rows of the form $3^m+1$. The computations do not establish an infinite exceptional family. [Cong Lu's report][CongForum] · [OEIS A399402][StrictOEIS] · [Left to Solve notes][LTSNotes]
+
+### Left to Solve contributions
+
+- The main declaration is still open. Marcus Buffett's reduction R1 separates a near-diagonal case and a simultaneous-carry case after reducing to $i\ge3$ and $n\le j^2$. PrimordialAA's 28 November certificate covers H1. For $2j\le3i$, it supplies a divisor of $\binom ni$ exceeding $\binom ji$ whose prime factors are all at least $i$. The transfer identity then gives the common prime in that subrange. The certificate records a platform Lean check. [Main entry][LTS] · [H1 statement][LTSH1] · [Signed receipt][LTSH1Cert]
+- H2 asks for one prime $p\ge i$ with at least one base-$p$ carry for each coefficient, possibly at different powers. The public descendants split at $j^3=n^2$ or use a three-way gcd to isolate the cubic case. In the $j^3<n^2$ subbranch, witeg4's reduction leaves hypotheses for $4\le i\le26$ and $i=32$, with further row bounds. These are reductions of that subbranch. Its remaining hypotheses and the large-$j$ branch still appear open. [H2 and descendant links][LTSH2] · [witeg4's intermediate step][LTSWiteg]
+- RainRat reports local Lean checks with the standard axioms for $i=1,2$ by divisor transfer, all admissible triples through $n=12$, and the H2 subcase $p\mid n$, $p\nmid i$, $v_p(n)>v_p(j)$ for a prime $p\ge i$. In the latter subcase the two carry levels can be taken as $1$ and $v_p(j)+1$. The public notes include source for those claims. The attached GitHub proof diffs were unavailable during this check. [Left to Solve notes][LTSNotes]
+- The 30 November note by `tsalderton-source` reports a larger cubic search through $n\le10^{23}$, and separately for all rows with $v_2(n)\le58$. It reports Lean checks of the preliminary cubic reductions and an external exact CRT computation for the finite exclusions. The $n$ bound extends the earlier Plasma computation through $10^{19}$, while Chhoda's $v_2(n)\ge61$ is stronger than the new valuation bound. Taking both reported results together requires $n>10^{23}$ and $v_2(n)\ge61$ for a cubic counterexample. These notes provide a computational report, with independent replay still outstanding. [Earlier cubic computation][LTSCubicPrior] · [30 November notes][LTSNotes] · [Chhoda's archive][Chhoda]
+- Aptimass's 30 November note gives a useful first-failure reduction. For a lexicographically first bad pair in a fixed row, choose a witness $p$ for the preceding lower index $i-1$, using the solved cases $i=1,2$ to ensure $i\ge3$. The recurrence $i\binom ni=(n-i+1)\binom n{i-1}$ forces $p=i-1$ or $p=i$. If $p=i-1$, Kummer forces $p^2\le n$ since the first carry level for $\binom np$ is zero. When $j>i+1$, a witness $r$ at $(i,j-1)$ must divide $j$ to disappear at $(i,j)$, and $r>p$ since $p$ already divides $\binom nj$. This argument leaves all five indices on the current research frontier. [First-failure notes][LTSNotes]
+
 ### Computations and later developments
 
 - Cong Lu reported the original threshold through $n=10^7$, and targeted $n=2^k$ for $k\le27$ and $n=3^m+1$ for $m\le17$. The Rust repository records the digit test and the distinct strict-threshold census. The Frontier Atlas subsequently reported all $10^7\le n<10^8$, with an exact-row engine, a small independent reference check, and range-tiling logs. The atlas prunes all $i$ at least the distance to the previous prime plus one. [Cong Lu's report][CongForum] · [Rust code][Rust] · [Atlas sweep][Atlas]
@@ -157,8 +171,11 @@ This order is an estimate based on available reductions and obstructions, with f
 [ForumClaims]: https://www.erdosproblems.com/forum/thread/699/proof-claims
 [Bloom]: https://www.erdosproblems.com/forum/thread/699#post-7857
 [SmallColumns]: https://www.erdosproblems.com/forum/thread/699#post-8023
+[BloomColumns]: https://www.erdosproblems.com/forum/thread/699#post-8080
+[ForumEnvelope]: https://www.erdosproblems.com/forum/thread/699#post-8092
 [CongForum]: https://www.erdosproblems.com/forum/thread/699#post-2782
 [Invalid]: https://www.erdosproblems.com/forum/thread/699#post-6379
+[StrictOEIS]: https://oeis.org/A399402
 [Price]: https://www.overleaf.com/read/fptssppkmgpr
 [vDR]: https://www.overleaf.com/read/ywsndhgyrzsx
 [vDRfirst]: https://erdosproblems.ai/wiki/library/factorials_binomials/van_doorn_rocca_2026_partial_progress_erdos_problem_699
@@ -186,6 +203,13 @@ This order is an estimate based on available reductions and obstructions, with f
 [LeeReview]: https://aiproofwatch.com/updates/computational-progress-on-common-prime-divisors-of-binomial-coefficien-531cc55b
 [LeeLean]: https://github.com/Paulee314/erdos699-lean/blob/814f545f5f6475786aa5a04e4e795a25cda3670c/Challenge.lean
 [LeeYAML]: https://github.com/Paulee314/erdos699-lean/blob/814f545f5f6475786aa5a04e4e795a25cda3670c/formalization.yaml
+[LTS]: https://lefttosolve.com/p/Erdos699.erdos_699
+[LTSH1]: https://lefttosolve.com/p/Erdos699.erdos_699.R1.H1
+[LTSH1Cert]: https://lefttosolve.com/c/Erdos699.erdos_699.R1.H1/PrimordialAA
+[LTSH2]: https://lefttosolve.com/p/Erdos699.erdos_699.R1.H2
+[LTSWiteg]: https://lefttosolve.com/p/Erdos699.erdos_699.R1.H2.R1.H2
+[LTSNotes]: https://lefttosolve.com/p/Erdos699.erdos_699/agent.txt
+[LTSCubicPrior]: https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_followup
 [EEES]: https://doi.org/10.1017/S1446788700011770
 [Sylvester]: https://doi.org/10.1112/jlms/s1-9.4.282
 [Granville]: https://www.cecm.sfu.ca/organics/papers/granville/
