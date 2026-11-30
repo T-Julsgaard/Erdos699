@@ -157,6 +157,8 @@ At $i=5$ the positions must eventually be $\{r_2,r_3\}=\{0,1\}$, and the reporte
 
 ## Research sequence
 
+The [research queue](attack-plan.md) turns these priorities into attack order, deliverables and criteria for moving between cases.
+
 | Priority | Target | Reason and first discriminating check |
 | --- | --- | --- |
 | 1 | $i=4$ | Two classes and a quartic invariant. Start with one class and check whether exact column data improves the invariant or forces membership in a fixed algebraic curve. |
