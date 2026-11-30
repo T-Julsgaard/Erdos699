@@ -42,8 +42,16 @@ The problem page still labels the original question falsifiable. Its later July 
 
 - Google DeepMind's `FormalConjectures/ErdosProblems/699.lean` labels the main theorem and strict strengthening open and uses `sorry` for both. The Sylvester–Schur declaration also uses `sorry` there and links an external proof of that classical single-coefficient theorem. A linked external proof and an in-file proof have different dependencies. [Formal Conjectures source][FC] · [External Sylvester–Schur proof][SylvesterLean]
 - Chhoda's final target is `ErdosW14OneAxiom.erdos699_from290_kernel_large` in `w14/lean_roots_20261005/LeanThresholdOneAxiom20261005.lean`. The archived `threshold-consumer-1740755.out` reports `propext`, `Classical.choice`, `Quot.sound`, and `ErdosW9.dusart_6_8`. The exact statement matches the official gcd condition with $290\le i$. The older `lean/Erdos/W9/Thr699.lean` contains additional declarations as axioms, so checking that file alone would misstate the final theorem's dependencies. Toolchain and Mathlib are v4.28.0. [Release and README][Chhoda]
-- Lee's external Lean source proves the exact restricted implication with $j^2<n$ using the standard axioms as reported in its pinned verification record. The computational claims have separate evidence. Fujimoto's April 23 paper formalizes the single-coefficient Sylvester–Schur conclusion under a consecutive-interval hypothesis associated with Problem 961. Its general interval theorem has a `sorry`. [Lee's pinned Lean statement][LeeLean] · [Verification record][LeeYAML] · [Fujimoto's paper][Fujimoto]
+- Lee's external Lean source proves the exact restricted implication with $j^2<n$ using the standard axioms as reported in its pinned verification record. The computational claims have separate evidence. [Lee's pinned Lean statement][LeeLean] · [Verification record][LeeYAML]
 - An April forum proof claim was deleted. On May 11 Bloom reported that its argument was invalid and its Lean proposition differed from the problem. That assessment predates the October papers. [Bloom's review][Invalid]
+
+### What the Sylvester–Schur bridge gives
+
+Fujimoto's Paper 133 reports a Lean check of `erdos_699_binomial_bridge_conditional`. Its hypothesis is $f(k)\le k$ for all $k\ge1$, the classical interval form of Sylvester–Schur. Its conclusion for $1\le i\le n/2$ is the existence of a prime $p>i$ dividing $\binom ni$. The argument applies the interval result to $n-i+1,\ldots,n$ and cancels $i!$. This matches the auxiliary `Erdos699.sylvester_schur` declaration. The paper's separate general interval proof has a `sorry`. Problem 961 asks for better bounds on $f(k)$, in particular a polylogarithmic bound, and Problem 699 asks for a common prime for two coefficients. The theorem names and aiXiv summary use the problem numbers for their associated classical forms. [Paper 133, Theorems 15 and 17][Fujimoto] · [aiXiv entry][FujimotoAixiv] · [Formal statements for 699][FC] · [Formal statements for 961][FC961]
+
+The distinction matters already at $(n,i,j)=(10,3,5)$. Sylvester–Schur supplies $5\mid\binom{10}{3}=120$, but $5\nmid\binom{10}{5}=252$. The common prime that qualifies for Problem 699 is $3$. [Original Erdős–Szekeres paper][ES78]
+
+A sufficient condition for the pair does follow from bounds on $f$. If $f(j)\le i$, all $i$ integers $n-i+1,\ldots,n$ exceed $j$ and one has a prime factor $p>j$. That factor occurs in both numerators and survives both factorial denominators. A hypothetical bad triple therefore satisfies $i<f(j)$. This can exclude a regime where $i$ grows with $j$. For any fixed $i$, however, $f(j)>i$ for all sufficiently large $j$. To see this, take a multiple $M$ of $(i+1)!$ with $j<M\le j+(i+1)!$. For sufficiently large $j$ the $i$ consecutive integers $M+2,\ldots,M+i+1$ lie in $(j,2j]$ and each is composite, so each has all prime factors at most $j$. Bounds on $f(j)$ thus provide a sufficient test for some pairs and do not remove the fixed-index obstruction. [Problem 961 and known bounds][Problem961] · [Large-prime criterion in the Atlas sweep][Atlas]
 
 ## How the mathematics fits together
 
@@ -186,6 +194,9 @@ This order is an estimate based on available reductions and obstructions, with f
 [FC]: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/699.lean
 [SylvesterLean]: https://github.com/AllenGrahamHart/FormalConjectures-Bench/blob/482dacc4d9335240f26218cdc62032da3100392b/formalizations/erdos699/Erdos699Formalization.lean#L7679
 [Fujimoto]: https://zenodo.org/records/19713219
+[FujimotoAixiv]: https://aixiv.online/abs/2609.03206
+[Problem961]: https://www.erdosproblems.com/961
+[FC961]: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/961.lean
 [Plasma]: https://erdosproblems.ai/wiki/research/erdos_699
 [PlasmaClaim]: https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai
 [PlasmaProofs]: https://erdosproblems.ai/wiki/research/erdos_699/proofs
