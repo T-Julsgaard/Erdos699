@@ -2,6 +2,8 @@
 
 Start with the two surviving quartic classes and a common-column calculation that also applies at six and eight. The aim of the first cycle is an effective exclusion of one specified family, or a precise obstruction that tells us which input would have to improve. The same exact representation gives a way to verify a counterexample if one is found. The five-index working frontier is $\{3,4,5,6,8\}$. This uses the later computer-assisted claims for seven and nine, whose full replays remain outstanding. [Phase 1 record](phase-1.md) · [Later proof map][Completed]
 
+See [current progress](progress.md) for the next checkpoint and [the original decision](queue-decision.md) for the rationale behind the order below.
+
 ## What counts as progress
 
 - **A proof step** eliminates a defined residue or valuation branch at all heights, or gives an explicit stopping bound and a viable way to check the residual range. Keep the two obligations visible. Ineffective finiteness establishes a structural result and gives no stopping rule for a search.
