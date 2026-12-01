@@ -1,11 +1,11 @@
 # Current research progress
 
-**At index three, two positive polynomials restrict the two-adic column orders.** Every cubic counterexample satisfies $2^{6v_2(j)}u^3W_0L_0<7n$ and $2^{3v_2(H_1)}\eta^3W_1L_1<16n$. These restrictions apply at all heights and complement the exclusion of twice-square outer allocations through $m=53$. The cubic case remains open when both column products have small orders at two and the allocations grow. [Positive polynomial proofs](cubic-quotients.md#a-positive-polynomial-bounds-the-two-adic-column-order)
+**At index three, two positive polynomials restrict the two-adic column orders.** Every cubic counterexample satisfies $2^{6v_2(j)}u^3W_0L_0<7n$ and $2^{3v_2(H_1)}\eta^3W_1L_1<16n$. A Bézout inequality gives an all-degree obstruction to improving the unshifted $t/h=1/6$ threshold using monomial orders and uniform multiplicities on each row. The open regime allows small orders at two and growing allocations. [Positive polynomials and the all-degree bound](cubic-quotients.md#a-positive-polynomial-bounds-the-two-adic-column-order)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Test whether a higher-degree polynomial with the same five low-label points can push the column slopes past $t/h=1/6$ and $s/h=1/3$. Search in $(n,H)$ and $(n,H_1)$, weighting the middle point by its repeated root in the symmetric variable. Check nonvanishing on the admissible column interval. [Positive polynomial proofs](cubic-quotients.md#a-positive-polynomial-bounds-the-two-adic-column-order)
+2. Use the actual five group sizes before choosing the multiplicities of a polynomial. Start with one large row-one group and one large middle group. Compare the resulting degree gain with (21), and keep the same $j$ in every local factor. The corresponding all-degree obstruction for $s/h=1/3$ remains open. [Unshifted threshold](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree)
 3. Extend the twice-square allocation replay beyond $m=53$. Try the modulus $\Phi_3(2^q)$ on the first progression that resists the two-adic Jacobi argument and has period divisible by three. [Jacobi-symbol method and replay](cubic-quotients.md#replay-for-larger-fixed-allocation-products)
 4. Use the paired column factorizations $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$, on the branch with small lifted mass. Start with $bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$. [Row-one lift and controls](cubic-quotients.md#lifts-on-the-row-at-n-1)
 

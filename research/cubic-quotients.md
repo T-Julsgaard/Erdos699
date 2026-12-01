@@ -158,6 +158,30 @@ $$
 
 For odd $j$, the dyadic relation $j+k=n$ gives one of $j-1,k-1$ order one and the other order $s-1$. Thus (20) constrains odd columns that have a large shifted order. Together (19) and (20) leave the regime where the orders of both products are small.
 
+### The unshifted monomial threshold at every degree
+
+Give $n$ weight six and $j$ weight one, and let $w(F)$ be the minimum weight of a nonzero monomial of a bivariate polynomial $F$. Put $m_{r,s}=\operatorname{mult}_{(r,s)}F$. Then every nonzero $F$ satisfies
+
+$$
+w(F)+3(m_{1,0}+m_{1,1})+
+ 2(m_{2,0}+m_{2,1}+m_{2,2})\le6\deg F.
+\tag{21}
+$$
+
+Use the three curves $j=0$, $n-j=0$ and $Q=0$. The last is irreducible even over $\mathbb C$ because
+
+$$
+4Q=D^4-2nD^2+n(n-2)^2(3n-2)
+$$
+
+is Eisenstein at $n$ over $\mathbb C[n]$. At $(0,0)$ the curve $Q=0$ is smooth, with $n$ of order four in the local parameter $j$, since $\partial Q/\partial n=-2$ there and $Q(0,j)=4j^4$. At the five numbered points the multiplicities of $Q$ are $(2,2,1,2,1)$, in row order. For row one the quadratic terms in $n-1,H$ are $4H^2-2(n-1)H-(n-1)^2$. For the outer row-two points the linear part in $n-2,H$ is $2(n-2)-4H$. At the middle point the alternative expression for $Q$ gives quadratic part $2(n-2)^2-D^2$.
+
+Assume first that none of the three curves divides $F$. The restriction of $F$ to either line has order at least $w(F)/6$ at the origin. On $Q=0$ every monomial $n^a j^b$ has order $4a+b\ge(2/3)(6a+b)$, so the restriction there has order at least $2w(F)/3$. These contributions add to $w(F)$. At the five other points, the ordinary lower bound on local intersection multiplicity is the product of the two curve multiplicities. Summing over the three curves gives the coefficients $3,3,2,2,2$ in (21). Bézout bounds the sum by $6\deg F$.
+
+Each removable factor $j,n-j,Q$ satisfies (21) with equality. The lines have degree one and weight one, and $Q$ has degree four and weight four. Monomial weight and local multiplicities add under products. Factoring these three curves out therefore proves (21) for all $F$.
+
+In particular, degree at most $3d$ and multiplicity at least $d$ at all five points force $w(F)\le6d$. If $t/h\le1/6$, at least one monomial has order at most $dh$ from its powers of $n,j$. Thus the five-point method cannot obtain a strict power saving in this range from the monomial orders alone. This bound also applies when the two rows have different uniform multiplicities, since the total deductions in (21) are six times the sum of those multiplicities. Extra cancellation and unequal multiplicities within a row lie outside this obstruction.
+
 ## Small groups by exact periodic tests
 
 The outer-group equations in the earlier [bounded-group theorem](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md) take the following form. Put $C=C_0,x=k$, or $C=C_2,x=j$. Then

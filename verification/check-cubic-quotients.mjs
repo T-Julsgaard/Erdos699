@@ -237,6 +237,7 @@ function checkPositiveCubicProduct() {
       const K = 2n * H1 + n * (n - 1n);
       const P1 = n * n * H1 * (n - 2n) * K * K;
       assert.equal(Q, n * (n - 2n) * ((n - 1n) ** 2n - H) - H * D * D);
+      assert.equal(4n * Q, D ** 4n - 2n * n * D * D + n * (n - 2n) ** 2n * (3n * n - 2n));
       assert.ok(0n < Q && Q < n * (n - 1n) ** 2n * (n - 2n));
       assert.ok(0n < K && 2n * K < 3n * n * n);
       for (const [parts, label] of [[rowOne, 1], [rowTwo, 2]]) {
