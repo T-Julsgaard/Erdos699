@@ -1,12 +1,11 @@
 # Current research progress
 
-**At index three, small groups are now restricted by an exact periodic sieve.** It gives $C_0\ge11$, and reduces $C_2<11$ or $C_1<23$ to three explicit Pell-type branches on power-of-two rows. Quotient-digit lifts also exclude the branch with $\gcd(n,j)\ge n^{1/5}$ and lifted middle mass at least $C_1/3$. The large-group cubic problem and the three small Pell branches are open. [Cubic proof and replay](cubic-quotients.md)
+**At index three, all three small Pell branches are excluded at every height.** The periodic sieve and the complete integral-point lists of six quartics give $C_0\ge11$, $C_1\ge23$, and $C_2\ge11$. The two Magma routines agreed on the lists. Quotient-digit lifts also exclude the branch with $\gcd(n,j)\ge n^{1/5}$ and lifted middle mass at least $C_1/3$. The large-group cubic problem remains open. [Cubic proof and replay](cubic-quotients.md)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Resolve a specific small-group branch, starting with $C_2=7$. The remaining row is $n=2^h$, $h\equiv4\bmod21$, and $X^2-7Y^2=-6$ with $X=2n-3$, $Y=2j-1>0$, and $Y\equiv3\bmod7$. Retain the sign, the admissible column interval, and the other labels in any integral-point or modular calculation. [Small-group equations](cubic-quotients.md#small-groups-by-exact-periodic-tests)
-3. If the Pell branch provides no uniform input for the large groups, test whether actual quotient digits give a lower bound on $W_1$ in the middle group. The necessary bound $g^4W_0^2W_1<\lambda^3 n/8$ already supplies a discriminating threshold. [Lifted divisibilities](cubic-quotients.md#what-the-actual-quotient-digits-give)
+2. Extend the quotient lift to $n-1$, where each active component can contribute to one of the two products $H$ and $H_1$. Retain the actual side in the aggregate bound $g^4W_0^2W_1<\lambda^3 n/8$, and test first whether the two-adic order of $H_1$ rules out deep digits across the active part of $n-1$. [Lifted divisibilities](cubic-quotients.md#what-the-actual-quotient-digits-give)
 
 The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pairs.md) exclude the two classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. Chhoda's archive already gives stronger bare cofactor constants and also enumerates inverse rows. The [invariant comparison](canonical-blocks.md) identifies precisely what the common-column grouping and higher digits add. The intermediate growing-cofactor branch remains open.
 
@@ -21,6 +20,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [quintic column checker](../verification/check-quintic-columns.mjs) verifies ten explicit products, the integer bounds and 61,582 low-label comparisons. The [quintic power-pair checker](../verification/check-quintic-power-pairs.mjs) tests 6,949,986 exponent pairs per class through $10^{1000}$ and retains no rows in the complete target boxes. [Proof and domains](quintic-columns.md)
 - The [octic frontier replay](../verification/check-eight-frontier.py) checks 948 archived scalar witnesses, the $7/6$ endpoint, and the rank of the selected-overlap jet matrix. The [octic column checker](../verification/check-octic-columns.mjs) checks the explicit carry bounds and 4,739,532 exponent pairs through $h=10^{1000}$. No candidate satisfies the four-cofactor box there. [Replay instructions](octic-classes.md#reproduction-and-bounded-exact-rows)
 - The [cubic checker](../verification/check-cubic-quotients.mjs) validates the periodic tests and the bounded exclusion through $30{,}000{,}000$ under the known dyadic reduction. [Cubic replay](cubic-quotients.md#bounded-replay)
+- The [small cubic group checker](../verification/check-cubic-small-groups.m) compares two Magma integral-point routines on six fixed quartics. The returned points exclude the three surviving periodic branches at all heights after the exponent, sign and column checks. [All-height calculation](cubic-quotients.md#all-height-exclusion-of-the-three-small-branches)
 
 ## Working frontier
 

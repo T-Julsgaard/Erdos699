@@ -77,7 +77,36 @@ The results are
 - $C_2\ge11$ or $C_2=7$. In the latter branch $u=\lambda=\ell=1,\ h\equiv4\bmod21$, and $(2n-3)^2-7(2j-1)^2=-6$.
 - $B\ge23$ or $B=7,15$. Both small branches have $u=\lambda=r=1$. The exponent conditions are $h\equiv4\bmod147$ and $h\equiv5\bmod900$, respectively. The Pell equation is $((B-2)n+3)^2-B(B-2)D^2=4B+1$.
 
-The three Pell branches remain open in this computation. In the two middle cases, $n=16,D=14$ and $n=32,D=30$ give the inadmissible column $j=1$. For $C_2=7$, $n=16,Y=-11$ has the needed residue for $x=j$ but gives $j=-5$. These small algebraic solutions explain why a finite collection of odd-modulus periodic tests of the displayed equations cannot exclude the corresponding exponent classes. A positive admissible solution would also have to satisfy the other groups and the full Lucas conditions.
+The periodic computation leaves these three branches. Each has a small algebraic point in the required exponent class, so the square tests alone keep that residue at every finite period. The integral-point calculation below resolves all three at every height.
+
+## All-height exclusion of the three small branches
+
+The published bounded-group reduction splits the exponent by parity. Here $u=1$, so write $d=1$ for even $h$ and $d=2$ for odd $h$, and set $n=d z^2$, where $z=2^{\lfloor h/2\rfloor}$. For the outer case use $y=2j-1$ and (5). For either middle case use $y=D=n-2j$ and (6). The equations take the form
+
+$$
+a y^2=b d^2 z^4+c d z^2+e.
+$$
+
+The triples of quartic coefficients come directly from $7(2j-1)^2=4n^2-12n+15$ and $B D^2=(B-2)n^2+6n-4$. The three quadratics in $n$ have discriminants $-96,116,244$, respectively. Their constant terms are nonzero, so substitution of $n=d z^2$ gives a nonsingular quartic in each case. [Published parity reduction](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md)
+
+| Branch | $(a,b,c,e)$ | $d$ | Complete list of $(\lvert z\rvert,\lvert y\rvert)$ | Rows $n=d z^2$ |
+| --- | --- | ---: | --- | --- |
+| $C_2=7$ | $(7,4,-12,15)$ | 1 | $(1,1),(4,11)$ | 1, 16 |
+| $C_2=7$ | $(7,4,-12,15)$ | 2 | $(1,1),(2,5)$ | 2, 8 |
+| $B=7$ | $(7,5,6,-4)$ | 1 | $(1,1),(4,14)$ | 1, 16 |
+| $B=7$ | $(7,5,6,-4)$ | 2 | $(1,2)$ | 2 |
+| $B=15$ | $(15,13,6,-4)$ | 1 | $(1,1)$ | 1 |
+| $B=15$ | $(15,13,6,-4)$ | 2 | $(1,2),(4,30)$ | 2, 32 |
+
+Both Magma computations agreed on the complete lists. The first uses `SIntegralLjunggrenPoints` with an empty set of finite primes. The second uses `IntegralQuarticPoints` after multiplying by $a$ and setting $w=ay$: the new equation is $w^2=ab d^2 z^4+ac d z^2+ae$. Its seed at $z=1$ has $w=a$ in the outer case and $w=ad$ in the middle cases. Completeness uses the documented guarantees of the Magma routines. The two calls share the Magma engine. [Magma Handbook](https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html#179)
+
+Apply the exact exponent conditions from the periodic sieve. For $C_2=7$, $h\equiv4\pmod{21}$ leaves $n=16$ and $y=\pm11$. The original label $j\equiv2\pmod7$ requires $y\equiv3\pmod7$, so $y=-11$ and $j=-5$. For $B=7$, $h\equiv4\pmod{147}$ leaves $n=16$, $D=14$. For $B=15$, $h\equiv5\pmod{900}$ leaves $n=32$, $D=30$. Both use $D\ge0$ and give $j=1$. Thus every cubic counterexample satisfies
+
+$$
+\boxed{C_0\ge11,\qquad C_1\ge23,\qquad C_2\ge11.}
+$$
+
+Run `magma verification/check-cubic-small-groups.m` from the repository root or paste the script into the online calculator. The run on Magma V2.30-1 completed all six comparisons and printed the success line in 35.289 seconds of reported Magma time. The enumeration is over all integral points of six fixed curves, with no row-height cutoff. [Replay script](../verification/check-cubic-small-groups.m) · [Magma calculator](https://magma-maths.org/calc/)
 
 ## Bounded replay
 
@@ -85,4 +114,4 @@ Run `node verification/check-cubic-quotients.mjs 30000000` from the repository r
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The next arithmetic step is to resolve the indicated Pell branches beyond this bounded range, or use (2) at the larger groups to force a genuine lower bound on the lifted mass. The present results do not give uniform cubic finiteness.
+All three Pell branches have now been excluded by the all-height integral-point calculation above. The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The next arithmetic step is to use the exact column factorizations with (2) to constrain the lifted mass in this regime.
