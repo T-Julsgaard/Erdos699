@@ -83,4 +83,6 @@ The three Pell branches remain open in this computation. In the two middle cases
 
 Run `node verification/check-cubic-quotients.mjs 30000000` from the repository root. In this height range there are $161$ rows satisfying the known dyadic reduction. The row-one CRT generates $472$ admissible columns, $146$ also pass row zero, and none passes every low label. The checker factors the three short numerator factors, retains active $3$-powers at their full height, compares CRT against direct columns through $n=500$, and checks full Lucas on any low survivor. The individual quotient controls $(n,j,t,p)=(20480,5,0,5)$ and $(32,6,2,5)$ both have $f_p=1$ and give the extra order in the predicted shifted product.
 
-The next arithmetic step is to resolve the indicated Pell branches with $n=2^h$ and the label orientation retained, or use (2) at the larger groups to force a genuine lower bound on the lifted mass. The present results do not give uniform cubic finiteness.
+An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
+
+The next arithmetic step is to resolve the indicated Pell branches beyond this bounded range, or use (2) at the larger groups to force a genuine lower bound on the lifted mass. The present results do not give uniform cubic finiteness.
