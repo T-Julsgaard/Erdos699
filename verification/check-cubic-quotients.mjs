@@ -49,8 +49,33 @@ function digitsPass(n, j, p) {
   return true;
 }
 
+function rowLift(numerator, parts) {
+  let lift = 1n;
+  for (const { p, power } of parts) {
+    let tail = numerator / power - 1;
+    if (tail === 0) continue;
+    while (tail % p === 0) {
+      lift *= BigInt(p);
+      tail /= p;
+    }
+  }
+  return lift;
+}
+
+function rowBound(n, u, parts) {
+  const row = BigInt(n);
+  const cofactor = BigInt(u);
+  const exceptionalThree = [n, n - 1].some((value) => value % 3 === 0 && value % 9 !== 0);
+  const right = (exceptionalThree ? 27n : 1n) * row ** 4n;
+  const left = 128n * (row - 1n) ** 3n * cofactor ** 4n;
+  const mass = rowLift(n, parts[0]) ** 2n * rowLift(n - 1, parts[1]);
+  return { cofactorPass: left <= right, liftPass: left * mass <= right };
+}
+
 function replay(limit) {
   let rows = 0;
+  let cofactorRows = 0;
+  let liftRows = 0;
   let rowOneColumns = 0;
   let firstTwo = 0;
   let allLow = 0;
@@ -59,6 +84,9 @@ function replay(limit) {
       const n = two * u;
       if (n < 8) continue;
       const parts = [0, 1, 2].map((t) => components(n - t));
+      const { cofactorPass, liftPass } = rowBound(n, u, parts);
+      if (cofactorPass) cofactorRows++;
+      if (liftPass) liftRows++;
       const candidates = [...rowOne(n, parts[1])];
       rows++;
       if (n <= 500) {
@@ -78,6 +106,7 @@ function replay(limit) {
     }
   }
   console.log(`Exact cubic replay through ${limit}: ${rows} rows, ${rowOneColumns} row-one columns, ${firstTwo} also row zero, ${allLow} all low labels`);
+  console.log(`Row-only restriction through ${limit}: ${cofactorRows} pass with unit lifted mass, ${liftRows} pass with the actual row-zero and row-one lifts`);
 }
 
 function checkGroupControls() {
@@ -118,6 +147,33 @@ function checkGroupControls() {
     assert.notEqual(shifted % 625, 0);
   }
   console.log("Small middle groups, dyadic period and two quotient-lift controls checked");
+}
+
+function checkRowOneLifts() {
+  for (const [n, p, component, columns] of [
+    [56, 5, 5, [5, 6, 25, 26]],
+    [64, 3, 9, [9, 10, 27, 28]],
+  ]) {
+    assert.ok(components(n - 1).some(({ power }) => power === component));
+    const quotient = (n - 1) / component;
+    assert.equal((quotient - 1) % p, 0);
+    assert.notEqual((quotient - 1) % (p * p), 0);
+    for (const [index, j] of columns.entries()) {
+      assert.equal(j % component, index % 2);
+      assert.ok(digitsPass(n, j, p));
+      const k = n - j;
+      const products = [j * k, (j - 1) * (k - 1)];
+      const liftedSide = [1, 0, 0, 1][index];
+      for (const [side, product] of products.entries()) {
+        const modulus = side === liftedSide ? p * component : component;
+        assert.equal(product % modulus, 0);
+        assert.notEqual(product % (p * modulus), 0);
+      }
+    }
+  }
+  assert.ok(81 * 16 ** 4 < 128 * 15 ** 4);
+  assert.ok(128 * 255 ** 3 > 126 * 256 ** 3);
+  console.log("Eight row-one controls checked across both lift destinations, including active p=3");
 }
 
 const outerPrimes = {
@@ -242,5 +298,6 @@ function checkPeriodicGroups() {
 const limit = Number(process.argv[2] ?? "30000000");
 assert.ok(Number.isInteger(limit) && 64 <= limit && limit <= 1_000_000_000);
 checkGroupControls();
+checkRowOneLifts();
 checkPeriodicGroups();
 replay(limit);

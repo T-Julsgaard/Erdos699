@@ -1,11 +1,11 @@
 # Current research progress
 
-**At index three, all three small Pell branches are excluded at every height.** The periodic sieve and the complete integral-point lists of six quartics give $C_0\ge11$, $C_1\ge23$, and $C_2\ge11$. The two Magma routines agreed on the lists. Quotient-digit lifts also exclude the branch with $\gcd(n,j)\ge n^{1/5}$ and lifted middle mass at least $C_1/3$. The large-group cubic problem remains open. [Cubic proof and replay](cubic-quotients.md)
+**At index three, the three small Pell branches are excluded at every height.** The periodic sieve and the integral-point lists of six quartics give $C_0\ge11$, $C_1\ge23$, and $C_2\ge11$. Lifts on $n-1$ and the small-prime orders strengthen the odd-cofactor condition to $2^h>(14/3)u^3$ for $n\ge256$, with $2^h>126u^3$ when neither $n$ nor $n-1$ has three-adic order one. The large-group cubic problem remains open. [Cubic proof and replay](cubic-quotients.md)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Extend the quotient lift to $n-1$, where each active component can contribute to one of the two products $H$ and $H_1$. Retain the actual side in the aggregate bound $g^4W_0^2W_1<\lambda^3 n/8$, and test first whether the two-adic order of $H_1$ rules out deep digits across the active part of $n-1$. [Lifted divisibilities](cubic-quotients.md#what-the-actual-quotient-digits-give)
+2. Use the paired column factorizations $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$, on the branch with small lifted mass. Start with $s=bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$, and keep the two-adic restrictions on $b,d$. [Row-one lift and controls](cubic-quotients.md#lifts-on-the-row-at-n-1)
 
 The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pairs.md) exclude the two classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. Chhoda's archive already gives stronger bare cofactor constants and also enumerates inverse rows. The [invariant comparison](canonical-blocks.md) identifies precisely what the common-column grouping and higher digits add. The intermediate growing-cofactor branch remains open.
 
@@ -19,7 +19,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [canonical-block checker](../verification/check-canonical-blocks.mjs) checks 694,675 prime valuations including active and inactive $p=i$ cases, 13,456 quartic invariants, and two full-Lucas controls with additional divisibility. [Formulas and controls](canonical-blocks.md)
 - The [quintic column checker](../verification/check-quintic-columns.mjs) verifies ten explicit products, the integer bounds and 61,582 low-label comparisons. The [quintic power-pair checker](../verification/check-quintic-power-pairs.mjs) tests 6,949,986 exponent pairs per class through $10^{1000}$ and retains no rows in the complete target boxes. [Proof and domains](quintic-columns.md)
 - The [octic frontier replay](../verification/check-eight-frontier.py) checks 948 archived scalar witnesses, the $7/6$ endpoint, and the rank of the selected-overlap jet matrix. The [octic column checker](../verification/check-octic-columns.mjs) checks the explicit carry bounds and 4,739,532 exponent pairs through $h=10^{1000}$. No candidate satisfies the four-cofactor box there. [Replay instructions](octic-classes.md#reproduction-and-bounded-exact-rows)
-- The [cubic checker](../verification/check-cubic-quotients.mjs) validates the periodic tests and the bounded exclusion through $30{,}000{,}000$ under the known dyadic reduction. [Cubic replay](cubic-quotients.md#bounded-replay)
+- The [cubic checker](../verification/check-cubic-quotients.mjs) validates the periodic tests and the bounded exclusion through $10^9$ under the known dyadic reduction. The new row-only restriction retains 207 of the 387 tested rows. [Cubic replay](cubic-quotients.md#bounded-replay)
 - The [small cubic group checker](../verification/check-cubic-small-groups.m) compares two Magma integral-point routines on six fixed quartics. The returned points exclude the three surviving periodic branches at all heights after the exponent, sign and column checks. [All-height calculation](cubic-quotients.md#all-height-exclusion-of-the-three-small-branches)
 
 ## Working frontier

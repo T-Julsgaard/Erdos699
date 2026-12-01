@@ -34,6 +34,54 @@ The lower bound for $B$ follows from $A=M/B$ in the first condition, since $2(n-
 
 In particular there is no bad pair with $g\ge n^{1/5}$ and $W_1\ge B/3$. Under these hypotheses (2) gives $g^6W_0^3<3\lambda^4 n/8$, hence $n<(243/8)^5<30{,}000{,}000$. The bounded replay below covers that range under the known cubic reduction. One sufficient condition for $W_1\ge B/3$ is $N\equiv1\bmod p^e$ at every active component of the middle group. The factor three allows for its possibly inactive component. This excludes a specified mix of a large actual column gcd and deep low quotient digits. It leaves branches with small $g$ or small $W_1$.
 
+## Lifts on the row at $n-1$
+
+For each active $p^e\Vert n-1$, put $N=(n-1)/p^e$ and $f_p=v_p(N-1)$. Write $j=p^e a+r$ and $k=p^e b+1-r$, where $r\in\{0,1\}$. Then $a+b=N$, with no carries in base $p$. If $f_p>0$, the low $f_p$ digits of $N$ represent one. Thus one of $a,b$ is zero modulo $p^{f_p}$, and the other is one modulo $p^{f_p}$. When $r=0$, a lift in $a$ increases the order of $H$, while a lift in $b$ increases the order of $H_1$. When $r=1$, the assignments reverse. Each active component contributes its full $p^e$ to both products before the lift. The range of $j,k$ gives $a,b>0$, so $N>1$.
+
+Let $L_0,L_1$ be the products of the additional powers $p^{f_p}$ assigned to $H,H_1$, respectively, and write $L=L_0L_1$. Unlike the split, $L$ depends only on the row. Assign no lift at an inactive three. With $T=2^{v_2(H_1)}$, the strengthened divisibilities are
+
+$$
+g^2 Q_1 A W_0L_0\mid H,\qquad T Q_1 B^2 W_1 L_1\mid H_1.
+$$
+
+The new odd powers extend the corresponding prime powers of $Q_1$. Their prime support is disjoint from $n(n-2)$, and $T$ is coprime to all the other factors in the second product. Use the first divisibility twice and the second once as in (2) to get
+
+$$
+g^4 T W_0^2 W_1 L L_0\le \frac{\lambda^3 n^4}{16(n-1)^3}.
+\tag{7}
+$$
+
+If $j$ is even, $g\ge2$. If $j$ is odd, the dyadic reduction gives $n\equiv0\pmod8$, since $h=2$ would give only $n=4$. Hence $H_1\equiv1-j^2\equiv0\pmod8$. Thus $g^4T\ge8$ in either case. Let $\mu=3$ if $v_3(n-1)=1$ and $\mu=1$ otherwise, and let $R=(n-1)/\mu$ be the active part of $n-1$. Then
+
+$$
+\frac{L}{R}
+\le \frac{\lambda^3\mu}{128 W_0^2 W_1 L_0}
+       \left(\frac{n}{n-1}\right)^4
+<1.
+\tag{8}
+$$
+
+For the strict inequality use $\lambda^3\mu\le81$ and $81\cdot16^4<128\cdot15^4$. The bounded replay has already covered $n<16$. In particular every cubic counterexample has an active $p^e\Vert n-1$ with $(n-1)/p^e\not\equiv1\pmod{p^e}$. The stronger test (7) can reject a row using $L$ and the admissible gcd before tracking the side of each lift. The proof leaves rows with insufficient lifted mass, including the case $L=1$.
+
+### Stronger restriction on the odd cofactor
+
+Let $\eta=3$ if $v_3(n)=1$ and $3\nmid j$, and $\eta=1$ otherwise. The active row-zero labels imply $u/\eta\mid g$. In the exceptional case $\eta=3$, $n\equiv0\pmod3$ also implies $H_1\equiv 1-j^2\equiv0\pmod3$. This factor is coprime to $T Q_1 B^2 W_1 L_1$, so $\eta$ can be inserted in the second divisibility before taking products. With $w=2^{v_2(g)}$, we now have $w^4T\ge8$ and $g\ge wu/\eta$. It follows that
+
+$$
+u^4 W_0^2 W_1 L L_0
+ \le \frac{(\lambda\eta)^3 n^4}{128(n-1)^3}.
+\tag{9}
+$$
+
+Define $\nu=3$ if either $v_3(n)=1$ or $v_3(n-1)=1$, and $\nu=1$ otherwise. The two events occur on disjoint rows, and $\lambda\eta\le\nu$. Both $W_0$ and $L$ depend only on $n$. Therefore one can reject a row before constructing any column whenever
+
+$$
+128(n-1)^3 u^4 W_0^2 L>\nu^3 n^4.
+\tag{10}
+$$
+
+In particular (9) implies $2^h>(14/3)u^3$ for $n\ge256$, using $128\cdot255^3>126\cdot256^3$. For $\nu=1$ the same comparison gives $2^h>126u^3$ at $n\ge256$. Smaller rows are covered by the bounded replay. The starting dyadic reduction gives $2^h>3u^3$.
+
 ## Small groups by exact periodic tests
 
 The outer-group equations in the earlier [bounded-group theorem](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md) take the following form. Put $C=C_0,x=k$, or $C=C_2,x=j$. Then
@@ -87,7 +135,7 @@ $$
 a y^2=b d^2 z^4+c d z^2+e.
 $$
 
-The triples of quartic coefficients come directly from $7(2j-1)^2=4n^2-12n+15$ and $B D^2=(B-2)n^2+6n-4$. The three quadratics in $n$ have discriminants $-96,116,244$, respectively. Their constant terms are nonzero, so substitution of $n=d z^2$ gives a nonsingular quartic in each case. [Published parity reduction](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md)
+The coefficients come directly from $7(2j-1)^2=4n^2-12n+15$ and $B D^2=(B-2)n^2+6n-4$. The three quadratics in $n$ have discriminants $-96,116,244$, respectively. Their constant terms are nonzero, so substitution of $n=d z^2$ gives a nonsingular quartic in each case. [Published parity reduction](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md)
 
 | Branch | $(a,b,c,e)$ | $d$ | Complete list of $(\lvert z\rvert,\lvert y\rvert)$ | Rows $n=d z^2$ |
 | --- | --- | ---: | --- | --- |
@@ -112,6 +160,10 @@ Run `magma verification/check-cubic-small-groups.m` from the repository root or 
 
 Run `node verification/check-cubic-quotients.mjs 30000000` from the repository root. In this height range there are $161$ rows satisfying the known dyadic reduction. The row-one CRT generates $472$ admissible columns, $146$ also pass row zero, and none passes every low label. The checker factors the three short numerator factors, retains active $3$-powers at their full height, compares CRT against direct columns through $n=500$, and checks full Lucas on any low survivor. The individual quotient controls $(n,j,t,p)=(20480,5,0,5)$ and $(32,6,2,5)$ both have $f_p=1$ and give the extra order in the predicted shifted product.
 
+On row one, the four columns $j=5,6,25,26$ at $n=56$ test both destinations of the lift at each low label for $p=5$. The columns $j=9,10,27,28$ at $n=64$ repeat this at the active endpoint $p=3$, where the full component is $3^2$.
+
+The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ when $W_0^2L$ is set to one and 85 with its actual value. Running the same command with argument $1000000000$ tests 387 rows, with 1,470 row-one columns and 240 that also pass row zero. No column passes every low label. Inequality (10) retains 238 rows with unit lifted mass and 207 with the actual mass. The statistic assigns a unit factor at a component whose quotient is one, since that component already rules out a bad column by its size. The CRT replay still checks all rows in the original dyadic range.
+
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-All three Pell branches have now been excluded by the all-height integral-point calculation above. The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The next arithmetic step is to use the exact column factorizations with (2) to constrain the lifted mass in this regime.
+The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. The remaining analytic gap is to extract information when the quotient lifts are small. Test common-column constraints in the factorization $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$. This keeps the actual factors on each side of the row-one split.
