@@ -483,13 +483,38 @@ For each fixed $m$ the verifier exhausts odd $v,t$, signs and factor splits, usi
 
 When a finite sieve leaves a nonempty residue set, take its least residue $d_0$ and replace the period by the gcd of the period and all differences from $d_0$. This gives one containing progression. If $d\ne d_0$, use the same odd divisors of the containing period and the same moduli $N=2^{2^r e}+1$ with $r=v_2(d-d_0)$. Now use the full integer right-hand side of (16) at $Z=-\epsilon v2^{d_0}$ as the constant $c$. The check uses the order of two modulo $\operatorname{rad}(c)$. At every state it requires $\gcd(N,c)=1$ and Jacobi symbol $-1$ for $N$ over the squarefree part of $c$. The coprimality check retains primes occurring to even order in $c$, since discarding them from both tests could admit an invalid witness. Because $N\equiv1\pmod4$, reciprocity gives $(c/N)=-1$ and hence a contradiction. When the check succeeds only the small row $n=2(v2^{d_0})^2$ remains. [General verifier](../verification/check-cubic-outer-allocations.mjs)
 
-Run `node verification/check-cubic-outer-allocations.mjs` from the repository root. Across the odd products $7\le m\le53$, the starting congruences retain 3,052 parameter choices. The square tests exclude 3,001. The Jacobi checks reduce the other 51 to explicit rows with $n\le5408$. The omitted case $X\le m+1$ already has $n\le5832$ throughout the tested range. The bounded cubic replay covers both sets of rows under the original dyadic reduction. Together with the smaller products, this proves at every height
+Run `node verification/check-cubic-outer-allocations.mjs` from the repository root. Across the odd products $7\le m\le97$, the starting congruences retain 11,016 parameter choices. The square tests exclude 10,920. The Jacobi checks reduce the other 96 to explicit rows with $n\le18432$. The omitted case $X\le m+1$ already has $n\le19208$ throughout the tested range. The bounded cubic replay covers both sets of rows under the original dyadic reduction. Together with the smaller products, this proves at every height
 
 $$
-\boxed{m\ge\max(55,2\sqrt u+1)}
+\boxed{m\ge\max(99,2\sqrt u+1)}
 $$
 
 for either orientation of either outer group on any twice-square counterexample. This calculation has a cutoff on the allocation product $m$ and has no cutoff on the row height. [Cubic bounded replay](#bounded-replay)
+
+### A reciprocity test for an odd factor of the exponent gap
+
+Suppose the finite sieve puts $d$ in $d_0\bmod P$, with $3\mid P$. Set $Z_0=\epsilon v2^{d_0}$ and write the right side of (16) as $\sum_{i=0}^4 c_i Z^i$. For $d>d_0$ put $r=v_3(d-d_0)$ and choose an integer $e$ dividing the part of $P$ coprime to three. Set $T=2^{3^r e}$ and $N=T^2+T+1$. Then $2^d\equiv 2^{d_0}T^k\pmod N$ for $k=(d-d_0)/(3^r e)$, with $k\equiv1$ or $2\pmod3$. Because $T^2+T+1\equiv0$, the quartic right side reduces to $AT+B$ in the first case and $-AT+B-A$ in the second, where
+
+$$
+A=c_4Z_0^4-c_2Z_0^2+c_1Z_0,\qquad
+B=c_3Z_0^3-c_2Z_0^2+c_0 .
+$$
+
+Here $A$ is divisible by four and $B$ is odd. Write $g=\gcd(A,B)>0$, $a=A/g$, $b=B/g$, and $J=a^2-ab+b^2\equiv1\pmod4$. For $L=aT+b$ use
+
+$$
+a^2N=L^2+(a-2b)L+J.
+$$
+
+Since $\gcd(a,L)=1$ and $N\equiv J\equiv1\pmod4$, quadratic reciprocity gives
+
+$$
+\left(\frac{AT+B}{N}\right)=
+\left(\frac{N}{g}\right)\left(\frac{aT+b}{J}\right).
+\tag{26}
+$$
+
+If $L<0$, its sign contributes one because both $N$ and $J$ are one modulo four. If $|L|=1$, the identity follows directly. The second quartic remainder gives the same formula with $(a,b)$ replaced by $(-a,b-a)$, which preserves $J$. Thus both tests depend only on $T$ modulo the fixed $gJ$. One can check witnesses for each residue of $(d-d_0)/3^r\bmod3$ and each state of the finite orbit of $3^r$ modulo the order of two at $\operatorname{rad}(gJ)$. This gives a possible certificate for $d=d_0$ without enumerating the two-adic orbit. The same checker verifies both forms of (26) for multiples of four $A$ from $-40$ through $40$, odd $B$ from $-39$ through $39$, and $2\le q\le10$, giving 15,120 comparisons. The use of (26) to exclude an additional allocation product remains open.
 
 ## Bounded replay
 
@@ -505,4 +530,6 @@ The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ whe
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The open cubic regime allows all allocation products and quartic coefficients to grow, and permits small orders at two in both $H$ and $H_1$. For the next polynomial test, use separate weights at the origin and the five low-label points to check whether the slopes $t/h=1/6$ and $s/h=1/3$ are a barrier at higher degrees. For a test beyond the fixed-factor calculation, try $\Phi_3(2^q)$ if a containing progression fails the two-adic Jacobi check. The quartic remainder is then linear in $2^q$.
+The open cubic regime allows growing allocation products, growing gaps in (24) and (25), and small orders at two. In the first allocation experiment beyond the replayed range, the capped check at $(m,v,t,\epsilon,a,b)=(99,49,197,-1,1,99)$ leaves the containing progression $d\equiv1\bmod23094720000$. Its reflected constant is $3^4\cdot11^2\cdot19\cdot76876523=14315869236537$. The full modular orbit has 38,064,972 states. The orders of two at all four primes have two-adic order one, so $2^{2^r e}+1$ is coprime to this constant for all $r\ge9$ and odd $e$.
+
+A separate exact probe checked the bases at the two primes occurring to odd multiplicity in the constant, $19$ and $76876523$. Start both at $2^{512}$ modulo their prime and square both on each step. For each state test the 90 positive divisors $e$ of $45106875=23094720000/2^9$ by comparing the quadratic characters of one plus the two bases raised to $e$. A bit array of square residues at the larger prime makes the cycle practical. The pair returns after 19,032,486 states, and every state had a divisor with opposite characters. This probe has not yet been integrated into the repository verifier. The checked repository range remains $m\le97$.

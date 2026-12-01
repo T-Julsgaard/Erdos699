@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { gcd, inverse, jacobi, mod, orderOfTwo, powerMod } from "./exact-modular.mjs";
 
-const maximumFactorProduct = 53;
+const maximumFactorProduct = 97;
 const primeLimit = 100_000;
 const maximumPeriod = 100_000_000_000;
 const maximumResidues = 40_000;
@@ -177,6 +177,28 @@ function* parameters(m) {
   }
 }
 
+function checkThirdRootReciprocity() {
+  let comparisons = 0;
+  for (let A = -40; A <= 40; A += 4) {
+    for (let B = -39; B <= 39; B += 2) {
+      const common = gcd(Math.abs(A), Math.abs(B));
+      const a = A / common;
+      const b = B / common;
+      const norm = a * a - a * b + b * b;
+      for (let q = 2; q <= 10; q++) {
+        const T = 2 ** q;
+        const N = T * T + T + 1;
+        const factor = jacobi(N, common);
+        assert.ok(jacobi(A * T + B, N) === factor * jacobi(a * T + b, norm));
+        assert.ok(jacobi(-A * T + B - A, N) === factor * jacobi(-a * T + b - a, norm));
+        comparisons += 2;
+      }
+    }
+  }
+  console.log(`Third-root reciprocity checked on ${comparisons} signed examples`);
+}
+
+checkThirdRootReciprocity();
 const primeData = primePeriods();
 let initialBranches = 0;
 let periodicExclusions = 0;
