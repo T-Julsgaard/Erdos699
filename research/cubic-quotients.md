@@ -82,6 +82,82 @@ $$
 
 In particular (9) implies $2^h>(14/3)u^3$ for $n\ge256$, using $128\cdot255^3>126\cdot256^3$. For $\nu=1$ the same comparison gives $2^h>126u^3$ at $n\ge256$. Smaller rows are covered by the bounded replay. The starting dyadic reduction gives $2^h>3u^3$.
 
+## A positive polynomial bounds the two-adic column order
+
+Set $t=v_2(j)=v_2(k)<h$, using the cubic dyadic reduction, and keep $v=u/\eta$ from the odd-cofactor argument. Thus $v$ is the odd mass of $n$ that divides both column coordinates, including a single three when it divides $j$. Consider
+
+$$
+Q=4H^2-2n(n-1)H+n(n-1)^2(n-2),\qquad
+P=n^2H(n-2)Q .
+$$
+
+This degree-nine expression vanishes to order three at all five low-label points on rows one and two. The divisibility can also be read from the groups. First $Q_1^2\mid Q$, since $Q_1\mid H,n-1$. Then $A\mid Q$ because $A\mid H,n-2$. For the middle label, use the identity
+
+$$
+Q=n(n-2)\big((n-1)^2-H\big)-HD^2.
+$$
+
+Here $B\mid n-2,D$, and $(n-1)^2-H\equiv0\pmod B$. Hence $B^2\mid Q$. The factors $H$ and $n-2$ now supply the additional powers needed for $Q_1^3M^3\mid P$. The same product retains $L_0$ in $H$. At odd primes of $n$, $n^2$ supplies $u^2$, $H$ supplies $v^2W_0$, and $Q$ supplies $v$ since $v\mid n$ and $v^2\mid H$. Together the odd divisor is
+
+$$
+Q_1^3M^3 u^2v^3 W_0L_0\mid P.
+$$
+
+The discriminant of $Q$ as a quadratic in $H$ is $4n(n-1)^2(8-3n)<0$. Also $2H<n(n-1)$, so $0<Q<n(n-1)^2(n-2)$. With $H\le n^2/4$ this gives
+
+$$
+0<\frac{P}{Q_1^3M^3}<\frac{2\lambda^3 n^5}{(n-1)(n-2)}.
+\tag{18}
+$$
+
+The three displayed terms of $Q$ have two-adic orders $4t+2$, $h+2t+1$ and $h+1$. If $4t+2\ge h+1$, then $P$ has order at least $3h+2t+2$. Comparing the resulting divisor with (18) yields
+
+$$
+2^{2t+2}\frac{v^3}{u}W_0L_0
+<2\lambda^3\frac{n^2}{(n-1)(n-2)}<108.
+$$
+
+The bounded replay and $3u^3<2^h$ allow $h\ge16$, so in this branch $t\ge4$. Since $v^3/u\ge1/3$, the left-hand side is at least $1024/3$, a contradiction.
+
+Thus $4t+2<h+1$. The first term has strictly smallest two-adic order, giving $v_2(P)=2h+6t+3$. Substituting in (18) proves
+
+$$
+\boxed{\;
+2^{6t}u^2 W_0L_0
+< \frac{(\lambda\eta)^3}{4}
+  \frac{n^2}{(n-1)(n-2)}\,2^h .
+\;}
+\tag{19}
+$$
+
+In particular $2^{6t}u^3 W_0 L_0<7n$ for $n\ge256$, because $\lambda\eta\le3$ and $27\cdot256^2<28\cdot255\cdot254$. If $\nu=1$, the right-hand side strengthens to $n/3$ after multiplying by $u$.
+
+The corresponding product for the shifted columns is
+
+$$
+P_1=n^2 H_1(n-2)K^2,\qquad K=2H_1+n(n-1).
+$$
+
+Now $Q_1\mid H_1,K$, and $A\mid K$ because $n\equiv2$ and $H_1\equiv-1\pmod A$. The middle group supplies $B^2W_1\mid H_1$, along with $B\mid n-2$. The row-one lifts in $H_1$ supply $L_1$. Also $\eta=3$ implies $3\mid H_1,K$, adding $\eta^3$ independently of the odd $u^2$ in $n^2$. Therefore
+
+$$
+Q_1^3M^3 u^2\eta^3 W_1 L_1\mid P_1,\qquad
+0<\frac{P_1}{Q_1^3M^3}<\frac{9\lambda^3 n^6}{2(n-1)^3}.
+$$
+
+The bound uses $H_1\le(n-2)^2/4$ and $K<3n^2/2$. Let $s=v_2(H_1)$. If $s+1\ge h$, then $v_2(K)\ge h$ and hence $v_2(P_1)\ge4h+s+1$. The last display would give $2^{h+s+1}/u<243$, whereas $u<2^{h/3}$ and $h\ge16$ give $2^{h+s+1}/u>2^{5h/3}$. Thus $s+1<h$. The exact order is now $v_2(P_1)=2h+3s+3$, so
+
+$$
+\boxed{\;
+2^{3s}\eta^3 W_1L_1
+<\frac{9\lambda^3}{16}\left(\frac{n}{n-1}\right)^3 n
+<16 n .
+\;}
+\tag{20}
+$$
+
+For odd $j$, the dyadic relation $j+k=n$ gives one of $j-1,k-1$ order one and the other order $s-1$. Thus (20) constrains odd columns that have a large shifted order. Together (19) and (20) leave the regime where the orders of both products are small.
+
 ## Small groups by exact periodic tests
 
 The outer-group equations in the earlier [bounded-group theorem](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md) take the following form. Put $C=C_0,x=k$, or $C=C_2,x=j$. Then
@@ -334,8 +410,10 @@ On row one, the four columns $j=5,6,25,26$ at $n=56$ test both destinations of t
 
 The same checker tests (11) and (12) in both orientations on three square-row columns, including $(n,j,u)=(147456,33705,9)$. It also checks the two divisibilities behind (14) with $(X,B,s)=(16,5,2)$ and $(56,3,116)$, one on each side of the factor split.
 
+For (19) and (20), the checker evaluates both positive products on all 1,984 columns $4\le j<n/2$ of the multiples of eight from $16$ through $256$. It checks the required cubes of row-one and row-two components whenever the corresponding local label holds, including an inactive single three on row two. It verifies 2,252 exact orders and 1,561 lower bounds at two across the two products.
+
 The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ when $W_0^2L$ is set to one and 85 with its actual value. Running the same command with argument $1000000000$ tests 387 rows, with 1,470 row-one columns and 240 that also pass row zero. No column passes every low label. Inequality (10) retains 238 rows with unit lifted mass and 207 with the actual mass. The statistic assigns a unit factor at a component whose quotient is one, since that component already rules out a bad column by its size. The CRT replay still checks all rows in the original dyadic range.
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The open cubic regime allows all allocation products and the quartic coefficients to grow. The general low-lift regime still calls for a bound that works for growing $m$ or nonsquare odd cofactors. For a test beyond the fixed-factor calculation, try a congruence with an odd-prime root of unity if a containing progression fails the two-adic Jacobi check. Start with $\Phi_3(2^q)$, where the quartic remainder is linear in $2^q$.
+The open cubic regime allows all allocation products and quartic coefficients to grow, and permits small orders at two in both $H$ and $H_1$. For the next polynomial test, use separate weights at the origin and the five low-label points to check whether the slopes $t/h=1/6$ and $s/h=1/3$ are a barrier at higher degrees. For a test beyond the fixed-factor calculation, try $\Phi_3(2^q)$ if a containing progression fails the two-adic Jacobi check. The quartic remainder is then linear in $2^q$.

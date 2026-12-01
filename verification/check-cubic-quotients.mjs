@@ -206,6 +206,76 @@ function checkSquareSplits() {
   console.log("Square-row remainders and twice-square middle split checked on signed controls");
 }
 
+function twoOrder(value) {
+  let order = 0;
+  while (value % 2n === 0n) {
+    value /= 2n;
+    order++;
+  }
+  return order;
+}
+
+function checkPositiveCubicProduct() {
+  let columns = 0;
+  let lowOrder = 0;
+  let highOrder = 0;
+  let lowShifted = 0;
+  let highShifted = 0;
+  for (let row = 16; row <= 256; row += 8) {
+    const n = BigInt(row);
+    const h = twoOrder(n);
+    const rowOne = components(row - 1);
+    const rowTwo = components(row - 2);
+    if ((row - 2) % 3 === 0 && (row - 2) % 9 !== 0) rowTwo.push({ p: 3, power: 3 });
+    for (let column = 4; 2 * column < row; column++) {
+      const j = BigInt(column);
+      const H = j * (n - j);
+      const H1 = (j - 1n) * (n - j - 1n);
+      const D = n - 2n * j;
+      const Q = 4n * H * H - 2n * n * (n - 1n) * H + n * (n - 1n) ** 2n * (n - 2n);
+      const P = n * n * H * (n - 2n) * Q;
+      const K = 2n * H1 + n * (n - 1n);
+      const P1 = n * n * H1 * (n - 2n) * K * K;
+      assert.equal(Q, n * (n - 2n) * ((n - 1n) ** 2n - H) - H * D * D);
+      assert.ok(0n < Q && Q < n * (n - 1n) ** 2n * (n - 2n));
+      assert.ok(0n < K && 2n * K < 3n * n * n);
+      for (const [parts, label] of [[rowOne, 1], [rowTwo, 2]]) {
+        for (const { power } of parts) {
+          if (column % power <= label) {
+            const cube = BigInt(power) ** 3n;
+            assert.equal(P % cube, 0n);
+            assert.equal(P1 % cube, 0n);
+          }
+        }
+      }
+      const t = twoOrder(j);
+      if (t < h) {
+        if (4 * t + 2 < h + 1) {
+          assert.equal(twoOrder(P), 2 * h + 6 * t + 3);
+          lowOrder++;
+        } else {
+          assert.ok(twoOrder(P) >= 3 * h + 2 * t + 2);
+          highOrder++;
+        }
+      }
+      const s = twoOrder(H1);
+      if (s + 1 < h) {
+        assert.equal(twoOrder(P1), 2 * h + 3 * s + 3);
+        lowShifted++;
+      } else {
+        assert.ok(twoOrder(P1) >= 4 * h + s + 1);
+        highShifted++;
+      }
+      columns++;
+    }
+  }
+  assert.ok(lowOrder > 0 && highOrder > 0);
+  assert.ok(lowShifted > 0 && highShifted > 0);
+  assert.ok(27 * 256 ** 2 < 28 * 255 * 254);
+  assert.ok(9 * 27 * 256 ** 3 < 256 * 255 ** 3);
+  console.log(`Two positive cubic products checked on ${columns} columns, with ${lowOrder + lowShifted} exact and ${highOrder + highShifted} lower two-adic orders`);
+}
+
 const outerPrimes = {
   "3,1,1,1": [673, 5], "3,1,2,1": [7],
   "5,1,1,1": [11], "5,1,1,3": [3], "5,1,2,1": [41], "5,1,2,3": [11],
@@ -388,6 +458,7 @@ assert.ok(Number.isInteger(limit) && 64 <= limit && limit <= 1_000_000_000);
 checkGroupControls();
 checkRowOneLifts();
 checkSquareSplits();
+checkPositiveCubicProduct();
 checkPeriodicGroups();
 checkDyadicOuterAllocations();
 replay(limit);
