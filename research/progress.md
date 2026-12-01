@@ -1,11 +1,12 @@
 # Current research progress
 
-**At index three, the three small Pell branches are excluded at every height.** The periodic sieve and the integral-point lists of six quartics give $C_0\ge11$, $C_1\ge23$, and $C_2\ge11$. Lifts on $n-1$ and the small-prime orders strengthen the odd-cofactor condition to $2^h>(14/3)u^3$ for $n\ge256$, with $2^h>126u^3$ when neither $n$ nor $n-1$ has three-adic order one. The large-group cubic problem remains open. [Cubic proof and replay](cubic-quotients.md)
+**At index three, square and twice-square rows now have factor-allocation constraints.** On a square row $n=X^2$, the two allocations of $X\pm1$ to the labels at $n-1$ both require $\gamma^3\ge uX/5$. On a twice-square row, $C_1$ contained in one factor forces $4u^4<C_1^2<3X+6$. None of the three groups at $(n-2)/2$ can equal $X-1$ or $X+1$. The general cubic case remains open. [Square and twice-square proofs](cubic-quotients.md#square-and-twice-square-rows)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Use the paired column factorizations $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$, on the branch with small lifted mass. Start with $s=bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$, and keep the two-adic restrictions on $b,d$. [Row-one lift and controls](cubic-quotients.md#lifts-on-the-row-at-n-1)
+2. Resolve the three fixed outer-group quartics with $m=3$ and $t=1,3,5$. Here $m$ is the product of the missing component of $X+\epsilon$ and the extra component from $X-\epsilon$. Retain both signs of $Z$ as well as divisibility by $m$ and the original residue and interval for the column. [Twice-square reduction](cubic-quotients.md#twice-square-rows-with-an-outer-group-close-to-one-full-factor)
+3. Use the paired column factorizations $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$, on the branch with small lifted mass. Start with $s=bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$, and keep the two-adic restrictions on $b,d$. [Row-one lift and controls](cubic-quotients.md#lifts-on-the-row-at-n-1)
 
 The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pairs.md) exclude the two classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. Chhoda's archive already gives stronger bare cofactor constants and also enumerates inverse rows. The [invariant comparison](canonical-blocks.md) identifies precisely what the common-column grouping and higher digits add. The intermediate growing-cofactor branch remains open.
 
@@ -21,6 +22,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [octic frontier replay](../verification/check-eight-frontier.py) checks 948 archived scalar witnesses, the $7/6$ endpoint, and the rank of the selected-overlap jet matrix. The [octic column checker](../verification/check-octic-columns.mjs) checks the explicit carry bounds and 4,739,532 exponent pairs through $h=10^{1000}$. No candidate satisfies the four-cofactor box there. [Replay instructions](octic-classes.md#reproduction-and-bounded-exact-rows)
 - The [cubic checker](../verification/check-cubic-quotients.mjs) validates the periodic tests and the bounded exclusion through $10^9$ under the known dyadic reduction. The new row-only restriction retains 207 of the 387 tested rows. [Cubic replay](cubic-quotients.md#bounded-replay)
 - The [small cubic group checker](../verification/check-cubic-small-groups.m) compares two Magma integral-point routines on six fixed quartics. The returned points exclude the three surviving periodic branches at all heights after the exponent, sign and column checks. [All-height calculation](cubic-quotients.md#all-height-exclusion-of-the-three-small-branches)
+- The [square-split Magma checker](../verification/check-cubic-square-splits.m) enumerates the quartic for an outer group equal to $X-1$ or $X+1$ on a twice-square row. All its integral points have $n\le8$. [Outer-group reduction](cubic-quotients.md#twice-square-rows-with-an-outer-group-close-to-one-full-factor)
 
 ## Working frontier
 

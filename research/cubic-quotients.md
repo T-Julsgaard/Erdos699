@@ -156,14 +156,107 @@ $$
 
 Run `magma verification/check-cubic-small-groups.m` from the repository root or paste the script into the online calculator. The run on Magma V2.30-1 completed all six comparisons and printed the success line in 35.289 seconds of reported Magma time. The enumeration is over all integral points of six fixed curves, with no row-height cutoff. [Replay script](../verification/check-cubic-small-groups.m) · [Magma calculator](https://magma-maths.org/calc/)
 
+## Square and twice-square rows
+
+These restrictions use the two factors $X-1,X+1$ to control allocations even when the quotient lifts are small. If the odd cofactor $u$ is a square, parity of $h$ puts $n$ in one of these two cases. In either case $X$ is even, the two factors are coprime, and every odd component of $u$ is active, so $u\mid j$ and $u\mid k$.
+
+### Square rows force mixing at $n-1$
+
+Suppose $n=X^2$. Split $Q_1=UV$ according to the low labels, so $U\mid j$ and $V\mid j-1$. For each sign $\epsilon=\pm1$ set
+
+$$
+\gamma=\frac{X+\epsilon}{\gcd(X+\epsilon,U)}
+       \frac{X-\epsilon}{\gcd(X-\epsilon,V)}.
+$$
+
+This is the least positive $\gamma$ with $X+\epsilon\mid\gamma j$ and $X-\epsilon\mid\gamma(j-1)$. A component assigned to the opposite label is coprime to the corresponding shifted column. If $\lambda=3$, the omitted factor three divides neither $j$ nor $j-1$ since $j\equiv2\pmod3$.
+
+Write $\gamma j=(X+\epsilon)a$ and $\gamma(j-1)=(X-\epsilon)b$. Subtraction gives $\gamma=X(a-b)+\epsilon(a+b)$. With $q=-\epsilon(a-b)$ this yields
+
+$$
+2\gamma j=q(X^2-1)+\gamma(1+\epsilon X).
+\tag{11}
+$$
+
+Minimality gives $\gcd(q,\gamma)=1$. Indeed, dividing (11) by any common divisor yields both required divisibilities with a smaller $\gamma$, since $X-1$ and $X+1$ are odd. If $\gamma<X-1$, the column range and (11) give $0\le q\le\gamma$: the numerator defining $q$ is greater than $-\gamma(X+1)$ and less than $\gamma(X^2-1)+\gamma(X+1)$, so $-1<q<\gamma+1$.
+
+Set $z=q-\gamma$. Modulo $M=(X^2-2)/2$, the consecutive-factor condition gives
+
+$$
+M\mid (z+\epsilon\gamma X)^3-4\gamma^2(z+\epsilon\gamma X).
+$$
+
+Use $X^2\equiv2\pmod M$ to reduce the right-hand side to
+
+$$
+R=z(z^2+2\gamma^2)+\epsilon\gamma(3z^2-2\gamma^2)X.
+\tag{12}
+$$
+
+Equation (11) and $u\mid j,X^2$ give $z\equiv\epsilon\gamma X\pmod u$ and $z^2\equiv0\pmod u$. Substitution in (12) gives $u\mid R$. Since $\gcd(u,M)=1$, we obtain $uM\mid R$. The remainder is nonzero for $X\ge8$ when $\gamma<X-1$. If it vanished, $R\equiv q^3\pmod\gamma$ and coprimality would force $\gamma=1$. The two possibilities $z=0,-1$ then give $R=-2\epsilon X,-3+\epsilon X$, respectively.
+
+For $\gamma<X-1$ we have $|z|\le\gamma$, so $|R|\le(2X+3)\gamma^3$. For $\gamma\ge X-1$, use $u\le X^2$ directly. Both cases give, for each sign,
+
+$$
+\boxed{\gamma^3\ge \frac{u X}{5}\qquad (X\ge8).}
+\tag{13}
+$$
+
+In the first case use $5(X^2-2)\ge X(4X+6)$ for $X\ge8$. In particular $\gamma\le18$ would imply $n\le (5\cdot18^3)^2<10^9$, where the bounded replay excludes the row. If there are exactly two active odd prime components at $n-1$, each of $X\pm1$ has one at these heights, and both low labels are nonempty. One of the orientations then has $\gamma=\lambda\le3$. Thus a square counterexample requires at least three active odd primes at $n-1$. [Nonempty label groups at $n-1$](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md)
+
+### Twice-square rows constrain the middle allocation
+
+Suppose $n=2X^2$. Then $\lambda=1$ since $n\equiv0$ or $2\pmod3$. For $B_\pm=\gcd(B,X\pm1)$ and $A_\pm=(X\pm1)/B_\pm$, we have $B=B_-B_+$ and $A=A_-A_+$. Write $H=Q_1Ar$ and $H_1=Q_1B^2s$, so $Ar-B^2s=1$. The bound on $H_1$ gives $s\le A^2/(2AB+1)<A/(2B)$.
+
+Multiplying $B^2s+1$ by $A_-^2$ and using $A_-B_-\equiv-2\pmod{A_+}$ gives $A_+\mid 4sB_+^2+A_-^2$. With the signs reversed, $A_-\mid 4sB_-^2+A_+^2$. Use positivity, $s<A/(2B)$, and $B_\pm/A_\mp=B/(X\mp1)$ to obtain
+
+$$
+A_+<\frac{3X+1}{X-1}A_-^2,\qquad A_-<\frac{3X-1}{X+1}A_+^2.
+\tag{14}
+$$
+
+For $X\ge6$ these force $A_-^3>A/5$ and $A_+^3>A/3$. When $B$ is a positive fixed proportion of $X$, both $A_\pm$ and both $B_\pm$ are bounded below by a positive constant times $X^{1/3}$.
+
+In particular, if $B\mid X-1$, then (14) with $A_+=X+1$ gives $B^2<(X-1)(3X+1)/(X+1)<3X$. If $B\mid X+1$, it gives $B^2<(X+1)(3X-1)/(X-1)<3X+6$ for $X\ge6$. Since $u^2\mid r$ and $r<B/2$, either single-factor allocation forces
+
+$$
+4u^4<B^2<3X+6.
+\tag{15}
+$$
+
+Thus that allocation requires $u=O(n^{1/8})$. The inequality $r<B/2$ follows from the earlier $D^2>3n-2$, which gives $H<(n-1)(n-2)/4$. [Cubic discriminant and residue-group bounds](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md)
+
+### Twice-square rows with an outer group close to one full factor
+
+Let $C=C_0$ or $C_2$, and use $x=k$ or $x=j$, respectively, as in (3). For either sign write $F=X+\epsilon$, $G=X-\epsilon$, and put $a=F/\gcd(C,F)$ and $b=\gcd(C,G)$. Then $C=bF/a$ and $M/C=aG/b$. Write $m=ab$, the product of the missing factor of $F$ and the extra factor from $G$. Assume $X>m+1$ for the calculation below. For fixed $m$, the complementary range gives finitely many explicit rows.
+
+Reducing (3) modulo $C$ after cancelling $C$ gives $\ell(M/C)\equiv1\pmod C$, since $x\equiv2\pmod C$ and $n-1\equiv1\pmod C$. Multiplying by $b$ and reducing modulo $F/a$ gives $-2\epsilon a\ell\equiv b\pmod{F/a}$. Consequently
+
+$$
+2a^2\ell=tF-\epsilon m,\qquad 1\le t\le 2m-1,\qquad t\text{ odd}.
+$$
+
+The range follows from $0<\ell<C$ and $m<F$. Parity follows from $F,m$ odd. Substitution in (3) gives $m x(x-1)=(2X^2-1)(t(X^2-1)-\epsilon mX+m)$. Set $Z=\epsilon X$ and $w=m(2x-1)$ to get
+
+$$
+w^2=8mt Z^4-8m^2 Z^3+4m(2m-3t)Z^2+4m^2 Z+m(4t-3m).
+\tag{16}
+$$
+
+The coefficient valuations in ascending order are $(0,2,2,3,3)$. Their lower Newton polygon at two has a single segment of slope $3/4$, so each root has valuation $-3/4$. The product of the roots of any factor over $\mathbb Q_2$ must have integral valuation, so the factor has degree divisible by four. Thus the quartic is irreducible over $\mathbb Q_2$ and has distinct roots. The point $(Z,w)=(1,m)$ supplies a rational seed for integral-point enumeration. To recover a candidate, require $Z$ even, $m\mid Z^2-1$, and $w/m$ an odd integer. Then check the original missing and extra factors, the appropriate column range and residue label. Hence each fixed bound on $m$ gives an effectively finite branch even though the outer group itself may grow.
+
+At $m=t=1$, Magma V2.30-1 returned $(Z,|w|)=(-2,13),(-1,3),(0,1),(1,1)$. Any such row has $n\le8$ and lies in the bounded replay. This excludes $C_0=X\pm1$ and $C_2=X\pm1$ at every height. Inequality (15) also rules out $B=X\pm1$ once $X\ge6$. Run `magma verification/check-cubic-square-splits.m` or paste that script into the online calculator. [Quartic replay](../verification/check-cubic-square-splits.m) · [Magma Handbook](https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html#174)
+
 ## Bounded replay
 
 Run `node verification/check-cubic-quotients.mjs 30000000` from the repository root. In this height range there are $161$ rows satisfying the known dyadic reduction. The row-one CRT generates $472$ admissible columns, $146$ also pass row zero, and none passes every low label. The checker factors the three short numerator factors, retains active $3$-powers at their full height, compares CRT against direct columns through $n=500$, and checks full Lucas on any low survivor. The individual quotient controls $(n,j,t,p)=(20480,5,0,5)$ and $(32,6,2,5)$ both have $f_p=1$ and give the extra order in the predicted shifted product.
 
 On row one, the four columns $j=5,6,25,26$ at $n=56$ test both destinations of the lift at each low label for $p=5$. The columns $j=9,10,27,28$ at $n=64$ repeat this at the active endpoint $p=3$, where the full component is $3^2$.
 
+The same checker tests (11) and (12) in both orientations on three square-row columns, including $(n,j,u)=(147456,33705,9)$. It also checks the two divisibilities behind (14) with $(X,B,s)=(16,5,2)$ and $(56,3,116)$, one on each side of the factor split.
+
 The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ when $W_0^2L$ is set to one and 85 with its actual value. Running the same command with argument $1000000000$ tests 387 rows, with 1,470 row-one columns and 240 that also pass row zero. No column passes every low label. Inequality (10) retains 238 rows with unit lifted mass and 207 with the actual mass. The statistic assigns a unit factor at a component whose quotient is one, since that component already rules out a bad column by its size. The CRT replay still checks all rows in the original dyadic range.
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. The remaining analytic gap is to extract information when the quotient lifts are small. Test common-column constraints in the factorization $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$. This keeps the actual factors on each side of the row-one split.
+The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. For twice-square rows, (16) gives the next reproducible test at $m=3$ and $t=1,3,5$. The general low-lift regime still calls for a bound that works when those coefficients grow or the odd cofactor is nonsquare.

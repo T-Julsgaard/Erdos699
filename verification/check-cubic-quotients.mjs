@@ -176,6 +176,48 @@ function checkRowOneLifts() {
   console.log("Eight row-one controls checked across both lift destinations, including active p=3");
 }
 
+function checkSquareSplits() {
+  for (const [root, column, U, V, oddCofactor] of [
+    [4, 5, 5, 1, 1],
+    [4, 6, 3, 5, 1],
+    [384, 33705, 35, 4213, 9],
+  ]) {
+    const X = BigInt(root);
+    const j = BigInt(column);
+    const n = X * X;
+    const M = (n - 2n) / 2n;
+    assert.equal(column % U, 0);
+    assert.equal((column - 1) % V, 0);
+    for (const sign of [-1, 1]) {
+      const first = root + sign;
+      const second = root - sign;
+      const gamma = BigInt(first / gcd(first, U) * (second / gcd(second, V)));
+      const signedTerm = BigInt(sign) * gamma * X;
+      const numerator = 2n * gamma * j - gamma - signedTerm;
+      assert.equal(numerator % (n - 1n), 0n);
+      const z = numerator / (n - 1n) - gamma;
+      const remainder = z * (z * z + 2n * gamma * gamma) +
+        signedTerm * (3n * z * z - 2n * gamma * gamma);
+      const consecutive = (2n * gamma) ** 3n * j * (j - 1n) * (j - 2n);
+      assert.equal((consecutive - remainder) % M, 0n);
+      assert.equal(remainder % BigInt(oddCofactor), 0n);
+    }
+  }
+  for (const [X, B, s] of [[16, 5, 2], [56, 3, 116]]) {
+    const Bminus = gcd(B, X - 1);
+    const Bplus = gcd(B, X + 1);
+    const Aminus = (X - 1) / Bminus;
+    const Aplus = (X + 1) / Bplus;
+    const A = Aminus * Aplus;
+    assert.equal((B * B * s + 1) % A, 0);
+    assert.ok(2 * B * s < A);
+    assert.equal((4 * s * Bplus ** 2 + Aminus ** 2) % Aplus, 0);
+    assert.equal((4 * s * Bminus ** 2 + Aplus ** 2) % Aminus, 0);
+    assert.ok(B * B < 3 * X + 6);
+  }
+  console.log("Square-row remainders and twice-square middle split checked on signed controls");
+}
+
 const outerPrimes = {
   "3,1,1,1": [673, 5], "3,1,2,1": [7],
   "5,1,1,1": [11], "5,1,1,3": [3], "5,1,2,1": [41], "5,1,2,3": [11],
@@ -299,5 +341,6 @@ const limit = Number(process.argv[2] ?? "30000000");
 assert.ok(Number.isInteger(limit) && 64 <= limit && limit <= 1_000_000_000);
 checkGroupControls();
 checkRowOneLifts();
+checkSquareSplits();
 checkPeriodicGroups();
 replay(limit);
