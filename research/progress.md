@@ -1,11 +1,11 @@
 # Current research progress
 
-**At index three, two positive polynomials restrict the two-adic column orders.** Every cubic counterexample satisfies $2^{6v_2(j)}u^3W_0L_0<7n$ and $2^{3v_2(H_1)}\eta^3W_1L_1<16n$. A Bézout inequality gives an all-degree obstruction to improving the unshifted $t/h=1/6$ threshold using monomial orders and uniform multiplicities on each row. The open regime allows small orders at two and growing allocations. [Positive polynomials and the all-degree bound](cubic-quotients.md#a-positive-polynomial-bounds-the-two-adic-column-order)
+**At index three, the near-threshold column orders reduce to fixed binary cubics.** For any fixed upper bound on $h-6t$, (24) effectively bounds the bad pairs, including varying $u$. Equation (25) gives the analogous reduction for $h-3s$ with bounded $u$. On dyadic rows, the replay gives $h-6t\ge7$ when $\lambda=1$, $h-6t\ge4$ when $\lambda=3$, and $h-3s\ge6$ when $\lambda=1$. The open regime allows growing gaps and growing allocations. [Boundary reductions and checks](cubic-quotients.md#effective-finiteness-near-the-two-adic-thresholds)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Use the actual five group sizes before choosing the multiplicities of a polynomial. Start with one large row-one group and one large middle group. Compare the resulting degree gain with (21), and keep the same $j$ in every local factor. The corresponding all-degree obstruction for $s/h=1/3$ remains open. [Unshifted threshold](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree)
+2. Use the four separate bounds in (22) and the paired column factorizations to attack the regime $B$ of order $n^{1/3}$. Near either threshold, retain the exact quotients in (24) or (25). Away from the thresholds, seek an additional constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
 3. Extend the twice-square allocation replay beyond $m=53$. Try the modulus $\Phi_3(2^q)$ on the first progression that resists the two-adic Jacobi argument and has period divisible by three. [Jacobi-symbol method and replay](cubic-quotients.md#replay-for-larger-fixed-allocation-products)
 4. Use the paired column factorizations $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$, on the branch with small lifted mass. Start with $bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$. [Row-one lift and controls](cubic-quotients.md#lifts-on-the-row-at-n-1)
 
@@ -26,6 +26,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [square-split Magma checker](../verification/check-cubic-square-splits.m) enumerates the four outer-group quartics with $m\le3$ on twice-square rows. All the integral points have $n\le32$. [Outer-group reduction](cubic-quotients.md#twice-square-rows-with-an-outer-group-close-to-one-full-factor)
 - The [cubic checker](../verification/check-cubic-quotients.mjs) also verifies the exact exponent residue sets at $m=5$ and calculates both finite Jacobi-symbol cycles. Together they close this case at every height. [Jacobi-symbol proof](cubic-quotients.md#jacobi-symbol-exclusion-at-factor-product-five)
 - The [larger allocation checker](../verification/check-cubic-outer-allocations.mjs) verifies the periodic and Jacobi exclusions for all odd $7\le m\le53$. Only rows at most 5,408 remain from the explicit progressions. [Larger fixed allocation replay](cubic-quotients.md#replay-for-larger-fixed-allocation-products)
+- The [dyadic boundary checker](../verification/check-cubic-dyadic-boundary.m) replays the unshifted and shifted binary cubic exclusions. It checks 61 irreducible forms and verifies the four reducible factorizations used in the proof. [Boundary reductions](cubic-quotients.md#effective-finiteness-near-the-two-adic-thresholds)
 
 ## Working frontier
 

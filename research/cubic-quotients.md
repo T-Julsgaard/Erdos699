@@ -158,6 +158,71 @@ $$
 
 For odd $j$, the dyadic relation $j+k=n$ gives one of $j-1,k-1$ order one and the other order $s-1$. Thus (20) constrains odd columns that have a large shifted order. Together (19) and (20) leave the regime where the orders of both products are small.
 
+### Bounds that retain the middle group
+
+The separate factors in the two products give the following bounds before eliminating $B$. Here $v=u/\eta$ as above.
+
+$$
+\begin{aligned}
+2^{2t}v^2 W_0L_0 &\le \frac{\lambda B n^2}{2(n-1)(n-2)},&
+2^{4t}v B &<\frac{\lambda^2 n}{2},\\
+2^s\eta B^2 W_1L_1 &\le\frac{\lambda(n-2)^2}{4(n-1)},&
+2^s\eta &<\frac{3\lambda B n^2}{2(n-1)(n-2)}.
+\end{aligned}
+\tag{22}
+$$
+
+The four comparisons come respectively from $H,Q,H_1,K$. For $Q$ the divisor is $2^{4t+2}v Q_1^2MB$, and for $K$ it is $2^{s+1}\eta Q_1A$. These keep the actual size of $B$ in the bound. For example, $B$ of order $\sqrt n$ forces $4t\le\frac12\log_2 n+O(1)$ and bounded $s$. When $B$ is around $n^{1/3}$ and $u$ is bounded, the two bounds in each line meet at the exponents in (19) and (20).
+
+### Effective finiteness near the two-adic thresholds
+
+Put $G=2^{2t}$ and write $H=Q_1 A G r_0$ and $Q=4G^2Q_1^2MBw$, where $r_0,w$ are positive odd integers. Write $c=n/G^3=2^{h-6t}u$. The earlier $r<\lambda B/2$ and the strict upper bound on $Q$ give
+
+$$
+2G r_0<\lambda B,\qquad 2wG^2 B<\lambda^2 n,\qquad 4r_0w<\lambda^3 c .
+\tag{23}
+$$
+
+Substitute $H=Q_1 M G r_0/B$ in the formula for $Q$ and cancel $(n-2)G^2$. The remaining equation is
+
+$$
+2w B^3-c\lambda^2 GB^2+c\lambda r_0G^2B-c r_0^2G^3=-2r_0^2.
+\tag{24}
+$$
+
+For any upper bound on $h-6t$, (19) bounds $u$ as well. Then (23) bounds $h-6t$ below and leaves finitely many $c,\lambda,r_0,w$. Clearing denominators in (24) gives a fixed binary cubic in each case. Its dehomogenized polynomial becomes $aY^3-Y^2+Y-1$ after setting $B/G=r_0Y/\lambda$ and dividing by $cr_0^2$, where $a=2wr_0/(c\lambda^3)>0$. The discriminant $-27a^2+14a-3$ is negative. An irreducible form gives a Thue equation with effective integer solutions. A reducible form has one rational linear factor and a definite quadratic factor. Equating the linear factor to each divisor of the nonzero right side leaves finitely many quadratic equations. This is an effective finite reduction whenever $h-6t$ has a fixed upper bound, including varying $u$. [Magma Handbook on Thue equations](https://docs.magma-maths.org/v2.30-1/GlobalFields/NumberFieldsAndOrders/equation.html)
+
+For the first dyadic levels set $u=1$ and $\delta=h-6t$. If $\lambda=1$, (23) excludes $\delta\le2$. At $\delta=3$ it gives $r_0=w=1$ and $2G<B<4G$. Equation (24) becomes
+
+$$
+B^3-4GB^2+4G^2 B-4G^3=-1.
+$$
+
+Reduction gives $4G\mid B^3+1$, so $4G\mid B+1$ because $B^2-B+1$ is odd. Hence $B=4G-1$. Substitution gives $4G(3G-2)(G-1)=0$, leaving only the small row $G=1$.
+
+For $\lambda=3$, $h\equiv2,4\pmod6$ because $v_3(2^h-1)=1$. Thus $\delta\equiv2,4\pmod6$, and (23) excludes $\delta\le-4$. At $\delta=-2$, (23) gives $r_0=w=1$ and $2G/3<B<9G/8$. Equation (24) now reads
+
+$$
+8B^3-9GB^2+3G^2B-G^3=-8.
+$$
+
+The bounded replay allows $G\ge64$. Reduction modulo $G$ gives $B\equiv-1\pmod{G/8}$. Thus $B/G\le3/4$ or $B/G\ge55/64$. On $x>2/3$ the polynomial $8x^3-9x^2+3x-1$ is increasing, with value $-7/16$ at $3/4$ and positive value at $55/64$. Neither interval gives the required value $-8/G^3$.
+
+For the next levels, run `magma verification/check-cubic-dyadic-boundary.m`. When $\lambda=3$, $n-1$ has three-adic order one, $H\equiv1\pmod3$, and both $r_0$ and $w$ are units modulo three. Under (23), Magma V2.30-1 checked 44 irreducible forms for $(\lambda,\delta)=(1,4),(1,5),(1,6),(3,2)$. The two reducible forms at $(1,4)$ factor as $(B-2G)(3B^2-2BG+4G^2)$ and $(B-6G)(B^2-2BG+12G^2)$. Their first factors are positive by (23), and the quadratic factors are positive, while their right sides are negative. The irreducible forms leave four rows, $n=4,16,32,64$, after the power-of-four, interval and $B\mid M$ tests. They are all already excluded. Consequently a dyadic cubic counterexample requires $h-6t\ge7$ if $\lambda=1$ and $h-6t\ge4$ if $\lambda=3$. [Exact Thue replay](../verification/check-cubic-dyadic-boundary.m)
+
+The shifted product gives a second binary cubic. Put $T=2^s$ and write $H_1=TQ_1B^2 r_1$ and $K=2TQ_1Aw_1$. With $c_1=n/T^3$, the identity $K=2H_1+n(n-1)$ becomes
+
+$$
+2r_1 B^3+\lambda c_1 T^2 B-c_1 w_1 T^3=-2w_1,
+\qquad
+r_1w_1^2<\frac{9\lambda^3}{16}\left(\frac{n}{n-1}\right)^3 c_1.
+\tag{25}
+$$
+
+Here $r_1,w_1$ are positive odd integers. The bound follows from the estimate on $P_1$ before its odd factors were dropped. The discriminant of the cubic in $B/T$ is negative because its leading and linear coefficients are positive and its quadratic coefficient is zero. With $u$ bounded and a fixed upper bound on $h-3s$, the same argument gives a finite list of fixed cubics. In the case $u=\lambda=1$, the product bound rules out $h-3s\le0$. At $h-3s=1$, it gives $r_1=w_1=1$, and the cubic gives $B^3+T^2B-T^3=-1$. Thus $T^2\mid B+1$, whereas the size of $H_1$ gives $B<T$.
+
+For $u=\lambda=1$ the same replay checks the next four shifted levels $2\le h-3s\le5$. It verifies 17 irreducible forms and excludes the two reducible forms using their positive quadratic factors. There is no retained row after the power-of-two, $B\mid M$ and $H_1$ size tests. Hence $h-3s\ge6$ for this dyadic class. The combined Magma replay took 3.84 seconds of reported Magma time. [Exact Thue replay](../verification/check-cubic-dyadic-boundary.m)
+
 ### The unshifted monomial threshold at every degree
 
 Give $n$ weight six and $j$ weight one, and let $w(F)$ be the minimum weight of a nonzero monomial of a bivariate polynomial $F$. Put $m_{r,s}=\operatorname{mult}_{(r,s)}F$. Then every nonzero $F$ satisfies
@@ -180,7 +245,7 @@ Assume first that none of the three curves divides $F$. The restriction of $F$ t
 
 Each removable factor $j,n-j,Q$ satisfies (21) with equality. The lines have degree one and weight one, and $Q$ has degree four and weight four. Monomial weight and local multiplicities add under products. Factoring these three curves out therefore proves (21) for all $F$.
 
-In particular, degree at most $3d$ and multiplicity at least $d$ at all five points force $w(F)\le6d$. If $t/h\le1/6$, at least one monomial has order at most $dh$ from its powers of $n,j$. Thus the five-point method cannot obtain a strict power saving in this range from the monomial orders alone. This bound also applies when the two rows have different uniform multiplicities, since the total deductions in (21) are six times the sum of those multiplicities. Extra cancellation and unequal multiplicities within a row lie outside this obstruction.
+In particular, degree at most $3d$ and multiplicity at least $d$ at all five points force $w(F)\le6d$. If $t/h\le1/6$, at least one monomial has order at most $dh$ from its powers of $n,j$. Thus the five-point method cannot obtain a strict power saving in this range from the monomial orders alone. The bound applies with different uniform multiplicities on the two rows, since the deductions in (21) are six times the sum of those multiplicities. More generally, at the balanced size profile with both row-one groups of order $n^{1/2}$ and all row-two groups of order $n^{1/3}$, (21) bounds the weighted contribution for arbitrary multiplicities. Extra cancellation or a size inequality stronger than this profile remains available.
 
 ## Small groups by exact periodic tests
 
