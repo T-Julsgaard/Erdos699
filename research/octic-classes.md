@@ -1,0 +1,99 @@
+# The octic square-centre classes and the seventh-prime overlap
+
+The two residue classes in Chhoda's square-centre comparison have the same quadratic identity. Their weighted polynomial constraints differ because the large powers of two and three occupy opposite rows. The separate hard position pattern $(r_2,r_3,r_5,r_7)=(1,3,0,2)$ has a different obstruction, for which the actual seven-adic overlap and the next numerator row give conditional bounds.
+
+## What closes $20826\bmod88200$
+
+In prime order $2,3,5,7$, the positions are $(2,0,1,1)$. For $n\equiv67376\bmod88200$ they are $(0,2,1,1)$. The four residues modulo $8,9,25,49$ give the maximal positions directly. In both classes $X=(n-1)^2$ and $Y=n(n-2)$ have $X-Y=1$. If the selected power of seven at $n-1$ is $7^b$, then $7^{2b}\mid X$, while the selected powers of two and three each occur once on the $Y$ side. Thus the same seed $7-6=1$ and shape $(88,59,59)$ can supply an alternative in either arrangement. Swapping the two outer positions changes the row capacities in the polynomial step. [Chhoda §8.3 and archive](https://zenodo.org/records/23217290)
+
+For $n\ge2^{1010000}$, the archived content premise $\log g_\delta\ge(551/20)m$ for $m\ge2000$ gives the endpoint targets $.4674,.1560,-.4949$ for $u_2,u_3,(n-1)/7^{2b}$, respectively. The negative target is for the virtual cofactor. Since $u_7^2=(n-1)(n-1)/7^{2b}$, it yields $u_7>n^{.2524}$, rounding below $(1-.4949)/2=.25255$ and absorbing the factor $1/2$ from $n-1\ge n/2$. The three-part alternative is therefore $u_2>n^{.4674}$ or $u_3>n^{.1560}$ or $u_7>n^{.2524}$.
+
+We replayed the directed endpoint inequalities at 384-bit precision. The beta integrals are evaluated as exact positive rational sums by expanding $1-rx=(1-r)+r(1-x)$. This independently checks the endpoint comparisons from the archived content premise. It uses the retained proof of that premise and does not regenerate the prime-content computation.
+
+The alternative changes $17$ of the $948$ old minimal lower vectors. Raising each offending vector in one of the three target coordinates and discarding dominated vectors gives exactly the new $948$ vectors. With $e_p=\log_n u_p$, a row whose selected primes form a set $S_t$ has rough capacity $\max(0,1-\sum_{p\in S_t}(1-e_p))$. In position one both $5,7$ occur, so its capacity is $\max(0,e_5+e_7-1)$. For example, in units of $1/10000$ the predecessor vector $(3365,1457,8516,1530)$ changes to $(3365,1457,8516,2524)$ in the seven branch. This raises the row-one capacity by $994/10000$. Its retained certificate has row-one weight $73/552$, and the change moves the weighted gap from $-10579/5520000$ to $20661/1840000$. The latter is positive, and the witness's bit cutoff $482$ meets its scalar inequalities.
+
+All $948$ rational covers, gaps, norm allowances and cutoff inequalities were verified from the retained data. The largest cutoff among these records is $297923$ bits. The replay takes the archived geometric and nonvanishing data as inputs. Combined with the analytic starting height, the source joins its reported finite exclusion through $2^{1698583}$. [Retained files `w14/own/i8_cert20826_certificate.json` and `audit_i8_20826_frontier.json`](https://zenodo.org/records/23217290)
+
+## A partial transfer to $67376\bmod88200$
+
+The archived final screen `i8_screen_n67376all.json` lists $58$ unresolved lower corners, all with $e_2=.0047$ and $e_3$ between $.4129$ and $.5194$. These are lower bounds on boxes, rather than actual cofactors. The $7/6$ alternative already holds at every corner, since $e_3>.1560$, so it has no effect on them. Chhoda also reports a deficit between $.092$ and $.126$ at each corner for the tested alternatives omitting the prime two. [Chhoda §8.3 and archive](https://zenodo.org/records/23217290)
+
+Use the three pair alternatives from the quintic position and cofactor estimates with thresholds $(.01,.57),(.02,.56),(.05,.52)$. Their analytic input concerns two selected factors with a nonzero gap of at most four. Here the two factors are $n,n-2$. The original height $n-4$ can be replaced by $n$ after weakening each endpoint by $1/10000$ above an effective threshold. This divides each remaining box into the following necessary lower pairs for $2,3$, taking the coordinatewise maximum with the old corner:
+
+$$
+(.0047,.5699),\quad(.0099,.5599),\quad(.0199,.5199),\quad(.0499,0).
+$$
+
+The pair estimates' starting height is an external effective input. The polynomial bounds below are exact once the alternatives hold. [Pair estimates for gap at most four](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/index_5_maximal_positions.md) · [The additional $.01,.57$ estimate](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/index_5_cofactor_range.md)
+
+Put $H_s=(X-s)(Y-s)$ and use the explicit positive product
+
+$$
+F=H_0^5H_1^4H_2^3H_3^2H_4
+$$
+
+of degree $30$. The minimum orders on the eight rows are $10,9,8,7,6,5,4,3$. In this class the rough parts $R_t$ supported on primes at least eleven are $u_2,u_5u_7/(n-1),u_3/2$ in the first three rows, and $n-3,(n-4)/4,(n-5)/3,(n-6)/10,n-7$ thereafter. Low labels imply $\prod R_t^{m_t}\mid F(j,k)$, and $0<F(j,k)\le n^{30}/4^{15}$. Thus the limiting gain is
+
+$$
+10e_2+9\max(0,e_5+e_7-1)+8e_3-5 .
+\tag{1}
+$$
+
+The same $26$ corners have positive gain in each of the first three branches, with minimum positive gains $.3577,.3297,.1097$, respectively. None of the $58$ has positive gain with the fourth lower pair using this product. Consequently the three borrowed alternatives plus (1) force $e_2\ge.0499$ in those $26$ boxes at sufficiently large heights. This leaves cases with larger $e_2$ and leaves the other $32$ boxes open in the calculation.
+
+The low label on $n$ also fixes a useful column quantity in this class. Let $g=\gcd(n,j)=u_2\gcd(P_2,j)$, which follows from $u_2\mid j$ and coprimality. Replace $R_0=u_2$ by $g$ in the product divisor. If $e_3\ge.4129$, the thick rows alone then give $g\le C n^{.16968}$ with an absolute computable constant. Hence the reduced denominator $n/g$ of $j/n$ is a power of two and at least $C^{-1}n^{.83032}$. The levels from $\gcd(P_2,j)$ to $P_2$ also give this lower bound on the two-power in $\binom nj$. At the corner $(.0047,.4129,.5322,.5795)$, the row-one capacity $.1117$ sharpens the denominator exponent to $.93085$.
+
+## The separate hard position pattern
+
+Now suppose $(r_2,r_3,r_5,r_7)=(1,3,0,2)$, and $h=n-7$. The [known selected-overlap bound](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/index_8_carry_constraint.md) gives
+$h^{367/10}\le10^{169000}E_7^{73}$ if $u_2,u_3,u_5\ge h^{3/10}$, using the actual overlap $E_7$ at seven. We regenerated its $1845\times1849$ symmetric jet matrix from Taylor coefficients and verified full row rank modulo $251$. The remaining exponent is $487-283-(7/10)(81+56+102)=367/10$. The coefficient norm bound is the one in the source.
+
+There is a complementary calculation using $F$ without interpolation. Suppose $P_2\ge8,P_3\ge9,P_5\ge25,P_7\ge7$, where $P_p$ denotes the selected power. Direct valuation gives the rough parts for $t=0,\ldots,8$:
+
+$$
+\left(u_5/3,\ u_2,\ u_7,\ u_3/2,\ n-4,\ (n-5)/20,\ (n-6)/3,\ h/2,\ h-1\right).
+$$
+
+At each selected position $t=r_p$, set $L_p=\max_{0\le r\le t}\gcd(P_p,j-r)$. Since $L_p\mid n-t$, the complementary label also holds modulo $L_p$, giving the same row multiplicity for this smooth factor. Let $T_8$ be the product of the full rough components of $n-8$ whose low labels $j\bmod p^e\le8$ pass. For row $t$, a group index $a$ means $\min(r,t-r)=a$. Write $R_{6,0},R_{7,0},R_{7,1}$ for the corresponding rough groups on rows six and seven, and $T_{8,a}$ for the groups within $T_8$. The orders of $F$ on row eight are $5,4,3,2,2,2,3,4,5$. Put
+
+$$
+\mathcal A=R_{6,0}R_{7,0}^2R_{7,1}T_{8,0}^3T_{8,1}^2T_{8,2}.
+$$
+
+The listed factors are accounted for by the surplus orders above the row minima. Since $F(j,k)\le h^{30}$ for $n\le2h$, a bad octic column satisfies
+
+$$
+\boxed{(u_5L_5)^{10}(u_2L_2)^9(u_7L_7)^8(u_3L_3)^7T_8^2\mathcal A
+\le C h^{12},\qquad C=3^{14}2^{10}20^5.}
+\tag{2}
+$$
+
+Here the thick rows four through seven supply exponent $18$. If all four $u_p\ge h^{3/10}$, then $T_8^2\mathcal A\le C h^{9/5}$, in particular $T_8<h^{.91}$ and $(h-1)/T_8>h^{.08}$ for $h\ge10^{850}$. This bounds the passing mass on the ninth numerator row. With the three lower cofactor bounds of the known carry result, (2) also gives $(u_7L_7)^8T_8^2\mathcal A\le C h^{21/5}$. If in addition $T_8\ge h^{1/5}$, then $E_7\ge P_7/L_7\ge C^{-1/8}h^{21/40}$. For the first comparison, all levels between $L_7$ and $P_7$ are carries for the same column, since the low labels at $n-2$ are zero through two. This conditional exponent $21/40$ is stronger than $367/730$. Without a lower bound on $T_8$ or the surplus groups, (2) gives the weaker overlap exponent $19/40$.
+
+The profile can also be saturated at the smooth primes by one actual column. Take
+
+$$
+j\bmod4\in\{2,3\},\quad j\bmod9\in\{4,5,7,8\},
+\quad 5\nmid j,\quad j\bmod7\in\{3,4,5,6\}.
+$$
+
+These are $128$ classes modulo $1260$, closed under $j\mapsto n-j$ in the stated position pattern. They give a carry at every level through the selected powers at $3,5,7$, and at all levels from two through the selected exponent at two. Thus $E_3=P_3,E_5=P_5,E_7=P_7,E_2\ge P_2/2$, with $j\bmod P_7>2$. If $1260R_0R_1R_2\le\lfloor n/2\rfloor-8$, a CRT progression contains an admissible column in one of these classes and with label zero on every rough component of rows zero through two. This size condition holds for any actual row at $h\ge10^{60}$ for which $u_5,u_2,u_7\le h^{.31}$. It does not impose the remaining rough labels or higher digits. The control $n=399140625,j=3406$ has selected powers $16,2187,78125,49$, passes row zero with $R_0=1703$, and has column valuations $8,8,7,4$ in prime order $2,3,5,7$. It is a partial column control outside the target cofactor box.
+
+The published [thirteen-line obstruction](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/index_8_curve_obstruction.md) can be made strict on non-row curves with positive weights at all $36$ points. In units of $1/10000$, keep the first four rows as in the source and use the last four rows
+
+$$
+\begin{gathered}
+(1490,2000,3020,2000,1490),\\
+(1600,1490,1910,1910,1490,1600),\\
+(1000,1300,1120,3160,1120,1300,1000),\\
+(1,1700,1600,1699,1699,1600,1700,1).
+\end{gathered}
+$$
+
+Increase the coefficients of $X=2,Y=2$ to $520$ and $X=3,Y=3$ to $610$. The total is $9860/10000$, every non-row line in the cover has incidence strictly below one, and each point weight is covered. Bézout and factorization certify the strict non-row bounds. This leaves a relaxed profile with all label groups present and simultaneous saturation of the selected primes allowed by the separate CRT calculation.
+
+## Reproduction and bounded exact rows
+
+Run `python verification/check-eight-frontier.py PATH`, where `PATH` is the `w14/own` directory of Chhoda's [archive](https://zenodo.org/records/23217290). The scalar replay uses the retained frontier, edge, polynomial certificate, and $67376$ screen. Add `--pade --rank` with `python-flint` installed to repeat the directed comparison and modular rank. The files are read without executing the archived Python scripts.
+
+Run `node verification/check-octic-columns.mjs 1000 7` for (2), its cover and column controls, and an exact scan of $h\in[10^7,10^{1000}]$ with all four cofactors in $[h^{.28},h^{.32}]$. Write $n=3P_5 R_0$. The bound $R_0\le h^{.32}/3<P_2$ makes $R_0$ the least positive inverse of $3P_5\bmod P_2$. The scan checks all $4{,}739{,}532$ exponent pairs within $P_2\le h_{\max}+6,\ P_5\le(h_{\max}+7)/3$. Of the $631{,}693$ exact two-power candidates, $47$ meet the necessary minimum power of three and none simultaneously meets the necessary minimum power of seven. A direct scan through $h=100{,}000$ supplies four two-power reconstruction controls before the other two primes are imposed. The bounded search leaves the high relaxed profile open.

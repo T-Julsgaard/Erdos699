@@ -1,12 +1,12 @@
 # Current research progress
 
-**The quintic column checkpoint is complete.** The symmetric low system includes the full active power at five, and products give bounds on the actual label groups and column. A specified higher-digit family has explicit tails in both classes. The inverse search through $10^{1000}$ finds no actual row in either target cofactor box. An all-degree cover still permits the class-nine limiting profile. The active item is the comparison of the successful and unresolved index-eight classes. [Proof, obstruction and replays](quintic-columns.md)
+**The octic checkpoint is complete.** The $20826$ comparison replays 948 exact scalar records and the directed $7/6$ endpoint. A transfer of known pair estimates forces $e_2\ge .0499$ in 26 of the 58 remaining $67376$ boxes through a positive degree-30 gap. For the separate hard eight pattern, the same polynomial bounds the passing mass on $n-8$, while one column can saturate the selected smooth overlaps and a labeled size profile remains feasible. The active item is the cubic uniformity problem. [Proof and replays](octic-classes.md)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Read Chhoda's proof for $20826\bmod88200$ and compare its prime-power supply and Padé seed with $67376\bmod88200$. Reconstruct the applicable exact inequality, including the weighted polynomial margin. [Research queue](attack-plan.md#2-transfer-the-methods-selectively)
-3. In the separate hard eight profile $(r_2,r_3,r_5,r_7)=(1,3,0,2)$, keep the same column and test whether the actual seven-adic label or overlap changes the relaxed cofactor bound. Record any surviving exact or relaxed configuration separately.
+2. At index three, write $n=2^a u$ and retain both labels on the active part of $n-1$ and all three groups on $(n-2)/2$. Combine the exact adjacent-row CRT identity with the quotient digits on the same column. Identify a size constraint for one group that goes beyond the known edge, centre and bounded-group results. [Cubic queue item](attack-plan.md#3-treat-the-cubic-case-as-a-uniformity-problem)
+3. If all group exponents remain feasible, test an actual congruence or higher-digit input, and keep the distinction between an exact row, a partial column control and the relaxation.
 
 The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pairs.md) exclude the two classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. Chhoda's archive already gives stronger bare cofactor constants and also enumerates inverse rows. The [invariant comparison](canonical-blocks.md) identifies precisely what the common-column grouping and higher digits add. The intermediate growing-cofactor branch remains open.
 
@@ -19,6 +19,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [six-to-seven checker](../verification/check-six-seven-bridge.mjs) checks the explicit degree-20 product, strict six point profile, 9,378 conic tuples, one rational seven leaf and 192 source margins. The [six power-pair checker](../verification/check-six-power-pairs.mjs) enumerates 4,742,851 pairs through $h=10^{1000}$, retaining zero rows in the hard box. [Replay instructions](six-seven-bridge.md#replay-and-exact-row-enumeration)
 - The [canonical-block checker](../verification/check-canonical-blocks.mjs) checks 694,675 prime valuations including active and inactive $p=i$ cases, 13,456 quartic invariants, and two full-Lucas controls with additional divisibility. [Formulas and controls](canonical-blocks.md)
 - The [quintic column checker](../verification/check-quintic-columns.mjs) verifies ten explicit products, the integer bounds and 61,582 low-label comparisons. The [quintic power-pair checker](../verification/check-quintic-power-pairs.mjs) tests 6,949,986 exponent pairs per class through $10^{1000}$ and retains no rows in the complete target boxes. [Proof and domains](quintic-columns.md)
+- The [octic frontier replay](../verification/check-eight-frontier.py) checks 948 archived scalar witnesses, the $7/6$ endpoint, and the rank of the selected-overlap jet matrix. The [octic column checker](../verification/check-octic-columns.mjs) checks the explicit carry bounds and 4,739,532 exponent pairs through $h=10^{1000}$. No candidate satisfies the four-cofactor box there. [Replay instructions](octic-classes.md#reproduction-and-bounded-exact-rows)
 
 ## Working frontier
 
