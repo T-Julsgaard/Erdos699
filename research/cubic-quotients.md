@@ -256,7 +256,50 @@ Magma V2.30-1 returned the following complete lists for the four quartics with $
 | $(3,3)$ | $(-2,39),(-1,9),(0,3),(1,3)$ |
 | $(3,5)$ | $(-4,183),(-2,45),(-1,9),(1,3)$ |
 
-Each list has $X\le m+1$, so together with the bounded replay these exclude $m\le3$ for both orientations of either outer group. In particular $C_0$ and $C_2$ cannot equal $X\pm1$. Inequality (15) also rules out $B=X\pm1$ once $X\ge6$. Run `magma verification/check-cubic-square-splits.m` or paste that script into the online calculator. The four checks took 13.63 seconds of reported Magma time. A wider batch with $m=1,3,5,7$ reached the web calculator time limit at $(m,t)=(5,1)$. That branch remains open. [Quartic replay](../verification/check-cubic-square-splits.m) · [Magma Handbook](https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html#174)
+Each list has $X\le m+1$, so together with the bounded replay these exclude $m\le3$ for both orientations of either outer group. In particular $C_0$ and $C_2$ cannot equal $X\pm1$. Inequality (15) also rules out $B=X\pm1$ once $X\ge6$. Run `magma verification/check-cubic-square-splits.m` or paste that script into the online calculator. The four checks took 13.63 seconds of reported Magma time. A wider batch reached the web calculator time limit at $(m,t)=(5,1)$. The following arithmetic closes $m=5$ independently of the integral-point routine. [Quartic replay](../verification/check-cubic-square-splits.m) · [Magma Handbook](https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html#174)
+
+### Jacobi-symbol exclusion at factor product five
+
+The bound $m\ge2\sqrt u+1$ forces $u=1$ when $m=5$, since $\sqrt u$ is odd. Write $X=2^d$ and $Z=\epsilon 2^d$. Coprimality leaves $t=1,3,7,9$. The pairs $(a,b)$ in the factor allocation are $(5,1)$ and $(1,5)$. In the first case $2a^2\ell=tF-\epsilon m$ gives $t(Z+1)\equiv5\pmod{25}$. In the second case
+
+$$
+\ell(M/C)=\frac{(t(Z+1)-5)(Z-1)}{10}\equiv1\pmod5.
+$$
+
+Here $Z\equiv1\pmod5$, so the congruence gives $t(Z-1)\equiv5\pmod{25}$. Each of the 16 triples of $t$, sign and factor assignment gives one starting residue for $d$ modulo 20.
+
+At auxiliary primes apply the square test to
+
+$$
+f_t(Z)=1+\frac45(2Z^2-1)\bigl(t(Z^2-1)-5Z+5\bigr)=(w/5)^2.
+$$
+
+The exact periodic replay lifts each surviving residue to the least common multiple of the old period and the order of two at the new prime. It removes 14 of the 16 triples and gives the following progressions for the other two.
+
+| $t$ | $\epsilon$ | $(a,b)$ | Progression for $d$ | $c=f_t(-4\epsilon)$ |
+| ---: | ---: | --- | --- | ---: |
+| 1 | $+1$ | $(5,1)$ | $2\bmod311040$ | 993 |
+| 9 | $-1$ | $(1,5)$ | $2\bmod933120$ | 2977 |
+
+Both progressions contain the algebraic point at $d=2$, so any collection of square tests alone keeps that exponent. To exclude $d\ne2$, let $r=v_2(d-2)\ge8$. The odd part of the corresponding period divides $d-2$. For any positive odd divisor $e$ of that odd part, put $q=2^re$ and $N=2^q+1$. Then $(d-2)/q$ is odd, so $2^d\equiv-4\pmod N$. Since $4\mid q$, the modulus $N$ is coprime to five, and the square equation implies $c$ is a square modulo $N$.
+
+Both constants satisfy $c\equiv1\pmod4$. The checker proves that for every $r\ge8$ there is an $e$ with
+
+$$
+\left(\frac{N}{c}\right)=
+\left(\frac{2^{2^r e}+1}{c}\right)=-1.
+\tag{17}
+$$
+
+For $c=993$ use the witness set $\{1,3,9\}$ and for $c=2977$ use $\{1,3,5,15\}$. In each case every witness divides the required odd part. The orders of two modulo $c$ are 30 and 228. Starting at $2^8$ modulo the relevant order, the doubling orbits have 4 and 18 states. A finite check in each orbit finds a witness satisfying (17). Quadratic reciprocity gives $(c/N)=-1$, which contradicts the square congruence. This use of composite moduli avoids factoring the numbers $2^{2^r e}+1$.
+
+The only possible exponent is therefore $d=2$, giving $n=32$ and excluded by the bounded replay. At that row the first progression's equation gives $x(x-1)=0$, while the second gives $x(x-1)=32\cdot31$. Both fail the admissible column range. Hence in either orientation every outer group on a twice-square counterexample satisfies
+
+$$
+\boxed{m\ge\max(7,2\sqrt u+1).}
+$$
+
+The Node.js checker verifies the exact periods, auxiliary primes, constants and full doubling orbits with the usual `node verification/check-cubic-quotients.mjs` command. [Exact periodic and Jacobi replays](../verification/check-cubic-quotients.mjs)
 
 ## Bounded replay
 
@@ -270,4 +313,4 @@ The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ whe
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. For twice-square rows, the next concrete quartic is $(m,t)=(5,1)$, where the direct integral-point routine exceeded the online time limit. Its coefficients are $[40,-200,140,100,-55]$ in descending order. The general low-lift regime still calls for a bound that works when those coefficients grow or the odd cofactor is nonsquare.
+The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. For $m=7$, the cofactor bound gives $\sqrt u=1$ or $3$, and the next step is to sieve the two sequences $Z=\epsilon\sqrt u\,2^d$ and look for periodic Jacobi certificates. The general low-lift regime still calls for a bound that works when $m$ grows or the odd cofactor is nonsquare.

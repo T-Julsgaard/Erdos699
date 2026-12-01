@@ -1,11 +1,11 @@
 # Current research progress
 
-**At index three, square and twice-square rows now have factor-allocation constraints.** On a square row $n=X^2$, the two allocations of $X\pm1$ to the labels at $n-1$ both require $\gamma^3\ge uX/5$. On a twice-square row, $C_1$ contained in one factor forces $4u^4<C_1^2<3X+6$. Each outer group requires the product $m$ of its missing and extra factors to satisfy $m\ge\max(5,2\sqrt u+1)$ in either orientation. The general cubic case remains open. [Square and twice-square proofs](cubic-quotients.md#square-and-twice-square-rows)
+**At index three, the twice-square outer allocations with factor product five are excluded at every height.** The periodic sieve leaves two dyadic progressions, and finite Jacobi-symbol cycles show that both can contain only the inadmissible row $n=32$. Thus each outer group requires $m\ge\max(7,2\sqrt u+1)$ in either orientation. The general cubic case remains open. [Jacobi-symbol exclusion](cubic-quotients.md#jacobi-symbol-exclusion-at-factor-product-five)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Resolve the twice-square quartic at $(m,t)=(5,1)$. The batch Magma call timed out there. Compute the Jacobian and its Mordell–Weil rank bounds separately before retrying the integral-point step. Keep both signs of $Z$ and check the original missing and extra factors when recovering a column. [Twice-square reduction](cubic-quotients.md#twice-square-rows-with-an-outer-group-close-to-one-full-factor)
+2. Sieve the twice-square outer case $m=7$. The cofactor bound gives $\sqrt u=1$ or $3$, so test $Z=\epsilon\sqrt u\,2^d$ with $t\equiv7\pmod{\sqrt u}$. For any progression pinned to a small algebraic solution, test the two-adic doubling orbits of Jacobi symbols at the reflected first coordinate. [Twice-square reduction](cubic-quotients.md#twice-square-rows-with-an-outer-group-close-to-one-full-factor)
 3. Use the paired column factorizations $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$, on the branch with small lifted mass. Start with $s=bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$, and keep the two-adic restrictions on $b,d$. [Row-one lift and controls](cubic-quotients.md#lifts-on-the-row-at-n-1)
 
 The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pairs.md) exclude the two classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. Chhoda's archive already gives stronger bare cofactor constants and also enumerates inverse rows. The [invariant comparison](canonical-blocks.md) identifies precisely what the common-column grouping and higher digits add. The intermediate growing-cofactor branch remains open.
@@ -23,6 +23,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [cubic checker](../verification/check-cubic-quotients.mjs) validates the periodic tests and the bounded exclusion through $10^9$ under the known dyadic reduction. The new row-only restriction retains 207 of the 387 tested rows. [Cubic replay](cubic-quotients.md#bounded-replay)
 - The [small cubic group checker](../verification/check-cubic-small-groups.m) compares two Magma integral-point routines on six fixed quartics. The returned points exclude the three surviving periodic branches at all heights after the exponent, sign and column checks. [All-height calculation](cubic-quotients.md#all-height-exclusion-of-the-three-small-branches)
 - The [square-split Magma checker](../verification/check-cubic-square-splits.m) enumerates the four outer-group quartics with $m\le3$ on twice-square rows. All the integral points have $n\le32$. [Outer-group reduction](cubic-quotients.md#twice-square-rows-with-an-outer-group-close-to-one-full-factor)
+- The [cubic checker](../verification/check-cubic-quotients.mjs) also verifies the exact exponent residue sets at $m=5$ and calculates both finite Jacobi-symbol cycles. Together they close this case at every height. [Jacobi-symbol proof](cubic-quotients.md#jacobi-symbol-exclusion-at-factor-product-five)
 
 ## Working frontier
 

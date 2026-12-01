@@ -242,6 +242,21 @@ function gcd(a, b) {
   return a;
 }
 
+function jacobi(a, modulus) {
+  a = mod(a, modulus);
+  let sign = 1;
+  while (a !== 0) {
+    while (a % 2 === 0) {
+      a /= 2;
+      if (modulus % 8 === 3 || modulus % 8 === 5) sign = -sign;
+    }
+    [a, modulus] = [modulus, a];
+    if (a % 4 === 3 && modulus % 4 === 3) sign = -sign;
+    a %= modulus;
+  }
+  return modulus === 1 ? sign : 0;
+}
+
 function powerMod(a, e, p) {
   let value = 1;
   for (; e > 0; e = Math.floor(e / 2)) {
@@ -337,10 +352,94 @@ function checkPeriodicGroups() {
   console.log("Periodic cubic sieve: one small outer branch and two small middle branches survive");
 }
 
+function checkDyadicOuterAllocations() {
+  // The chosen factor is Z - side, where side = -1 for a and +1 for b.
+  const certificates = [
+    [1, -1, -1, 12, [61681, 7, 54001]],
+    [1, -1, 1, 18, [11]],
+    [1, 1, -1, 2, [17, 61, 97, 73, 1153, 3457, 769, 15361, 541, 163, 1621, 1459]],
+    [1, 1, 1, 8, [151]],
+    [3, -1, -1, 4, [11]],
+    [3, -1, 1, 6, [11]],
+    [3, 1, -1, 14, [17]],
+    [3, 1, 1, 16, [11]],
+    [7, -1, -1, 16, [11]],
+    [7, -1, 1, 14, [17]],
+    [7, 1, -1, 6, [17]],
+    [7, 1, 1, 4, [11]],
+    [9, -1, -1, 8, [11]],
+    [9, -1, 1, 2, [61, 241, 97, 193, 26881, 769, 6337, 18433, 271, 1621, 2917, 87481]],
+    [9, 1, -1, 18, [11]],
+    [9, 1, 1, 12, [11]],
+  ];
+  assert.equal(order(25), 20);
+  assert.equal(new Set(certificates.map(([t, sign, side]) => [t, sign, side].join())).size, 16);
+  const survivors = [];
+  for (const [t, sign, side, expectedStart, primes] of certificates) {
+    let period = 20;
+    let residues = Array.from({ length: period }, (_, h) => h).filter((h) => {
+      const z = sign * powerMod(2, h, 25);
+      return mod(t * (z - side) - 5, 25) === 0;
+    });
+    assert.deepEqual(residues, [expectedStart]);
+    for (const p of primes) {
+      assert.ok(p > 2 && p % 5 !== 0);
+      for (let d = 2; d * d <= p; d++) assert.notEqual(p % d, 0);
+      const orderAtPrime = order(p);
+      const newPeriod = period * orderAtPrime / gcd(period, orderAtPrime);
+      const inverseFive = inverse(5, p);
+      const lifted = [];
+      for (const start of residues) {
+        for (let h = start; h < newPeriod; h += period) {
+          const z = mod(sign * powerMod(2, h % orderAtPrime, p), p);
+          const square = z * z % p;
+          const factor = mod(t * (square - 1) - 5 * z + 5, p);
+          const numerator = mod((2 * square - 1) * factor, p);
+          const value = mod(1 + 4 * numerator * inverseFive, p);
+          if (value === 0 || powerMod(value, (p - 1) / 2, p) === 1) lifted.push(h);
+        }
+      }
+      period = newPeriod;
+      residues = lifted;
+    }
+    if (residues.length) survivors.push([t, sign, side, period, ...residues]);
+  }
+  assert.deepEqual(survivors, [[1, 1, -1, 311040, 2], [9, -1, 1, 933120, 2]]);
+  console.log("Dyadic outer-allocation sieve at m=5: 14 of 16 branches excluded at every height");
+
+  for (const [t, sign, period, constant, witnessDivisors, cycleSize] of [
+    [1, 1, 311040, 993, [1, 3, 9], 4],
+    [9, -1, 933120, 2977, [1, 3, 5, 15], 18],
+  ]) {
+    const z = -4 * sign;
+    assert.equal(5 + 4 * (2 * z ** 2 - 1) * (t * (z ** 2 - 1) - 5 * z + 5), 5 * constant);
+    assert.equal(constant % 4, 1);
+    let oddPart = period;
+    let firstOrder = 0;
+    while (oddPart % 2 === 0) {
+      oddPart /= 2;
+      firstOrder++;
+    }
+    assert.ok(firstOrder >= 2 && witnessDivisors.every((d) => oddPart % d === 0));
+    const orderAtConstant = order(constant);
+    const seen = new Set();
+    let exponent = powerMod(2, firstOrder, orderAtConstant);
+    while (!seen.has(exponent)) {
+      seen.add(exponent);
+      assert.ok(witnessDivisors.some((d) =>
+        jacobi(1 + powerMod(2, exponent * d % orderAtConstant, constant), constant) === -1));
+      exponent = 2 * exponent % orderAtConstant;
+    }
+    assert.equal(seen.size, cycleSize);
+  }
+  console.log("Jacobi-symbol cycles exclude both remaining m=5 branches at every height");
+}
+
 const limit = Number(process.argv[2] ?? "30000000");
 assert.ok(Number.isInteger(limit) && 64 <= limit && limit <= 1_000_000_000);
 checkGroupControls();
 checkRowOneLifts();
 checkSquareSplits();
 checkPeriodicGroups();
+checkDyadicOuterAllocations();
 replay(limit);
