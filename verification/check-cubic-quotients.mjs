@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { gcd, inverse, jacobi, mod, orderOfTwo as order, powerMod } from "./exact-modular.mjs";
 
 function components(value) {
   const result = [];
@@ -12,19 +13,6 @@ function components(value) {
   }
   if (value >= 5) result.push({ p: value, power: value });
   return result;
-}
-
-function inverse(a, modulus) {
-  let r = modulus;
-  let s = 0;
-  let next = 1;
-  while (a !== 0) {
-    const q = Math.floor(r / a);
-    [r, a] = [a, r % a];
-    [s, next] = [next, s - q * next];
-  }
-  assert.equal(r, 1);
-  return (s + modulus) % modulus;
 }
 
 function* rowOne(n, parts) {
@@ -235,46 +223,6 @@ const middlePrimes = {
   "15,1,4,1": [7], "17,1,7,1": [919, 631, 11, 409],
   "19,1,5,1": [571], "19,1,5,3": [7],
 };
-
-const mod = (x, p) => (x % p + p) % p;
-function gcd(a, b) {
-  while (b !== 0) [a, b] = [b, a % b];
-  return a;
-}
-
-function jacobi(a, modulus) {
-  a = mod(a, modulus);
-  let sign = 1;
-  while (a !== 0) {
-    while (a % 2 === 0) {
-      a /= 2;
-      if (modulus % 8 === 3 || modulus % 8 === 5) sign = -sign;
-    }
-    [a, modulus] = [modulus, a];
-    if (a % 4 === 3 && modulus % 4 === 3) sign = -sign;
-    a %= modulus;
-  }
-  return modulus === 1 ? sign : 0;
-}
-
-function powerMod(a, e, p) {
-  let value = 1;
-  for (; e > 0; e = Math.floor(e / 2)) {
-    if (e % 2) value = value * a % p;
-    a = a * a % p;
-  }
-  return value;
-}
-
-function order(modulus) {
-  let r = 2 % modulus;
-  let e = 1;
-  while (r !== 1) {
-    r = 2 * r % modulus;
-    e++;
-  }
-  return e;
-}
 
 function periodTest(size, lambda, k, u, middle, primes) {
   const modulus = size ** (middle ? 3 : 2);

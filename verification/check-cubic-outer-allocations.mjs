@@ -1,0 +1,210 @@
+import assert from "node:assert/strict";
+import { gcd, inverse, jacobi, mod, orderOfTwo, powerMod } from "./exact-modular.mjs";
+
+const maximumFactorProduct = 53;
+const primeLimit = 100_000;
+const maximumPeriod = 100_000_000_000;
+const maximumResidues = 40_000;
+const refinementRounds = 14;
+const additionalRounds = 8;
+
+function factor(value) {
+  const factors = [];
+  for (let prime = 2; prime * prime <= value; prime += prime === 2 ? 1 : 2) {
+    let order = 0;
+    while (value % prime === 0) {
+      value /= prime;
+      order++;
+    }
+    if (order) factors.push({ prime, order });
+  }
+  if (value > 1) factors.push({ prime: value, order: 1 });
+  return factors;
+}
+
+function orderAtPrime(prime) {
+  let order = prime - 1;
+  for (const { prime: divisor } of factor(order)) {
+    while (order % divisor === 0 && powerMod(2, order / divisor, prime) === 1) {
+      order /= divisor;
+    }
+  }
+  return order;
+}
+
+function divisors(value) {
+  const result = [1];
+  for (const { prime, order } of factor(value)) {
+    const previous = result.slice();
+    for (let exponent = 1; exponent <= order; exponent++) {
+      for (const divisor of previous) result.push(divisor * prime ** exponent);
+    }
+  }
+  return result.sort((a, b) => a - b);
+}
+
+function primePeriods() {
+  const composite = new Uint8Array(primeLimit + 1);
+  const periods = [];
+  for (let p = 2; p <= primeLimit; p++) {
+    if (composite[p]) continue;
+    for (let multiple = p * p; multiple <= primeLimit; multiple += p) composite[multiple] = 1;
+    if (p > 2) periods.push({ p, order: orderAtPrime(p) });
+  }
+  return periods;
+}
+
+function initialResidues({ m, v, t, sign, a, b }, period) {
+  const residues = [];
+  for (let d = 0; d < period; d++) {
+    const z = sign * v * powerMod(2, d, m * m);
+    if (mod(t * (z + 1) - m, a * a) === 0 && mod(t * (z - 1) - m, b * b) === 0) {
+      residues.push(d);
+    }
+  }
+  return residues;
+}
+
+function passesSquareTest({ m, v, t, sign }, d, { p, order, reciprocal }) {
+  const z = mod(sign * v * powerMod(2, d % order, p), p);
+  const square = z * z % p;
+  const factor = mod(t * (square - 1) - m * z + m, p);
+  const numerator = mod((2 * square - 1) * factor, p);
+  const value = mod(1 + 4 * numerator * reciprocal, p);
+  return value === 0 || powerMod(value, (p - 1) / 2, p) === 1;
+}
+
+// The search order only selects tests. Each accepted refinement checks a whole period.
+function chooseTest(branch, state, candidates) {
+  let best;
+  for (const candidate of candidates) {
+    if (state.used.has(candidate.p)) continue;
+    const lift = candidate.order / gcd(state.period, candidate.order);
+    if (lift * state.residues.length > maximumResidues ||
+        lift > Math.floor(maximumPeriod / state.period) ||
+        lift > (best ? best.lift * 3 + 12 : 500)) continue;
+    const period = state.period * lift;
+    const residues = [];
+    for (const start of state.residues) {
+      for (let d = start; d < period; d += state.period) {
+        if (passesSquareTest(branch, d, candidate)) residues.push(d);
+      }
+    }
+    if (!residues.length) return { p: candidate.p, period, residues };
+    if (residues.length === state.residues.length * lift) continue;
+    const score = residues.length + lift / 2;
+    if (!best || score < best.score) best = { p: candidate.p, period, residues, lift, score };
+  }
+  return best;
+}
+
+function applyTests(branch, state, candidates, rounds) {
+  for (let step = 0; step < rounds && state.residues.length; step++) {
+    const next = chooseTest(branch, state, candidates);
+    if (!next) return;
+    state.period = next.period;
+    state.residues = next.residues;
+    state.used.add(next.p);
+  }
+}
+
+function quartic({ m, t }, z) {
+  const x = BigInt(z);
+  const product = BigInt(m);
+  return product * (product + 4n * (2n * x * x - 1n) *
+    (BigInt(t) * (x * x - 1n) - product * x + product));
+}
+
+function checkJacobiCycle(constant, period) {
+  const maximumExactConstant = BigInt(Number.MAX_SAFE_INTEGER) / 4n;
+  if (constant <= 1n || constant % 2n === 0n || constant > maximumExactConstant) {
+    return false;
+  }
+  let oddPart = period;
+  let twoOrder = 0;
+  while (oddPart % 2 === 0) {
+    oddPart /= 2;
+    twoOrder++;
+  }
+  if (twoOrder < 1) return false;
+
+  let radical = 1;
+  let squarefree = 1;
+  let exponentPeriod = 1;
+  for (const { prime, order } of factor(Number(constant))) {
+    radical *= prime;
+    if (order % 2 !== 0) squarefree *= prime;
+    const primeOrder = orderAtPrime(prime);
+    exponentPeriod = exponentPeriod / gcd(exponentPeriod, primeOrder) * primeOrder;
+  }
+  if (squarefree === 1) return false;
+  const witnesses = divisors(oddPart);
+  const bigPeriod = BigInt(exponentPeriod);
+  const seen = new Set();
+  for (let residue = powerMod(2, twoOrder, exponentPeriod); !seen.has(residue);
+    residue = 2 * residue % exponentPeriod) {
+    seen.add(residue);
+    const works = witnesses.some((divisor) => {
+      const exponent = Number(BigInt(residue) * BigInt(divisor) % bigPeriod);
+      const modulusResidue = mod(1 + powerMod(2, exponent, radical), radical);
+      return gcd(radical, modulusResidue) === 1 && jacobi(modulusResidue, squarefree) === -1;
+    });
+    if (!works) return false;
+  }
+  return true;
+}
+
+function smallRowForProgression(branch, { period, residues }) {
+  const seed = Math.min(...residues);
+  if (seed > 10) return null;
+  const x = branch.v * 2 ** seed;
+  if (x > branch.m + 1) return null;
+  const commonPeriod = residues.reduce((common, d) => gcd(common, d - seed), period);
+  if (!checkJacobiCycle(quartic(branch, -branch.sign * x), commonPeriod)) return null;
+  return 2 * x * x;
+}
+
+function* parameters(m) {
+  for (let v = 1; 2 * v + 1 <= m; v += 2) {
+    for (let t = 1; t < 2 * m; t += 2) {
+      if (gcd(t, m) !== 1 || (t - m) % v !== 0) continue;
+      for (const a of divisors(m)) {
+        const b = m / a;
+        if (gcd(a, b) !== 1) continue;
+        for (const sign of [-1, 1]) yield { m, v, t, sign, a, b };
+      }
+    }
+  }
+}
+
+const primeData = primePeriods();
+let initialBranches = 0;
+let periodicExclusions = 0;
+let jacobiExclusions = 0;
+let largestSmallRow = 0;
+const open = [];
+for (let m = 7; m <= maximumFactorProduct; m += 2) {
+  const initialPeriod = orderOfTwo(m * m);
+  const candidates = primeData.filter(({ p }) => m % p !== 0).map(({ p, order }) =>
+    ({ p, order, reciprocal: inverse(m % p, p) }));
+  for (const branch of parameters(m)) {
+    const state = { period: initialPeriod, residues: initialResidues(branch, initialPeriod), used: new Set() };
+    if (!state.residues.length) continue;
+    initialBranches++;
+    applyTests(branch, state, candidates, refinementRounds);
+    let smallRow = state.residues.length ? smallRowForProgression(branch, state) : null;
+    if (state.residues.length && smallRow === null) {
+      applyTests(branch, state, candidates, additionalRounds);
+      smallRow = state.residues.length ? smallRowForProgression(branch, state) : null;
+    }
+    if (!state.residues.length) periodicExclusions++;
+    else if (smallRow !== null) {
+      jacobiExclusions++;
+      largestSmallRow = Math.max(largestSmallRow, smallRow);
+    } else open.push({ branch, period: state.period, residues: state.residues.slice(0, 20) });
+  }
+}
+assert.deepEqual(open, []);
+assert.equal(initialBranches, periodicExclusions + jacobiExclusions);
+console.log(`Outer allocations m=7..${maximumFactorProduct}: ${initialBranches} branches after the initial congruences`);
+console.log(`${periodicExclusions} excluded by periodic square tests, ${jacobiExclusions} reduced to rows n <= ${largestSmallRow} by Jacobi cycles`);

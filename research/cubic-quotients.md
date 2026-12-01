@@ -301,6 +301,31 @@ $$
 
 The Node.js checker verifies the exact periods, auxiliary primes, constants and full doubling orbits with the usual `node verification/check-cubic-quotients.mjs` command. [Exact periodic and Jacobi replays](../verification/check-cubic-quotients.mjs)
 
+### Replay for larger fixed allocation products
+
+The same method works with $u=v^2$ and $Z=\epsilon v2^d$ as long as $m$ is in a fixed tested range. The starting congruences are
+
+$$
+t(Z+1)\equiv m\pmod{a^2},\qquad
+t(Z-1)\equiv m\pmod{b^2},
+\quad m=ab,\quad \gcd(a,b)=1.
+$$
+
+The first follows from $2a^2\ell=tF-\epsilon m$. For the second use
+$\ell(M/C)=(t(Z+1)-m)(Z-1)/(2m)\equiv1\pmod b$ and $b\mid Z-1$.
+The condition $\gcd(a,b)=1$ follows from the coprimality of $X-1$ and $X+1$.
+For each fixed $m$ the verifier exhausts odd $v,t$, signs and factor splits, using $2v+1\le m$, $1\le t\le2m-1$, $\gcd(t,m)=1$ and $t\equiv m\pmod v$. It starts at the order of two modulo $m^2$ and tests the square quotient of (16) at auxiliary primes up to $100{,}000$. Every refinement tests a complete period. The choice of prime affects runtime and whether the search finds a certificate, while each retained period is exact.
+
+When a finite sieve leaves a nonempty residue set, take its least residue $d_0$ and replace the period by the gcd of the period and all differences from $d_0$. This gives one containing progression. If $d\ne d_0$, use the same odd divisors of the containing period and the same moduli $N=2^{2^r e}+1$ with $r=v_2(d-d_0)$. Now use the full integer right-hand side of (16) at $Z=-\epsilon v2^{d_0}$ as the constant $c$. The check uses the order of two modulo $\operatorname{rad}(c)$. At every state it requires $\gcd(N,c)=1$ and Jacobi symbol $-1$ for $N$ over the squarefree part of $c$. The coprimality check retains primes occurring to even order in $c$, since discarding them from both tests could admit an invalid witness. Because $N\equiv1\pmod4$, reciprocity gives $(c/N)=-1$ and hence a contradiction. When the check succeeds only the small row $n=2(v2^{d_0})^2$ remains. [General verifier](../verification/check-cubic-outer-allocations.mjs)
+
+Run `node verification/check-cubic-outer-allocations.mjs` from the repository root. Across the odd products $7\le m\le53$, the starting congruences retain 3,052 parameter choices. The square tests exclude 3,001. The Jacobi checks reduce the other 51 to explicit rows with $n\le5408$. The omitted case $X\le m+1$ already has $n\le5832$ throughout the tested range. The bounded cubic replay covers both sets of rows under the original dyadic reduction. Together with the smaller products, this proves at every height
+
+$$
+\boxed{m\ge\max(55,2\sqrt u+1)}
+$$
+
+for either orientation of either outer group on any twice-square counterexample. This calculation has a cutoff on the allocation product $m$ and has no cutoff on the row height. [Cubic bounded replay](#bounded-replay)
+
 ## Bounded replay
 
 Run `node verification/check-cubic-quotients.mjs 30000000` from the repository root. In this height range there are $161$ rows satisfying the known dyadic reduction. The row-one CRT generates $472$ admissible columns, $146$ also pass row zero, and none passes every low label. The checker factors the three short numerator factors, retains active $3$-powers at their full height, compares CRT against direct columns through $n=500$, and checks full Lucas on any low survivor. The individual quotient controls $(n,j,t,p)=(20480,5,0,5)$ and $(32,6,2,5)$ both have $f_p=1$ and give the extra order in the predicted shifted product.
@@ -313,4 +338,4 @@ The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ whe
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. For $m=7$, the cofactor bound gives $\sqrt u=1$ or $3$, and the next step is to sieve the two sequences $Z=\epsilon\sqrt u\,2^d$ and look for periodic Jacobi certificates. The general low-lift regime still calls for a bound that works when $m$ grows or the odd cofactor is nonsquare.
+The open cubic regime allows all allocation products and the quartic coefficients to grow. The general low-lift regime still calls for a bound that works for growing $m$ or nonsquare odd cofactors. For a test beyond the fixed-factor calculation, try a congruence with an odd-prime root of unity if a containing progression fails the two-adic Jacobi check. Start with $\Phi_3(2^q)$, where the quartic remainder is linear in $2^q$.
