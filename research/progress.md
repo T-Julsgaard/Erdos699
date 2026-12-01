@@ -1,20 +1,21 @@
 # Current research progress
 
-**The first quartic checkpoint is complete.** In both classes the low labels for the same column give an exact two-divisibility and square system. It implies $Q_0^4Q_3E<n/15$ at $48\bmod72$ and $Q_0^4Q_3E<n/7$ at $27\bmod72$, where $Q_t$ is the part of $n-t$ supported on primes at least five and $E$ is the endpoint group on $n-3$. This excludes a growing-cofactor size range at all heights. It leaves a residual branch and establishes no last row. [Proof and bounded checks](quartic-columns.md)
+**The quartic checkpoint is complete.** The same-column low labels give an exact divisibility and square system and imply two weighted cofactor bounds. They exclude both classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. They also force quantitative carries at both selected smooth primes. The intermediate growing-cofactor branch remains open. The active item is now the comparison of six with seven. [Column model](quartic-columns.md) · [Conic, carries and exponent replay](quartic-power-pairs.md)
 
 ## Start here
 
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Read the [cofactor exclusion and exact row equation](quartic-columns.md#a-cofactor-exclusion-at-every-height). Write $n/3=Pu$ and $(n-3)/3=P'v$. A candidate must have $u^4E<P'$, so each exponent pair has at most one possible $u$, the least positive inverse of $P$ modulo $P'$. Enumerate those pairs in a stated higher-height domain. Track actual rows separately from growth profiles, and test which rows also meet the known product bound on $uv$.
-3. Compare the remaining growth ranges with [Chhoda's quartic invariant, §8](https://zenodo.org/records/23217290) when the manuscript is accessible. The [fixed-slope and adjacent-row source](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/indices_4_5_row_zero.md) was read and compared. The full Zenodo manuscript could not be fetched during the first checkpoint.
+2. Compare the profile $(r_2,r_3,r_5)=(2,1,0)$ at six with the position-sensitive witnesses at seven. Reconstruct the exact degree-twelve carry inequality and one rational seven witness, then identify the specific clause and numerical gap when the seventh numerator row is removed. [Research queue](attack-plan.md#2-transfer-the-methods-selectively)
+3. Use the quartic relationship between exact residue groups and smooth carries to test the first surviving six profile with actual column data. Keep the reported completion at seven distinct from the locally replayed checks.
 
-The power-pair enumeration is the next quartic test because the new bound leaves at most one candidate per pair. If it reveals only the known small-cofactor obstruction and supplies no new inequality, the next queue item is the comparison of six with seven. [Transfer criteria](attack-plan.md#2-transfer-the-methods-selectively)
+Six comes next because the quartic high-height enumeration leaves only the unit branch in its finite domain, whereas exact growing cofactor profiles still survive the algebraic bounds. The quartic comparison against [Chhoda's §8 invariant](https://zenodo.org/records/23217290) remains pending because the manuscript could not be fetched. Its existing bounds were not counted as coverage for our replay.
 
 ## Checks already available
 
 - The independent checker covers the valuation and digit formulas on small rows, and reproduces both finite inputs in Chhoda's large-index argument. It does not check the all-height claims for seven or nine. [Checker](../verification/check-foundations.mjs) · [Verification record](phase-1.md#october-manuscript-audit)
 - The queue contains two explicit per-prime controls. Use $(n,i,j,p)=(32,4,10,5)$ for a carry above the low block, and $(26,5,6,5)$ for the full power at the endpoint $p=i$. The repeated-root control is $(n,j)=(27,6)$ in the quartic row $t=2$. [Controls](attack-plan.md#1-start-with-one-common-column-model)
 - The [quartic checker](../verification/check-quartic-columns.mjs) compares the square-split test and direct low labels on 694,583 pairs through $n=10{,}000$. Run it with argument $100000000$ to replay the larger check. In that scan 4 rows in the $48$ class and 7 in the $27$ class pass the new row bound. None has a column passing the first three low-label rows. [Domain, counts and quotient controls](quartic-columns.md#exact-bounded-calculation)
+- The [quartic exponent checker](../verification/check-quartic-power-pairs.mjs) with argument $1000$ checks 6,947,892 exponent pairs per class through $10^{1000}$. Its four surviving rows all have $Q_0=1$, and the unit-cofactor proof reduces them to the shorter column replay. [Exponent enumeration](quartic-power-pairs.md#enumeration-in-the-exponent-plane)
 
 ## Working frontier
 

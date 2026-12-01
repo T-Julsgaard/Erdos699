@@ -106,6 +106,7 @@ function checkSmallRows() {
         const byLabels = rows.map((row, t) => lowPasses(j, row, t));
         const h = BigInt(j) * BigInt(n - j);
         const h1 = h - BigInt(n - 1);
+        const conic = BigInt(n - 1) * BigInt(n - 2) - h;
         const middle = gcd(q2, h1);
         const ends = gcd(q3, h);
         const byProducts = [
@@ -115,6 +116,9 @@ function checkSmallRows() {
           h1 % (q3 / ends) === 0n,
         ];
         assert.deepEqual(byProducts, byLabels);
+        if (byLabels[1]) assert.equal(conic % q1, 0n);
+        if (byLabels[2]) assert.equal(conic % (q2 / middle), 0n);
+        if (byLabels[3]) assert.equal(conic % (q3 / ends), 0n);
         for (let t = 0; t <= 3; t++) rowPasses[t] += Number(byLabels[t]);
         const low = byLabels.every(Boolean);
         assert.equal(squareSplitPasses(n, j, rough, c1), low);
