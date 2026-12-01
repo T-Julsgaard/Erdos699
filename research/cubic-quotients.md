@@ -245,7 +245,18 @@ $$
 
 The coefficient valuations in ascending order are $(0,2,2,3,3)$. Their lower Newton polygon at two has a single segment of slope $3/4$, so each root has valuation $-3/4$. The product of the roots of any factor over $\mathbb Q_2$ must have integral valuation, so the factor has degree divisible by four. Thus the quartic is irreducible over $\mathbb Q_2$ and has distinct roots. The point $(Z,w)=(1,m)$ supplies a rational seed for integral-point enumeration. To recover a candidate, require $Z$ even, $m\mid Z^2-1$, and $w/m$ an odd integer. Then check the original missing and extra factors, the appropriate column range and residue label. Hence each fixed bound on $m$ gives an effectively finite branch even though the outer group itself may grow.
 
-At $m=t=1$, Magma V2.30-1 returned $(Z,|w|)=(-2,13),(-1,3),(0,1),(1,1)$. Any such row has $n\le8$ and lies in the bounded replay. This excludes $C_0=X\pm1$ and $C_2=X\pm1$ at every height. Inequality (15) also rules out $B=X\pm1$ once $X\ge6$. Run `magma verification/check-cubic-square-splits.m` or paste that script into the online calculator. [Quartic replay](../verification/check-cubic-square-splits.m) · [Magma Handbook](https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html#174)
+The actual column also forces $\gcd(t,m)=1$. For $p^e\Vert a$, the group allocation gives $p^e\Vert F$ and $p\nmid b$. Thus $tF=2a^2\ell+\epsilon m$ has order exactly $e$ at $p$. For $p\mid b$, the quantities $a,\ell,F$ are units at $p$, since $p\mid C$ and $\ell(M/C)\equiv1\pmod C$. Reducing $tF=2a^2\ell+\epsilon m$ again gives $p\nmid t$. Also $u\mid x$ implies $u\mid\ell$ by (3). Since $\sqrt u\mid X$, reducing the same equation modulo $\sqrt u$ gives $t\equiv m\pmod{\sqrt u}$. Once $m=1$ is excluded, we have $t\ne m$ by coprimality. The difference is even, so $2\sqrt u\le |t-m|\le m-1$. Consequently $m\ge 2\sqrt u+1$. If $X\le m+1$ this bound follows directly from $X\ge4\sqrt u$ for $h\ge5$ on this branch. The smaller $h$ is covered by the bounded replay.
+
+Magma V2.30-1 returned the following complete lists for the four quartics with $m\le3$, including the coprimality control $m=t=3$.
+
+| $(m,t)$ | $(Z,\lvert w\rvert)$ |
+| --- | --- |
+| $(1,1)$ | $(-2,13),(-1,3),(0,1),(1,1)$ |
+| $(3,1)$ | $(-1,9),(1,3),(2,3)$ |
+| $(3,3)$ | $(-2,39),(-1,9),(0,3),(1,3)$ |
+| $(3,5)$ | $(-4,183),(-2,45),(-1,9),(1,3)$ |
+
+Each list has $X\le m+1$, so together with the bounded replay these exclude $m\le3$ for both orientations of either outer group. In particular $C_0$ and $C_2$ cannot equal $X\pm1$. Inequality (15) also rules out $B=X\pm1$ once $X\ge6$. Run `magma verification/check-cubic-square-splits.m` or paste that script into the online calculator. The four checks took 13.63 seconds of reported Magma time. A wider batch with $m=1,3,5,7$ reached the web calculator time limit at $(m,t)=(5,1)$. That branch remains open. [Quartic replay](../verification/check-cubic-square-splits.m) · [Magma Handbook](https://docs.magma-maths.org/v2.30-1/ArithmeticGeometry/EllipticCurvesOverQAndNumberFields/intro-2.html#174)
 
 ## Bounded replay
 
@@ -259,4 +270,4 @@ The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ whe
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. For twice-square rows, (16) gives the next reproducible test at $m=3$ and $t=1,3,5$. The general low-lift regime still calls for a bound that works when those coefficients grow or the odd cofactor is nonsquare.
+The open cubic regime has larger groups and allows the coefficients of the associated quartics to grow. The row test removes 180 of 387 rows in the larger replay. For twice-square rows, the next concrete quartic is $(m,t)=(5,1)$, where the direct integral-point routine exceeded the online time limit. Its coefficients are $[40,-200,140,100,-55]$ in descending order. The general low-lift regime still calls for a bound that works when those coefficients grow or the odd cofactor is nonsquare.
