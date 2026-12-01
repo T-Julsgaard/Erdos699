@@ -1,0 +1,246 @@
+import assert from "node:assert/strict";
+
+function components(value) {
+  const result = [];
+  for (let p = 2; p * p <= value; p++) {
+    let power = 1;
+    while (value % p === 0) {
+      value /= p;
+      power *= p;
+    }
+    if (p >= 3 && power > 1 && power !== 3) result.push({ p, power });
+  }
+  if (value >= 5) result.push({ p: value, power: value });
+  return result;
+}
+
+function inverse(a, modulus) {
+  let r = modulus;
+  let s = 0;
+  let next = 1;
+  while (a !== 0) {
+    const q = Math.floor(r / a);
+    [r, a] = [a, r % a];
+    [s, next] = [next, s - q * next];
+  }
+  assert.equal(r, 1);
+  return (s + modulus) % modulus;
+}
+
+function* rowOne(n, parts) {
+  const modulus = parts.reduce((a, { power }) => a * power, 1);
+  let residues = [0];
+  for (const { power } of parts) {
+    const cofactor = modulus / power;
+    const idempotent = cofactor * inverse(cofactor % power, power);
+    residues = residues.concat(residues.map((a) => (a + idempotent) % modulus));
+  }
+  for (const a of residues) {
+    for (let j = a; 2 * j <= n; j += modulus) if (j >= 4) yield j;
+  }
+}
+
+function digitsPass(n, j, p) {
+  while (j > 0) {
+    if (j % p > n % p) return false;
+    n = Math.floor(n / p);
+    j = Math.floor(j / p);
+  }
+  return true;
+}
+
+function replay(limit) {
+  let rows = 0;
+  let rowOneColumns = 0;
+  let firstTwo = 0;
+  let allLow = 0;
+  for (let two = 4; two <= limit; two *= 2) {
+    for (let u = 1; two * u <= limit && 3 * u ** 3 < two; u += 2) {
+      const n = two * u;
+      if (n < 8) continue;
+      const parts = [0, 1, 2].map((t) => components(n - t));
+      const candidates = [...rowOne(n, parts[1])];
+      rows++;
+      if (n <= 500) {
+        const direct = [];
+        for (let j = 4; 2 * j <= n; j++) if (parts[1].every(({ power }) => j % power <= 1)) direct.push(j);
+        assert.deepEqual(candidates.slice().sort((a, b) => a - b), direct);
+      }
+      for (const j of candidates) {
+        rowOneColumns++;
+        if (!parts[0].every(({ power }) => j % power === 0)) continue;
+        firstTwo++;
+        if (!parts[2].every(({ power }) => j % power <= 2)) continue;
+        allLow++;
+        const full = parts.every((row) => row.every(({ p }) => digitsPass(n, j, p)));
+        assert.ok(!full, `Bad row found: n=${n}, j=${j}`);
+      }
+    }
+  }
+  console.log(`Exact cubic replay through ${limit}: ${rows} rows, ${rowOneColumns} row-one columns, ${firstTwo} also row zero, ${allLow} all low labels`);
+}
+
+function checkGroupControls() {
+  const candidates = [];
+  for (const B of [3, 5, 7]) {
+    for (const lambda of [1, 3]) {
+      if (lambda === 3 && B % 3 === 0) continue;
+      for (let r = 1; 2 * r < lambda * B; r++) {
+        if (r % B === 0 || (lambda === 3 && r % 3 === 0)) continue;
+        let odd = r;
+        let power = 0;
+        while (odd % 2 === 0) {
+          odd /= 2;
+          power++;
+        }
+        if (power % 2 === 0 && (odd + lambda * B) % 8 === 0) {
+          candidates.push({ B, lambda, r });
+        }
+      }
+    }
+  }
+  assert.deepEqual(candidates, [{ B: 5, lambda: 3, r: 1 }, { B: 5, lambda: 3, r: 4 },
+    { B: 7, lambda: 1, r: 1 }]);
+  const residues7 = new Set([1, 2, 4]);
+  assert.ok([...residues7].every((r) => 3 * r % 7 !== 1));
+  assert.equal(2n ** 147n % 343n, 1n);
+  assert.notEqual(2n ** 49n % 343n, 1n);
+  assert.notEqual(2n ** 21n % 343n, 1n);
+  assert.equal(5 * 16 ** 2 + 6 * 16 - 4, 7 * 14 ** 2);
+  assert.ok(243n ** 5n < 30_000_000n * 8n ** 5n);
+
+  for (const [n, j, t] of [[20480, 5, 0], [32, 6, 2]]) {
+    assert.ok(digitsPass(n, j, 5));
+    assert.equal((n - t) / 5 % 5, 1);
+    assert.equal(j % 5, t / 2);
+    const shifted = (j - t / 2) * (n - j - t / 2);
+    assert.equal(shifted % 125, 0);
+    assert.notEqual(shifted % 625, 0);
+  }
+  console.log("Small middle groups, dyadic period and two quotient-lift controls checked");
+}
+
+const outerPrimes = {
+  "3,1,1,1": [673, 5], "3,1,2,1": [7],
+  "5,1,1,1": [11], "5,1,1,3": [3], "5,1,2,1": [41], "5,1,2,3": [11],
+  "5,1,3,1": [11], "5,1,3,3": [11], "5,1,4,1": [11], "5,1,4,3": [3],
+  "5,3,7,7": [11], "5,3,11,11": [13], "5,3,13,13": [31], "5,3,14,7": [11],
+  "7,1,2,1": [127], "7,1,3,1": [127], "7,1,4,1": [113, 1429],
+  "7,1,5,1": [673, 257, 1249, 2029, 131, 911, 71], "7,1,5,15": [337],
+  "7,1,6,1": [337], "7,3,2,1": [43], "7,3,5,1": [337], "7,3,8,1": [43],
+  "7,3,11,1": [337], "7,3,17,1": [127], "7,3,20,1": [43],
+  "9,1,1,1": [17, 37], "9,1,2,1": [73], "9,1,4,1": [73], "9,1,5,1": [109],
+  "9,1,5,5": [7], "9,1,7,1": [37], "9,1,7,7": [31], "9,1,8,1": [73],
+};
+const middlePrimes = {
+  "11,1,5,1": [89], "11,1,5,3": [3], "13,1,3,1": [53], "13,1,3,3": [79],
+  "15,1,4,1": [7], "17,1,7,1": [919, 631, 11, 409],
+  "19,1,5,1": [571], "19,1,5,3": [7],
+};
+
+const mod = (x, p) => (x % p + p) % p;
+function gcd(a, b) {
+  while (b !== 0) [a, b] = [b, a % b];
+  return a;
+}
+
+function powerMod(a, e, p) {
+  let value = 1;
+  for (; e > 0; e = Math.floor(e / 2)) {
+    if (e % 2) value = value * a % p;
+    a = a * a % p;
+  }
+  return value;
+}
+
+function order(modulus) {
+  let r = 2 % modulus;
+  let e = 1;
+  while (r !== 1) {
+    r = 2 * r % modulus;
+    e++;
+  }
+  return e;
+}
+
+function periodTest(size, lambda, k, u, middle, primes) {
+  const modulus = size ** (middle ? 3 : 2);
+  let period = order(modulus);
+  if (lambda === 3) period = period * 6 / gcd(period, 6);
+  const target = mod(1 + lambda * size * inverse(k % modulus, modulus), modulus);
+  let residues = Array.from({ length: period }, (_, h) => h).filter((h) =>
+    u * powerMod(2, mod(h - 1, period), modulus) % modulus === target &&
+    (lambda !== 3 || u * powerMod(2, h, 9) % 9 === mod(1 + 3 * size * inverse(k % 9, 9), 9)));
+  const nonemptyInitially = residues.length > 0;
+  for (const p of primes) {
+    assert.ok(lambda * size % p !== 0);
+    for (let d = 2; d * d <= p; d++) assert.notEqual(p % d, 0);
+    const newPeriod = period * order(p) / gcd(period, order(p));
+    const squares = new Set(Array.from({ length: p }, (_, x) => x * x % p));
+    const reciprocal = inverse(lambda * size % p, p);
+    const lifted = [];
+    for (const a of residues) {
+      for (let h = a; h < newPeriod; h += period) {
+        const n = u * powerMod(2, h, p) % p;
+        const term = k * reciprocal * (n - 1) * (n - 2);
+        const square = middle ? n * n - 2 * term : 1 + 4 * term;
+        if (squares.has(mod(square, p))) lifted.push(h);
+      }
+    }
+    period = newPeriod;
+    residues = lifted;
+  }
+  return { nonemptyInitially, residues, period };
+}
+
+function checkPeriodicGroups() {
+  const outerLeft = [];
+  const outerRight = [];
+  const middleSurvivors = [];
+  for (const middle of [false, true]) {
+    const sizes = middle ? [3, 5, 7, 9, 11, 13, 15, 17, 19, 21] : [3, 5, 7, 9];
+    for (const size of sizes) {
+      for (const lambda of [1, 3]) {
+        if (gcd(size, lambda) > 1) continue;
+        for (let k = 1; k < lambda * size; k++) {
+          if (gcd(k, lambda * size) > 1) continue;
+          if (middle) {
+            if (2 * k >= lambda * size) continue;
+            let odd = k;
+            let e = 0;
+            for (; odd % 2 === 0; odd /= 2) e++;
+            if (e % 2 || (odd + lambda * size) % 8) continue;
+          }
+          const us = new Set();
+          for (let v = 1; v <= k; v += 2) {
+            if (k % (middle ? v * v : v) !== 0) continue;
+            us.add(v);
+            if (lambda === 1 && v % 3 !== 0) us.add(3 * v);
+          }
+          for (const u of us) {
+            if ((lambda === 3 || size % 3 === 0) && u % 3 === 0) continue;
+            const key = [size, lambda, k, u].join();
+            const primes = (middle ? middlePrimes : outerPrimes)[key] ?? [];
+            const { nonemptyInitially, residues, period } = periodTest(size, lambda, k, u, middle, primes);
+            if (primes.length) assert.ok(nonemptyInitially && residues.length === 0, key);
+            if (!residues.length) continue;
+            const survivor = [size, lambda, k, u, period, ...residues];
+            if (middle) middleSurvivors.push(survivor);
+            else if (4 * k > lambda * size) outerLeft.push(survivor);
+            else outerRight.push(survivor);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(outerLeft, []);
+  assert.deepEqual(outerRight, [[7, 1, 1, 1, 21, 4]]);
+  assert.deepEqual(middleSurvivors, [[7, 1, 1, 1, 147, 4], [15, 1, 1, 1, 900, 5]]);
+  console.log("Periodic cubic sieve: one small outer branch and two small middle branches survive");
+}
+
+const limit = Number(process.argv[2] ?? "30000000");
+assert.ok(Number.isInteger(limit) && 64 <= limit && limit <= 1_000_000_000);
+checkGroupControls();
+checkPeriodicGroups();
+replay(limit);

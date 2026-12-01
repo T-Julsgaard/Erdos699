@@ -1,0 +1,86 @@
+# Quotient lifts and small groups at index three
+
+For a bad cubic pair use the established reductions $n=2^h u$, $u$ odd, $h\ge2$, $3u^3<2^h$, and $4\le j< n/2$. Put $k=n-j,\ D=k-j,\ H=jk,\ H_1=(j-1)(k-1)$ and $M=(n-2)/2$. The three nonempty groups $C_0,C_1,C_2$ partition the full odd prime powers of $M$ according to $j\bmod p^e=0,1,2$. An inactive component $3^1$ still has one of the three labels. Use
+
+$$
+B=C_1,\quad A=C_0C_2,\quad \frac{H}{n-1}=\frac{\kappa}{\lambda},
+\quad \lambda\in\{1,3\},\quad Q_1=\frac{n-1}{\lambda}.
+$$
+
+The fraction is reduced. If $\lambda=3$, then $v_3(n-1)=1$ and $j,k\equiv2\bmod3$. The latter follows since $n\equiv1\bmod3$ and $3\nmid H$. In all cases $Q_1\mid H,H_1$, and the prime powers of $Q_1$ split into the two labels on $n-1$. This notation includes a possible inactive factor $3$ in $Q_1$ exactly when the actual column permits it. [Cubic reductions and original group bounds](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md)
+
+## What the actual quotient digits give
+
+Let $g=\gcd(n,j)$. For active odd full components $p^e$ on row zero and in the middle group $B$ on row two, use $N=(n-t)/p^e$ and $f_p=v_p(N-1)$. A bad column has $N>1$ whenever this test is used, since the two shifted quotients are positive and sum to $N$. Put $W_0,W_1$ equal to the respective products of $p^{f_p}$. At these labels both shifted column coordinates contain $p^e$. If the quotient of $N$ encodes one in its first $f_p$ digits, one shifted column coordinate contains an extra factor $p^{f_p}$. This uses the same [quotient lift as at four](canonical-blocks.md#keeping-extra-rough-factors-from-the-actual-column). No extra factor is assigned at inactive $3^1$.
+
+The two divisibilities retaining these factors are
+
+$$
+g^2 Q_1 A W_0\mid H,\qquad Q_1B^2W_1\mid H_1 .
+\tag{1}
+$$
+
+For example, the adjacent row identity with groups from $n-1,n-2$ places the row-one label-zero group together with $B$ in $k-1$, and the label-one group together with $B$ in $j-1$. The same $j$ also chooses which of these factors receives each lift in $W_1$. Taking their product retains $Q_1B^2W_1$. In the first condition $g$ divides both coordinates, and the two outer groups each divide one of them. The odd rough parts of the distinct rows are coprime, and $g$ is coprime to $Q_1,M$.
+
+By multiplying (1) with powers two and one, respectively, and using $H\le n^2/4,\ H_1\le(n-2)^2/4$, one obtains
+
+$$
+\boxed{g^4 W_0^2 W_1\le\frac{\lambda^3n^4}{16(n-1)^3}
+<\frac{\lambda^3 n}{8},\qquad B>\frac{g^2W_0}{\lambda}.}
+\tag{2}
+$$
+
+The lower bound for $B$ follows from $A=M/B$ in the first condition, since $2(n-1)(n-2)>n^2$ at $n\ge8$. The second condition also gives $B^2W_1\le\lambda(n-2)^2/(4(n-1))$.
+
+In particular there is no bad pair with $g\ge n^{1/5}$ and $W_1\ge B/3$. Under these hypotheses (2) gives $g^6W_0^3<3\lambda^4 n/8$, hence $n<(243/8)^5<30{,}000{,}000$. The bounded replay below covers that range under the known cubic reduction. One sufficient condition for $W_1\ge B/3$ is $N\equiv1\bmod p^e$ at every active component of the middle group. The factor three allows for its possibly inactive component. This excludes a specified mix of a large actual column gcd and deep low quotient digits. It leaves branches with small $g$ or small $W_1$.
+
+## Small groups by exact periodic tests
+
+The outer-group equations in the earlier [bounded-group theorem](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md) take the following form. Put $C=C_0,x=k$, or $C=C_2,x=j$. Then
+
+$$
+\lambda C x(x-1)=\ell(n-1)(n-2),\qquad \ell\in\mathbb Z_{>0}.
+\tag{3}
+$$
+
+Here $x\equiv2\bmod C$; the other groups of $M$ divide $x$ or $x-1$. Also $Q_1\mid x(x-1)$, and $x(x-1)$ is even. This gives integrality in (3). For $C_0$, $\lambda C/4<\ell<\lambda C$, by $n/2<x\le n-4$. For $C_2$, $\ell<\lambda C/4$, by $x\le n/2-1$.
+
+Write $v$ for the active odd part of $u$. Then $v\mid\ell$ since $v\mid x$ and is coprime to the right-hand row factors. The only possible omitted component is a single three, so $u=v$ or $u=3v$. Reducing (3) after dividing by $C$ gives
+
+$$
+\gcd(\ell,C)=1,\qquad 2^{h-1}u\equiv1+C\lambda\ell^{-1}\pmod{C^2}.
+\tag{4}
+$$
+
+If $\lambda=3$, divide the factor three in (3) and reduce modulo three. Because $x\equiv2\bmod3$, this gives $\gcd(\ell,3)=1$ and $2^h u\equiv1+3C\ell^{-1}\bmod9$. Also $3\nmid u$ if $\lambda=3$ or $3\mid C$. Finally $Y=2x-1$ gives the square test
+
+$$
+Y^2=1+\frac{4\ell(n-1)(n-2)}{\lambda C}.
+\tag{5}
+$$
+
+For the middle group write $\kappa=Ar$. From $B^2\mid\kappa-\lambda$ one gets $\gcd(r,\lambda B)=1$ and
+
+$$
+2^{h-1}u\equiv1+B\lambda r^{-1}\pmod{B^3},\qquad
+D^2=n^2-\frac{2r(n-1)(n-2)}{\lambda B}.
+\tag{6}
+$$
+
+Also $v^2\mid r$. If $\lambda=3$, use $H=((n-1)/3)Ar\equiv1\bmod3$ and $AB\equiv1\bmod3$ to obtain $2^h u\equiv1+3Br^{-1}\bmod9$. For $B\le21$ and $n\ge256$, $H\le n^2/4$ gives $r\le\lambda Bn^2/(2(n-1)(n-2))<(\lambda B+1)/2$, hence $r<\lambda B/2$. Write $r=2^{2t}r_0$ with $r_0$ odd. Indeed $v_2(H)=v_2(r)<2h$, so $v_2(j)=v_2(k)=t<h$. Since $r\le31$, $t\le2$. The bounded replay and $3u^3<2^h$ allow $h\ge9$. Therefore $v_2(D)=t+1$, and reduction of $\lambda B D^2$ modulo $2^h$ in (6) gives $r_0+\lambda B\equiv0\bmod8$.
+
+The checker enumerates all these finite parameter choices for $C=3,5,7,9$ and $B=3,5,\ldots,21$. It applies (4) or (6) first, and then the square tests at explicitly stored auxiliary primes coprime to $\lambda C$ or $\lambda B$. Each test is periodic in $h$ with period the order of two at its modulus. The verifier lifts the surviving residues to the least common multiples of the periods and compares the resulting exact sets. For example, $C_0=3$ requires $u=1,\lambda=1$. With $\ell=1$, (4) requires $h\equiv3\bmod6$; modulo $673$, (5) permits only $h\equiv27\bmod48$, which fails modulo five. With $\ell=2$, $h\equiv5\bmod6$ gives the nonsquare three modulo seven in (5).
+
+The results are
+
+- $C_0\ge11$.
+- $C_2\ge11$ or $C_2=7$. In the latter branch $u=\lambda=\ell=1,\ h\equiv4\bmod21$, and $(2n-3)^2-7(2j-1)^2=-6$.
+- $B\ge23$ or $B=7,15$. Both small branches have $u=\lambda=r=1$. The exponent conditions are $h\equiv4\bmod147$ and $h\equiv5\bmod900$, respectively. The Pell equation is $((B-2)n+3)^2-B(B-2)D^2=4B+1$.
+
+The three Pell branches remain open in this computation. In the two middle cases, $n=16,D=14$ and $n=32,D=30$ give the inadmissible column $j=1$. For $C_2=7$, $n=16,Y=-11$ has the needed residue for $x=j$ but gives $j=-5$. These small algebraic solutions explain why a finite collection of odd-modulus periodic tests of the displayed equations cannot exclude the corresponding exponent classes. A positive admissible solution would also have to satisfy the other groups and the full Lucas conditions.
+
+## Bounded replay
+
+Run `node verification/check-cubic-quotients.mjs 30000000` from the repository root. In this height range there are $161$ rows satisfying the known dyadic reduction. The row-one CRT generates $472$ admissible columns, $146$ also pass row zero, and none passes every low label. The checker factors the three short numerator factors, retains active $3$-powers at their full height, compares CRT against direct columns through $n=500$, and checks full Lucas on any low survivor. The individual quotient controls $(n,j,t,p)=(20480,5,0,5)$ and $(32,6,2,5)$ both have $f_p=1$ and give the extra order in the predicted shifted product.
+
+The next arithmetic step is to resolve the indicated Pell branches with $n=2^h$ and the label orientation retained, or use (2) at the larger groups to force a genuine lower bound on the lifted mass. The present results do not give uniform cubic finiteness.
