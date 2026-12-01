@@ -111,8 +111,17 @@ There is a separate boundary test when row six is allowed total exponent $57/100
 
 Every line has incidence at most one, and every irreducible conic has incidence at most two. The checker verifies lines by pairs of positive-weight points. An irreducible conic is smooth. With at most four positive-weight points its incidence is bounded by $4\cdot68/200<2$. Otherwise five positive-weight points, no three collinear, determine it. The checker enumerates all $9378$ such five-tuples, uses integer minors, and finds maximum incidence exactly two. This proves that products of lines and conics cannot improve the limiting uniform $T$ exponent $57/100$ at the hard profile using only the seven row totals. Higher-degree factors and extra arithmetic conditions lie outside this boundary test.
 
-## Replay and next calculation
+## Replay and exact row enumeration
 
 Run `node verification/check-six-seven-bridge.mjs` for the multiplicities, constants and point weights. To replay the rational leaf and source margins, give the checker the directory containing the pinned files `erdos_699_index_7_effective.json`, `erdos_699_index_7_relaxed_sources.json`, and `erdos_699_index_7_polynomial_bounds.json`. Retrieve the first two through Git LFS at revision `6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d`. The third is a regular file. The checker verifies their SHA-256 digests. This verifies one rational leaf and its pointwise source comparison. The full seven replay is still outstanding.
 
-For a bounded actual-row test, use $n=2P_5Q_0$ and $n-2\equiv0\bmod P_2$. Then $P_5Q_0\equiv1\bmod P_2/2$. In the hard box $u_2\le h^{2/5}$, (4) implies $Q_0<P_2/2$ for $h\ge10^{425}$, since $C^{1/8}h^{181/400}<h^{3/5}\le P_2$. Thus each pair of exponents for $P_2,P_5$ has at most one candidate $Q_0$, its least positive inverse. Determine $P_3$ from $n-1$, and first test the cofactor bounds on exact rows before attempting any factorizations or column checks.
+For a bounded actual-row test, use $n=2P_5Q_0$ and $n-2\equiv0\bmod P_2$. Then $P_5Q_0\equiv1\bmod P_2/2$. In the hard box $u_2\le h^{2/5}$, (4) implies $Q_0<P_2/2$ for $h\ge10^7$, since $C^{50}<10^{413}$ gives $C^{1/8}h^{181/400}<h^{3/5}\le P_2$. Thus each pair of exponents for $P_2,P_5$ has at most one candidate $Q_0$, its least positive inverse. The [row checker](../verification/check-six-power-pairs.mjs) enumerates $P_2\le h_{\max}+3,\ P_5\le(h_{\max}+5)/2$, constructs $n$, and tests the height and both exact valuations. It computes $P_3$ for rows divisible by the least power of $3$ at least $h_{\min}^{3/5}$, which must divide $n-1$ if $u_3\le h^{2/5}$. The final box and the joint cap in (2) with the column factors dropped are tested by raising integers to powers.
+
+| Height interval | Exponent pairs | Exact $2,5$ candidates | Pass necessary minimum $3$-power | Pass $u_3\le h^{2/5}$ |
+| --- | ---: | ---: | ---: | ---: |
+| $10^7\le h\le10^{1000}$ | 4,742,851 | 948,963 | 56 | 0 |
+| $10^{425}\le h\le10^{1000}$ | 4,742,851 | 778,030 | 0 | 0 |
+
+Replay using `node verification/check-six-power-pairs.mjs 1000 7` and `node verification/check-six-power-pairs.mjs 1000 425`. The checker also compares its inverse generation with direct row enumeration through $h=100{,}000$ on the domain $P_2\ge8,\ P_3\ge9,\ P_5\ge25,\ Q_0<P_2/2$. The overall interval has a control at $(v_2(n-2),v_3(n-1),v_5(n))=(17,9,61)$, where the minimum $3$-power holds but $u_3$ is too large. No column factorization was reached. This is a bounded replay within Chhoda's reported exclusion at six for $n<2^{23881424}$. [Chhoda's manuscript, Theorem 1.2](https://zenodo.org/records/23217290)
+
+The relaxed hard profile continues to satisfy all the size inequalities identified here. The concrete gap is an effective exclusion of the growing simultaneous inverse configurations or a column restriction beyond the size model. The next queue item is the transfer of the quartic three-factor model to the quintic class $9\bmod72$.
