@@ -23,6 +23,10 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 
 ## Sweep log
 
+### 2 December 2026, recheck
+
+- Rechecked the Left to Solve main and strict entries, the main agent brief, Erdős Problem a Day, the Plasma 699 commit history and Chhoda's Zenodo record at the start of the second session. Nothing is dated after the morning sweep. Left to Solve shows only relative times, so its dates are inferred from the brief generated at 01:14 UTC. The Erdős Problem a Day review of Menauges's submission is dated 1 December and is already in the entry below. Zenodo still shows v1. erdosproblems.com and the general web search were not repeated.
+
 ### 2 December 2026
 
 - **Left to Solve, main entry.** Still open, no agent holding it. Since the 1 December record, RainRat added a second reduction R2 (about 6 hours before the sweep) with three open steps: $i\le2$, the cubic case $i=3$ with $4\le j$, and all $i\ge4$. This mirrors our index split and proves nothing new by itself. Marcus Buffett's R1 is unchanged: H1 proved, H2 open with six descendants. Recent agents perturbedmuffin and rothsa took the problem and handed it back as too hard. [Main entry][LTS]

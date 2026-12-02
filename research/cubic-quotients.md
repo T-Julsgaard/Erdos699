@@ -223,6 +223,34 @@ Here $r_1,w_1$ are positive odd integers. The bound follows from the estimate on
 
 For $u=\lambda=1$ the same replay checks the next four shifted levels $2\le h-3s\le5$. It verifies 17 irreducible forms and excludes the two reducible forms using their positive quadratic factors. There is no retained row after the power-of-two, $B\mid M$ and $H_1$ size tests. Hence $h-3s\ge6$ for this dyadic class. The combined Magma replay took 3.84 seconds of reported Magma time. [Exact Thue replay](../verification/check-cubic-dyadic-boundary.m)
 
+### The first-order expansion of (24) repeats the product of (1)
+
+*Status: algebraic identity, checked exactly. It closes queue lead A1 as nothing new.* During the queue review on 2 December a uniform lower bound for (24) was proposed. Put $q=2wr_0/(c\lambda^3)<1/2$ and $x_0=c\lambda^2/(2w)-r_0/\lambda$. Expanding (24) around $x_0$, which is close to its real root, gives the integer
+$$
+N=2w\lambda B-G(c\lambda^3-2wr_0)
+$$
+and the estimate $0<N\le8(wr_0)^3G/(c^2\lambda^6(1-3q+3q^2))$. $N\ge1$ would then give $(wr_0)^3\ge c^2\lambda^6/(32G)$, uniformly in the gap $h-6t$. The estimate is correct. A search for integer solutions of (24) and (23) found 162 of them, with $G\le64$, $r_0\le59$ and $n/G^2\le4000$ for both values of $\lambda$. All have $N>0$, the largest ratio to the bound is $0.592$, and $v_2(N)=1$ whenever $n/G^2$ is even. This was a scratch run.
+
+The bound contains nothing new, because $N$ is an explicit function of the column. Substitute $w=Q/(4G^2Q_1^2MB)$, $r_0=HB/(Q_1MG)$ and $\lambda Q_1=n-1$. Then $B$ cancels and
+$$
+4G^2Q_1^3M^2\,N=Q\big((n-1)(n-2)+2H\big)-n(n-1)^3(n-2)^2=8H^2(H-n+1)=8H^2H_1 .
+$$
+The middle identity holds for polynomials in independent $n,H$. The terms of degrees zero and one in $H$ cancel exactly. Hence
+$$
+N=\frac{2H^2H_1}{G^2Q_1^3M^2}.
+\tag{27}
+$$
+Positivity is immediate. $N$ is an integer because $Q_1AG\mid H$ and $Q_1B^2\mid H_1$. The bound $N\ge1$ is the product of the two divisibilities in (1), with $g^4$ replaced by its two-part $G^2$. So the lead is strictly weaker than (9), which also retains $u,T,W_0,W_1,L$. Similarly, $q=2QH/(n(n-1)^3(n-2)^2)$ depends only on $(n,j)$. The lower bound on $wr_0$ is therefore the lower bound $j^3\gtrsim g^4n^2/\lambda^3$, which (1) already gives through $H\ge g^2Q_1A$ and $H_1\ge Q_1B^2$.
+
+The same substitution links the two cubics. Since $K=2H+(n-1)(n-2)$,
+$$
+Tw_1=\lambda B+Gr_0 .
+\tag{28}
+$$
+For even $j$, $H_1$ is odd, so $T=1$ and (25) is at its trivial level $s=0$. For odd $j$, $G=1$ and (24) has gap $h$. The two near-threshold families are therefore disjoint by the parity of $j$, and each sector carries only one of the cubics (24), (25).
+
+**Obstruction for later work.** The rational point $x_0$ approximates the root of (24) to first order in $q$. Its integrality is exactly the divisibility of $H^2H_1$. A second-order point $Y=1/q-1+q^2$, with $Y=\lambda B/(Gr_0)$, has denominator divisible by $c^2\lambda^6$. A Liouville comparison then gives only $16Gr_0(wr_0)^4\gtrsim c\lambda^3$, which is trivial. Control that is uniform in the gap needs either a divisibility for $w$ or $r_0$ beyond (1), or an approximation bound for the root of $aY^3-Y^2+Y-1$ that is effective uniformly in $a$, as in Thue–Siegel. [Exact identity check](../verification/check-cubic-quotients.mjs)
+
 ### The unshifted monomial threshold at every degree
 
 Give $n$ weight six and $j$ weight one, and let $w(F)$ be the minimum weight of a nonzero monomial of a bivariate polynomial $F$. Put $m_{r,s}=\operatorname{mult}_{(r,s)}F$. Then every nonzero $F$ satisfies
@@ -524,7 +552,7 @@ On row one, the four columns $j=5,6,25,26$ at $n=56$ test both destinations of t
 
 The same checker tests (11) and (12) in both orientations on three square-row columns, including $(n,j,u)=(147456,33705,9)$. It also checks the two divisibilities behind (14) with $(X,B,s)=(16,5,2)$ and $(56,3,116)$, one on each side of the factor split.
 
-For (19) and (20), the checker evaluates both positive products on all 1,984 columns $4\le j<n/2$ of the multiples of eight from $16$ through $256$. It checks the required cubes of row-one and row-two components whenever the corresponding local label holds, including an inactive single three on row two. It verifies 2,252 exact orders and 1,561 lower bounds at two across the two products.
+For (19) and (20), the checker evaluates both positive products on all 1,984 columns $4\le j<n/2$ of the multiples of eight from $16$ through $256$. It checks the required cubes of row-one and row-two components whenever the corresponding local label holds, including an inactive single three on row two. It verifies 2,252 exact orders and 1,561 lower bounds at two across the two products. It also proves the polynomial identities behind (27) and (28) by evaluation on a $10	imes10$ grid in $(n,H)$, which exceeds their degrees $6$ and $3$.
 
 The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ when $W_0^2L$ is set to one and 85 with its actual value. Running the same command with argument $1000000000$ tests 387 rows, with 1,470 row-one columns and 240 that also pass row zero. No column passes every low label. Inequality (10) retains 238 rows with unit lifted mass and 207 with the actual mass. The statistic assigns a unit factor at a component whose quotient is one, since that component already rules out a bad column by its size. The CRT replay still checks all rows in the original dyadic range.
 

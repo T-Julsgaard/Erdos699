@@ -277,6 +277,25 @@ function checkPositiveCubicProduct() {
   console.log(`Two positive cubic products checked on ${columns} columns, with ${lowOrder + lowShifted} exact and ${highOrder + highShifted} lower two-adic orders`);
 }
 
+function checkThresholdIdentities() {
+  // Polynomial identities in independent n,H. The degrees are at most 6 in n
+  // and 3 in H, so agreement on a 10 by 10 grid proves them.
+  let points = 0;
+  for (let a = 0n; a < 10n; a++) {
+    for (let H = 0n; H < 10n; H++) {
+      const n = a - 3n;
+      const Q = 4n * H * H - 2n * n * (n - 1n) * H + n * (n - 1n) ** 2n * (n - 2n);
+      const H1 = H - (n - 1n);
+      // Integer N of the threshold lead times 4 G^2 Q_1^3 M^2.
+      assert.equal(Q * ((n - 1n) * (n - 2n) + 2n * H) - n * (n - 1n) ** 3n * (n - 2n) ** 2n, 8n * H * H * H1);
+      // K/(2 Q_1 A) = G r_0 + lambda B, so T w_1 = lambda B + G r_0.
+      assert.equal(2n * H1 + n * (n - 1n), 2n * H + (n - 1n) * (n - 2n));
+      points++;
+    }
+  }
+  console.log(`Threshold identities N=2H^2H_1/(G^2Q_1^3M^2) and Tw_1=lambda B+Gr_0 checked on ${points} grid points`);
+}
+
 const outerPrimes = {
   "3,1,1,1": [673, 5], "3,1,2,1": [7],
   "5,1,1,1": [11], "5,1,1,3": [3], "5,1,2,1": [41], "5,1,2,3": [11],
@@ -460,6 +479,7 @@ checkGroupControls();
 checkRowOneLifts();
 checkSquareSplits();
 checkPositiveCubicProduct();
+checkThresholdIdentities();
 checkPeriodicGroups();
 checkDyadicOuterAllocations();
 replay(limit);

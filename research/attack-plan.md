@@ -24,7 +24,7 @@ As of 2 December 2026. "Elsewhere" lists the strongest outside result and its ev
 | $i=6$ | 23 classes modulo 1800. A bad row needs $n\ge2^{23881424}$. Ineffective finiteness. | Seventh-row column bound at $(2,1,0)$. Lines and conics cannot improve it. [Six-seven bridge](six-seven-bridge.md) | Effective exclusion of the growing inverse configurations. |
 | $i=5$ | Classes $9,64\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact symmetric low-label system. A quotient-digit family is excluded at large heights. All-degree obstruction at class nine. [Quintic note](quintic-columns.md) | Growing cofactors, where linear forms in logarithms are too weak. |
 | $i=4$ | Classes $27,48\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact column model. Classes with $u=1$ or $v=1$ excluded at every height. [Quartic columns](quartic-columns.md) · [Power pairs](quartic-power-pairs.md) · [Invariants](canonical-blocks.md) | The intermediate regime, for example $u\sim n^{1/10},\ v\sim n^{3/10}$. |
-| $i=3$ | $n=2^hu$ with $h\ge61$ (Chhoda) and $3u^3<2^h$. A reported search gives $n>10^{23}$, not replayed. Finiteness only under $abc$. | $C_0,C_2\ge11$ and $C_1\ge23$ at every height. Outer allocation product $m\ge\max(99,2\sqrt u+1)$ on twice-square rows. Two-adic order bounds (19), (20). Bounded gaps reduce to Thue equations. Monomial barrier (21). [Cubic note](cubic-quotients.md) | Unconditional finiteness. The regime with growing gaps $h-6t,\ h-3s$ and growing allocations. |
+| $i=3$ | $n=2^hu$ with $h\ge61$ (Chhoda) and $3u^3<2^h$. A reported search gives $n>10^{23}$, not replayed. Finiteness only under $abc$. | $C_0,C_2\ge11$ and $C_1\ge23$ at every height. Outer allocation product $m\ge\max(99,2\sqrt u+1)$ on twice-square rows. Two-adic order bounds (19), (20). Bounded gaps reduce to Thue equations. Monomial barrier (21). The first-order threshold bound reduces to (1), by (27). [Cubic note](cubic-quotients.md) | Unconditional finiteness. The regime with growing gaps $h-6t,\ h-3s$ and growing allocations. |
 
 At $4,5,6,8$ finiteness is known but not effective. The bounded exclusions there are astronomically high, so any effective bound below them closes an index once the bounded computation is verified. At $3$, finiteness itself is open.
 
@@ -34,28 +34,14 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**A1. Index 3: uniform control of the two-adic threshold families.** Started 2 December 2026. Budget: three sessions to the checkpoint.
-
-- **Why now.** The open cubic regime is the one where the equations (24) and (25) have growing gaps $h-6t$ and $h-3s$. Each fixed gap leaves finitely many Thue equations, and the [monomial barrier](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree) shows that degree arguments alone cannot do better. The missing ingredient is an inequality that holds uniformly in the gap. A candidate appeared during the queue refresh (lead below). The dyadic rows $n=2^h$, where $u=1$ and $c=2^{h-6t}$, are the cleanest test family. Several all-height results already have $u=1$ branches. Index 3 is also the only frontier case without even ineffective finiteness.
-- **Lead (2 December, checked numerically, not yet in the notes).** In (24) put $q=2wr_0/(c\lambda^3)$, which is below $1/2$ by (23), and $x_0=c\lambda^2/(2w)-r_0/\lambda$. Assume $wr_0G^3>\lambda^3$, which holds whenever $t\ge1$. Then $N=2w\lambda B-G(c\lambda^3-2wr_0)$ is a positive integer, and
-  $$N\le\frac{8(wr_0)^3G}{c^2\lambda^6(1-3q+3q^2)}\le\frac{32(wr_0)^3G}{c^2\lambda^6},\qquad\text{hence}\qquad (wr_0)^3\ge\frac{c^2\lambda^6}{32G}=\frac{\lambda^6n^2}{32G^7}.$$
-  Sketch: divide (24) by $G^3$ and write $f(x)$ for its left side, with $x=B/G$. Then $f(x_0)=-2wr_0^3/\lambda^3$, which is below $f(B/G)=-2r_0^2/G^3$. On $[x_0,\infty)$, $f$ is convex because $x_0>c\lambda^2/(6w)$. Also $f'(x_0)=\frac{c^2\lambda^4}{2w}(1-3q+3q^2)>0$, so $B/G-x_0\le(2wr_0^3/\lambda^3)/f'(x_0)$. $N$ is an integer because $Gc=n/G^2$ and $h>4t$. An exact BigInt check of the analytic inequality on 11,737 random parameter sets satisfying (23) found no violation. The largest ratio to the right-hand bound was $0.59$. That check was a scratch run, not a repository checker.
-- **First calculation.**
-  1. Write the lead as a lemma in the [cubic note](cubic-quotients.md#effective-finiteness-near-the-two-adic-thresholds). Check each step, add an exact test to the cubic checker, and confirm it on actual columns from the bounded replay.
-  2. Derive the analogous lemma for the shifted equation (25), expanding around the large root of $2r_1B^3+\lambda c_1T^2B=c_1w_1T^3$.
-  3. Combine both lower bounds with (22), (23) and the factors of $r_0,w$ already identified there. For $u=1$, tabulate which sectors of $(h-6t,\ h-3s,\ t,\ s)$ survive.
-- **Optional accelerator.** Modulo $2^{\delta+2t}$, (24) gives $wB^3\equiv-r_0^2\pmod{2^{\delta+2t-1}}$, and (23) gives $B<\lambda^2u2^{\delta+2t-1}/w$. So $B$ is fixed by the two-adic cube root of $-r_0^2/w$ up to $\lambda^2u/w$ lifts. This is the equation read modulo a power of two, so it adds speed but no new information. It generalizes the $4G\mid B^3+1$ step at $\delta=3$.
-- **Done when.** Either (a) dyadic rows are excluded at every height in a sector with unbounded gap, or (b) a written residual map for $u=1$ labels every sector as closed, finite for each parameter, or open, with the surviving relaxed profile stated as exact inequalities.
-- **Stop when.** Three sessions pass without the checkpoint, or the lead turns out to follow from (22) and (23) with nothing new. Then record the obstruction in the cubic note and promote A2.
-
-### Next
-
-**A2. Index 4: transfer the cubic two-adic column machinery to class $48\bmod72$.** Budget: two sessions.
+**A2. Index 4: transfer the cubic two-adic column machinery to class $48\bmod72$.** Promoted to **Now** on 2 December 2026. Budget: two sessions.
 
 - **Why.** At index three the [positive polynomial](cubic-quotients.md#a-positive-polynomial-bounds-the-two-adic-column-order) turned the two-adic order of the column into a size bound. Its sharp cases then gave fixed Thue equations. Index four is the other two-class case with an explicit row equation, $2^au-3^bv=1$ in this class. Its intermediate regime survives every size inequality found so far, so a column-order bound would be new information there.
 - **First calculation.** With $n/3=2^au$ and $t=v_2(j)$, look for a positive polynomial in $H,n$ that vanishes to high order at the low-label points of rows one to three. Its leading terms should have distinct two-adic orders, as $Q$ does at index three. Compare the resulting bound with (3) in the [power-pair note](quartic-power-pairs.md) at $u\sim n^{1/10},\ v\sim n^{3/10}$.
 - **Done when.** A proved inequality involving $2^t$ excludes part of that profile, or an argument shows that no such polynomial exists at the quartic points, such as an analogue of the monomial barrier.
 - **Stop when.** Two sessions pass without either outcome.
+
+### Next
 
 **V1. Independent replay of the claimed closures at seven and nine.** Budget: one session per index.
 
@@ -63,6 +49,10 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **First calculation.** From the pinned revision `6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d`, run the documented quick mode for index seven. Then run the full witness regeneration if the runtime allows. Record commands, runtime, digests and output. Repeat for index nine. [Replay guide](https://erdosproblems.ai/wiki/research/erdos_699/computations) · [Claim](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai)
 - **Done when.** A replay note covers both indices and reports any discrepancy.
 - **Stop when.** The replay needs resources beyond this machine. Record what was checked and park the rest.
+
+**B1. Cubic middle group of order $n^{1/3}$.** Use the four separate bounds in (22) and the paired column factorizations. Look for a constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. A1 is parked, so this is the main cubic route that does not need uniform Thue control. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
+
+- **First calculation.** Keep $B$ as a variable in (22) and in the identity (28). Look for a relation among $U,V,C_0,C_2$ that the balanced profile violates. **Done when** a stated sector of the balanced profile is excluded, or the four bounds are shown to admit a realizable relaxed profile. **Stop when** two sessions pass without either.
 
 ### Quick tasks
 
@@ -74,19 +64,19 @@ Do these alongside the main item when they fit in part of a session.
 
 These items are ready to start, in rank order. Promote one when an item above finishes or stops.
 
-1. **B1. Cubic middle group of order $n^{1/3}$.** Use the four separate bounds in (22) and the paired column factorizations. Look for a constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. A1 may absorb this. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
-2. **B2. Cubic small lifted mass.** Use $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$ with $UV=Q_1$. Start with $bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$. [Row-one lift](cubic-quotients.md#lifts-on-the-row-at-n-1)
-3. **B3. Cubic allocations uniformly in $m$.** Use the reciprocity test (26) to exclude a whole family of allocation products, rather than one $m$ at a time. [Reciprocity test](cubic-quotients.md#a-reciprocity-test-for-an-odd-factor-of-the-exponent-gap)
-4. **B4. Index 6.** Exclude the growing simultaneous inverse configurations at $(2,1,0)$ effectively, starting from (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six).
-5. **B5. Index 8.** Handle the 32 open boxes at $67376\bmod88200$, and find a lower bound on $T_8$ in the hard pattern. [Octic note](octic-classes.md#a-partial-transfer-to-67376bmod88200)
-6. **B6. Index 5.** Look for a cofactor equation that treats four and five together. Start after A2 reports.
-7. **B7. Outside claims at index 3.** Check the October claims in the [dcanter64 repository](https://github.com/dcanter64/erdos-699) against the cubic model, in particular the band $T\le16$. Record any overlap. Most of their other index-three claims are already implied by the dyadic reduction and Lee's search. [External status](external-status.md#sweep-log)
+1. **B2. Cubic small lifted mass.** Use $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$ with $UV=Q_1$. Start with $bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$. [Row-one lift](cubic-quotients.md#lifts-on-the-row-at-n-1)
+2. **B3. Cubic allocations uniformly in $m$.** Use the reciprocity test (26) to exclude a whole family of allocation products, rather than one $m$ at a time. [Reciprocity test](cubic-quotients.md#a-reciprocity-test-for-an-odd-factor-of-the-exponent-gap)
+3. **B4. Index 6.** Exclude the growing simultaneous inverse configurations at $(2,1,0)$ effectively, starting from (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six).
+4. **B5. Index 8.** Handle the 32 open boxes at $67376\bmod88200$, and find a lower bound on $T_8$ in the hard pattern. [Octic note](octic-classes.md#a-partial-transfer-to-67376bmod88200)
+5. **B6. Index 5.** Look for a cofactor equation that treats four and five together. Start after A2 reports.
+6. **B7. Outside claims at index 3.** Check the October claims in the [dcanter64 repository](https://github.com/dcanter64/erdos-699) against the cubic model, in particular the band $T\le16$. Record any overlap. Most of their other index-three claims are already implied by the dyadic reduction and Lee's search. [External status](external-status.md#sweep-log)
 
 ### Parked
 
 - **P1. Lean formalization and Left to Solve submissions.** Reactivate when the user asks, or when a result is short and stable. One candidate is the exact low-block and quotient equivalence.
 - **P2. Full replay of Chhoda's middle range $10\le i\le289$.** Reactivate after V1.
 - **P3. Counterexample search beyond the published ranges.** Reactivate only if a structural argument predicts specific candidate rows.
+- **P4. A1, uniform control of the two-adic threshold families at index 3.** Parked on 2 December 2026 under its stop rule. The lead is the identity (27), which is a weakening of (9). The obstruction is in the [cubic note](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1). Reactivate if a divisibility for $w$ or $r_0$ beyond (1) appears, or a root-approximation bound that is uniform in $a$ for $aY^3-Y^2+Y-1$.
 
 ### Done
 
@@ -108,6 +98,7 @@ The queue should follow the evidence without churning. Any session may change it
 ## Change log
 
 - **2 December 2026, full review.** The first-pass order $4\to6\to5\to8\to3$ is complete, and each index has a first deliverable. The new ranking puts A1 at index three **Now**. That is where the latest results are, a new uniform lead appeared during the review, and three is the only case without finiteness. A2 transfers the cubic machinery to four, and V1 checks the claimed closures that the frontier relies on. The four next steps in the previous handoff became A1, Q1, B1 and B2. Added the status table, the stop rules and the rules for changing the queue.
+- **2 December 2026, A1 stopped.** The lead for (24) satisfies $N=2H^2H_1/(G^2Q_1^3M^2)$ exactly, so it is the product of (1) and weaker than (9). The stop rule fired in the first session. A1 parked as P4, A2 promoted to **Now**, and B1 promoted to **Next** as the remaining cubic route. The identity $Tw_1=\lambda B+Gr_0$ also shows that the two threshold families split by the parity of $j$. [Cubic note](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1)
 
 ## Method reference from the first pass
 
