@@ -1,21 +1,22 @@
 # Current research progress
 
-**At index three, the near-threshold column orders reduce to fixed binary cubics.** For any fixed upper bound on $h-6t$, (24) effectively bounds the bad pairs, including varying $u$. Equation (25) gives the analogous reduction for $h-3s$ with bounded $u$. On dyadic rows, the replay gives $h-6t\ge7$ when $\lambda=1$, $h-6t\ge4$ when $\lambda=3$, and $h-3s\ge6$ when $\lambda=1$. The open regime allows growing gaps and growing allocations. [Boundary reductions and checks](cubic-quotients.md#effective-finiteness-near-the-two-adic-thresholds)
+**Queue refreshed on 2 December 2026.** The first pass over all five frontier indices is complete. The active item is A1: uniform control of the two-adic threshold families at index three, starting with the dyadic rows $n=2^h$. Its first step is to verify and write up a new lower bound $(wr_0)^3\ge c^2\lambda^6/(32G)$ for equation (24), found and checked numerically during the review. [Research queue](attack-plan.md#active-queue)
+
+**Latest research checkpoint (1 December): at index three, the near-threshold column orders reduce to fixed binary cubics.** For any fixed upper bound on $h-6t$, (24) effectively bounds the bad pairs, including varying $u$. Equation (25) gives the analogous reduction for $h-3s$ with bounded $u$. On dyadic rows, the replay gives $h-6t\ge7$ when $\lambda=1$, $h-6t\ge4$ when $\lambda=3$, and $h-3s\ge6$ when $\lambda=1$. The open regime allows growing gaps and growing allocations. [Boundary reductions and checks](cubic-quotients.md#effective-finiteness-near-the-two-adic-thresholds)
 
 ## Start here
 
 0. Run the external sweep in [external status](external-status.md) and log what changed. Last sweep: 2 December 2026, with no outside closure of any frontier index.
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Use the four separate bounds in (22) and the paired column factorizations to attack the regime $B$ of order $n^{1/3}$. Near either threshold, retain the exact quotients in (24) or (25). Away from the thresholds, seek an additional constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
-3. Integrate the factorwise Jacobi check at $m=99$. A separate probe found witnesses at every state of the reduced 19,032,486-state orbit. The repository verifier currently reaches $m=97$. [Probe domain and replay instructions](cubic-quotients.md#bounded-replay)
-4. Use the paired column factorizations $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$, where $UV=Q_1$, on the branch with small lifted mass. Start with $bd=H_1/(Q_1B^2)$ bounded, which includes $B$ of order $\sqrt n$. [Row-one lift and controls](cubic-quotients.md#lifts-on-the-row-at-n-1)
+2. Work on the **Now** item in the [research queue](attack-plan.md#active-queue). Its entry gives the reason, first calculation, checkpoint and stop rule. Quick task Q1 can run alongside it. The [status table](attack-plan.md#status-by-index) summarizes every index.
+3. Before finishing, update the queue under its [rules](attack-plan.md#changing-the-queue), add a line to its change log, and replace the first paragraph of this page with the new checkpoint.
 
 The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pairs.md) exclude the two classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. Chhoda's archive already gives stronger bare cofactor constants and also enumerates inverse rows. The [invariant comparison](canonical-blocks.md) identifies precisely what the common-column grouping and higher digits add. The intermediate growing-cofactor branch remains open.
 
 ## Checks already available
 
 - The independent checker covers the valuation and digit formulas on small rows, and reproduces both finite inputs in Chhoda's large-index argument. It does not check the all-height claims for seven or nine. [Checker](../verification/check-foundations.mjs) · [Verification record](phase-1.md#october-manuscript-audit)
-- The queue contains two explicit per-prime controls. Use $(n,i,j,p)=(32,4,10,5)$ for a carry above the low block, and $(26,5,6,5)$ for the full power at the endpoint $p=i$. The repeated-root control is $(n,j)=(27,6)$ in the quartic row $t=2$. [Controls](attack-plan.md#1-start-with-one-common-column-model)
+- The queue contains two explicit per-prime controls. Use $(n,i,j,p)=(32,4,10,5)$ for a carry above the low block, and $(26,5,6,5)$ for the full power at the endpoint $p=i$. The repeated-root control is $(n,j)=(27,6)$ in the quartic row $t=2$. [Controls](attack-plan.md#common-column-model)
 - The [quartic checker](../verification/check-quartic-columns.mjs) compares the square-split test and direct low labels on 694,583 pairs through $n=10{,}000$. Run it with argument $100000000$ to replay the larger check. In that scan 4 rows in the $48$ class and 7 in the $27$ class pass the new row bound. None has a column passing the first three low-label rows. [Domain, counts and quotient controls](quartic-columns.md#exact-bounded-calculation)
 - The [quartic exponent checker](../verification/check-quartic-power-pairs.mjs) with argument $1000$ checks 6,947,892 exponent pairs per class through $10^{1000}$. Its four surviving rows all have $Q_0=1$, and the unit-cofactor proof reduces them to the shorter column replay. [Exponent enumeration](quartic-power-pairs.md#enumeration-in-the-exponent-plane)
 - The [six-to-seven checker](../verification/check-six-seven-bridge.mjs) checks the explicit degree-20 product, strict six point profile, 9,378 conic tuples, one rational seven leaf and 192 source margins. The [six power-pair checker](../verification/check-six-power-pairs.mjs) enumerates 4,742,851 pairs through $h=10^{1000}$, retaining zero rows in the hard box. [Replay instructions](six-seven-bridge.md#replay-and-exact-row-enumeration)
@@ -31,6 +32,6 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 
 ## Working frontier
 
-The default queue is $4\to6\to5\to8\to3$. The five-index frontier uses the published computer-assisted closures at seven and nine, whose full independent replays remain outstanding. Use the Phase 1 record for which claims rely on which inputs. [Ordered queue](attack-plan.md#ordered-queue) · [Evidence and limitations](phase-1.md#status-and-evidence)
+The frontier is $\{3,4,5,6,8\}$. It uses the published computer-assisted closures at seven and nine, whose full independent replays remain outstanding (queue item V1). Use the Phase 1 record for which claims rely on which inputs. The first-pass order $4\to6\to5\to8\to3$ is complete, and the queue now ranks the work by evidence. [Status by index](attack-plan.md#status-by-index) · [Evidence and limitations](phase-1.md#status-and-evidence)
 
 When resuming after future work, replace the first paragraph and the relevant next steps with the latest checkpoint. Keep details in linked proof or experiment notes so this page stays short enough to read at startup.

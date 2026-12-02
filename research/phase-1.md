@@ -36,6 +36,7 @@ The problem page still labels the original question falsifiable. Its later July 
 
 ### Computations and later developments
 
+- The dcanter64 repository of 30–31 October, produced by Meta Muse at Dennis Canter's direction, claims partial results without human review or Lean. At $i=3$ it claims no odd $n$, no column $j\le50{,}000$, and no column in the band $T=R+2(Q-1)\le16$, where $n=Qj+R$. It also claims $j<2i$ in general and $j=2i$ for $i\ge1.2\cdot10^8$. The first two claims at three follow from the dyadic reduction and Lee's search. The band has not been compared with the cubic model. [Repository](https://github.com/dcanter64/erdos-699) · [Sweep log](external-status.md#sweep-log)
 - Antoine Menauges's 30 November submission to Erdős Problem a Day reports the strict threshold for all $n\le2\cdot10^7$, with only the nine known exceptions, each satisfying $p=i$. The site's review recomputed $n<300$ and rated it partial. It lies inside Lee's reported range. [Submission and review](https://erdosproblemaday.com/submission/6nyjh5)
 
 - Cong Lu reported the original threshold through $n=10^7$, and targeted $n=2^k$ for $k\le27$ and $n=3^m+1$ for $m\le17$. The Rust repository records the digit test and the distinct strict-threshold census. The Frontier Atlas subsequently reported all $10^7\le n<10^8$, with an exact-row engine, a small independent reference check, and range-tiling logs. The atlas prunes all $i$ at least the distance to the previous prime plus one. [Cong Lu's report][CongForum] · [Rust code][Rust] · [Atlas sweep][Atlas]
@@ -161,7 +162,7 @@ At $i=5$ the positions must eventually be $\{r_2,r_3\}=\{0,1\}$, and the reporte
 
 ## Research sequence
 
-The [research queue](attack-plan.md) turns these priorities into attack order, deliverables and criteria for moving between cases.
+The [research queue](attack-plan.md) turned these priorities into the first-pass attack order. That pass is complete, and the queue now holds the current ranking.
 
 | Priority | Target | Reason and first discriminating check |
 | --- | --- | --- |

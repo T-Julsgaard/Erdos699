@@ -6,8 +6,9 @@ Erdős and Szekeres ask whether every pair of binomial coefficients $\binom ni,\
 
 - [Start or resume research](research/progress.md) gives the current checkpoint, the first calculation to run, and the latest handoff. [Agent instructions](AGENTS.md) route general requests to that checkpoint.
 - [Phase 1 research record](research/phase-1.md) gives the evidence, mathematical reductions, full residue lists, case-by-case obstacles, and recommended research order.
-- [Research queue](research/attack-plan.md) gives the first quartic calculation, the order of attack, and the evidence needed to advance each item.
-- [Original queue decision](research/queue-decision.md) preserves the full answer that set the attack order.
+- [Research queue](research/attack-plan.md) gives the status of each index, the ranked work items with checkpoints and stop rules, and the rules agents follow when changing the queue.
+- [External status](research/external-status.md) logs outside work on the problem, checked at the start of each session.
+- [Original queue decision](research/queue-decision.md) preserves the answer that set the first-pass order.
 - [Independent check](verification/check-foundations.mjs) reproduces the two finite checks in Chhoda's large-index argument and checks the foundational identities at small sizes. Run `node verification/check-foundations.mjs` from the repository root.
 
 For future work, record a claim with its exact quantifiers and threshold, source revision, dependencies, and verification level. A new search range, a global finiteness theorem, and a complete proof at a fixed index answer different questions. Record the exact obstruction when an approach fails so the next branch can reuse the result.

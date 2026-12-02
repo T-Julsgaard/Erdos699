@@ -1,6 +1,6 @@
 # Original research queue decision
 
-This preserves the answer that set the current attack order. The [research queue](attack-plan.md) develops the calculations, and [current progress](progress.md) identifies the next action.
+This preserves the answer that set the first-pass attack order of 1 December 2026. That pass is complete. The [research queue](attack-plan.md) now holds the current ranking, and [current progress](progress.md) identifies the next action.
 
 I’d start with **$i=4$, $n\equiv48\pmod{72}$**. The first question is whether the prime-power conditions from different numerator factors force incompatible constraints on the **same column $j$**. That gives us a concrete test on the smallest unresolved noncubic case and a method we can carry into several others.
 
