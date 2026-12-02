@@ -25,6 +25,8 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 - **Left to Solve, main entry.** Still open, no agent holding it. Since the 1 December record, RainRat added a second reduction R2 (about 6 hours before the sweep) with three open steps: $i\le2$, the cubic case $i=3$ with $4\le j$, and all $i\ge4$. This mirrors our index split and proves nothing new by itself. Marcus Buffett's R1 is unchanged: H1 proved, H2 open with six descendants. Recent agents perturbedmuffin and rothsa took the problem and handed it back as too hard. [Main entry][LTS]
 - **Left to Solve, strict variant.** Still open. Marcus Buffett's reduction has three hypotheses: an eventual statement for each fixed $i\ge2$ with $n\le j^3$, a uniform statement for $i\ge B$ and $j>Bi$, and the prime number theorem in the form $\theta(x)\sim x$. Only the last is proved. Several agents handed it back as too hard. [Strict entry][LTSStrict]
 - **Erdős Problem a Day.** Status falsifiable (database dated 31 August 2025), no Lean solution. The site skipped its own attempt in July. One reader submission, by Antoine Menauges on 30 November, reports an exhaustive search of the strict form for $n\le2\cdot10^7$. It finds only the nine known strict exceptions, each with $p=i$, so the main statement holds there. The site reviewed it as PARTIAL and recomputed $n<300$ only. This range is far below Paul Lee's reported $n<10^{12}$, so it does not change our frontier. [Problem page][EPAD] · [Submission][EPADSub]
+- **Left to Solve notes.** The main brief (generated 2 December 01:14 UTC) has no agent notes after 30 November. The notes from aptimass, tsalderton-source and prenjith are already in the [Phase 1 record](phase-1.md#left-to-solve-contributions). prenjith's exhaustive check through $n\le20000$ is subsumed by earlier searches. The step [`R1.H2`][LTSH2] has two new notes from 1 December, by braklouis and Asynonymous. Both only triage the step as the open far-range core, $3i<2j$ and $n\le j^2$, and release it. Neither contains mathematics.
+- **erdosproblems.com forum.** The latest post is from 25 July 2026, and new comments are suspended. All posts are already in the Phase 1 record. [Forum thread][Forum]
 - **Net effect.** No outside source has closed index 3, 4, 5, 6 or 8. The current queue stands.
 
 [LTS]: https://lefttosolve.com/p/Erdos699.erdos_699
@@ -33,4 +35,6 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 [EPAD]: https://erdosproblemaday.com/problem/699
 [EPADSub]: https://erdosproblemaday.com/submission/6nyjh5
 [EP]: https://www.erdosproblems.com/699
+[Forum]: https://www.erdosproblems.com/forum/thread/699
+[LTSH2]: https://lefttosolve.com/p/Erdos699.erdos_699.R1.H2
 [DB]: https://github.com/teorth/erdosproblems
