@@ -2,6 +2,7 @@
 
 ## Starting or resuming research
 
+- At the start of every research session, run the external sweep in [external status](research/external-status.md) before choosing work. Check each listed source for 699 activity newer than the last sweep, record new results there with date and links, and move anything that closes or changes a case into the [Phase 1 record](research/phase-1.md) and [current progress](research/progress.md). Do not start a calculation that an outside source already settled.
 - When the user asks to start or continue this research without naming a task, read [current progress](research/progress.md) first. Resume the active item there, or start the next item it names. Use the linked section of the [research queue](research/attack-plan.md) to choose the first calculation and its checkpoint.
 - Use the [Phase 1 record](research/phase-1.md) to check the relevant results, source links, and known obstructions before reopening an approach. Read the sections the active item needs. The [queue decision](research/queue-decision.md) preserves the rationale for the original order.
 - Keep the working statement precise. A counterexample is an admissible triple $1\le i<j\le n/2$ with no common prime divisor $p\ge i$. The threshold includes equality.

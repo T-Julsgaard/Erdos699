@@ -4,6 +4,7 @@
 
 ## Start here
 
+0. Run the external sweep in [external status](external-status.md) and log what changed. Last sweep: 2 December 2026, with no outside closure of any frontier index.
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
 2. Use the four separate bounds in (22) and the paired column factorizations to attack the regime $B$ of order $n^{1/3}$. Near either threshold, retain the exact quotients in (24) or (25). Away from the thresholds, seek an additional constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
 3. Integrate the factorwise Jacobi check at $m=99$. A separate probe found witnesses at every state of the reduced 19,032,486-state orbit. The repository verifier currently reaches $m=97$. [Probe domain and replay instructions](cubic-quotients.md#bounded-replay)
