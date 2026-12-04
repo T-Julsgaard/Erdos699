@@ -23,7 +23,7 @@ As of 2 December 2026. "Elsewhere" lists the strongest outside result and its ev
 | $i=8$ | 127 classes modulo 88200. A bad row needs $n>2^{1698583}$. Ineffective finiteness. | Certificate for $20826$ replayed. 26 of the 58 open boxes at $67376$ need $e_2\ge.0499$. Overlap bound in the pattern $(1,3,0,2)$. [Octic note](octic-classes.md) | The other 32 boxes, the hard pattern, and any effective bound. |
 | $i=6$ | 23 classes modulo 1800. A bad row needs $n\ge2^{23881424}$. Ineffective finiteness. | Seventh-row column bound at $(2,1,0)$. Lines and conics cannot improve it. [Six-seven bridge](six-seven-bridge.md) | Effective exclusion of the growing inverse configurations. |
 | $i=5$ | Classes $9,64\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact symmetric low-label system. A quotient-digit family is excluded at large heights. All-degree obstruction at class nine. [Quintic note](quintic-columns.md) | Growing cofactors, where linear forms in logarithms are too weak. |
-| $i=4$ | Classes $27,48\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact column model. Classes with $u=1$ or $v=1$ excluded at every height. [Quartic columns](quartic-columns.md) · [Power pairs](quartic-power-pairs.md) · [Invariants](canonical-blocks.md) | The intermediate regime, for example $u\sim n^{1/10},\ v\sim n^{3/10}$. |
+| $i=4$ | Classes $27,48\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact column model. Classes with $u=1$ or $v=1$ excluded at every height. Class 48: $2^{6t}g_o^3E<4n/15$, and a two-adic polynomial barrier at the sample profile. [Quartic columns](quartic-columns.md) · [Power pairs](quartic-power-pairs.md) · [Invariants](canonical-blocks.md) · [Two-adic order](quartic-two-adic.md) | The intermediate regime, for example $u\sim n^{1/10},\ v\sim n^{3/10}$, including all odd columns. |
 | $i=3$ | $n=2^hu$ with $h\ge61$ (Chhoda) and $3u^3<2^h$. A reported search gives $n>10^{23}$, not replayed. Finiteness only under $abc$. | $C_0,C_2\ge11$ and $C_1\ge23$ at every height. Outer allocation product $m\ge\max(99,2\sqrt u+1)$ on twice-square rows. Two-adic order bounds (19), (20). Bounded gaps reduce to Thue equations. Monomial barrier (21). The first-order threshold bound reduces to (1), by (27). [Cubic note](cubic-quotients.md) | Unconditional finiteness. The regime with growing gaps $h-6t,\ h-3s$ and growing allocations. |
 
 At $4,5,6,8$ finiteness is known but not effective. The bounded exclusions there are astronomically high, so any effective bound below them closes an index once the bounded computation is verified. At $3$, finiteness itself is open.
@@ -34,21 +34,21 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**A2. Index 4: transfer the cubic two-adic column machinery to class $48\bmod72$.** Promoted to **Now** on 2 December 2026. Budget: two sessions.
-
-- **Why.** At index three the [positive polynomial](cubic-quotients.md#a-positive-polynomial-bounds-the-two-adic-column-order) turned the two-adic order of the column into a size bound. Its sharp cases then gave fixed Thue equations. Index four is the other two-class case with an explicit row equation, $2^au-3^bv=1$ in this class. Its intermediate regime survives every size inequality found so far, so a column-order bound would be new information there.
-- **First calculation.** With $n/3=2^au$ and $t=v_2(j)$, look for a positive polynomial in $H,n$ that vanishes to high order at the low-label points of rows one to three. Its leading terms should have distinct two-adic orders, as $Q$ does at index three. Compare the resulting bound with (3) in the [power-pair note](quartic-power-pairs.md) at $u\sim n^{1/10},\ v\sim n^{3/10}$.
-- **Done when.** A proved inequality involving $2^t$ excludes part of that profile, or an argument shows that no such polynomial exists at the quartic points, such as an analogue of the monomial barrier.
-- **Stop when.** Two sessions pass without either outcome.
-
-### Next
-
-**V1. Independent replay of the claimed closures at seven and nine.** Budget: one session per index.
+**V1. Independent replay of the claimed closures at seven and nine.** Promoted to **Now** on 4 December 2026. Budget: one session per index.
 
 - **Why.** The five-index frontier rests on Plasma's 19 October claims, which are pending review. An independent replay protects the rest of the work and is a useful contribution in its own right.
 - **First calculation.** From the pinned revision `6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d`, run the documented quick mode for index seven. Then run the full witness regeneration if the runtime allows. Record commands, runtime, digests and output. Repeat for index nine. [Replay guide](https://erdosproblems.ai/wiki/research/erdos_699/computations) · [Claim](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai)
 - **Done when.** A replay note covers both indices and reports any discrepancy.
 - **Stop when.** The replay needs resources beyond this machine. Record what was checked and park the rest.
+
+### Next
+
+**A3. Index 4: tangent polynomials at the rows of high smooth valuation.** Added 4 December 2026. Budget: two sessions.
+
+- **Why.** A2 found that the cubic $Q$, tangent to $n=0$ with contact four, gives the new bound $2^{6t}g_o^3E<4n/15$. The LP exploration leaves undecided windows. One is two-adic at row zero for small $u$, between $\tau=(1-\nu)/6$ and (1). The other is three-adic at row three, between $\sigma\approx0.144$ and $0.167$ at interior labels. In both, the only excluding polynomials found are tangent to a row. The same structure with the primes swapped is two-adic at row three in the class $27\bmod72$. [Two-adic note](quartic-two-adic.md#bounded-lp-exploration)
+- **First calculation.** Prove the three-adic analogue of Proposition 1 with the quartic $T$, where $T(3,j)=4(j-1)^4$, and with the products that the dual LP selects at $\sigma=0.16,\ r_3=1$. Then extend the tangent search to degree six.
+- **Done when.** A proved inequality excludes a stated part of a window, or a Bézout certificate closes a window as a barrier.
+- **Stop when.** Two sessions pass without either, or degree six finds no new violator.
 
 **B1. Cubic middle group of order $n^{1/3}$.** Use the four separate bounds in (22) and the paired column factorizations. Look for a constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. A1 is parked, so this is the main cubic route that does not need uniform Thue control. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
 
@@ -68,7 +68,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 2. **B3. Cubic allocations uniformly in $m$.** Use the reciprocity test (26) to exclude a whole family of allocation products, rather than one $m$ at a time. [Reciprocity test](cubic-quotients.md#a-reciprocity-test-for-an-odd-factor-of-the-exponent-gap)
 3. **B4. Index 6.** Exclude the growing simultaneous inverse configurations at $(2,1,0)$ effectively, starting from (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six).
 4. **B5. Index 8.** Handle the 32 open boxes at $67376\bmod88200$, and find a lower bound on $T_8$ in the hard pattern. [Octic note](octic-classes.md#a-partial-transfer-to-67376bmod88200)
-5. **B6. Index 5.** Look for a cofactor equation that treats four and five together. Start after A2 reports.
+5. **B6. Index 5.** Look for a cofactor equation that treats four and five together. A2 has reported: check whether $Q$ or a tangent analogue gives a column-order bound at five.
 6. **B7. Outside claims at index 3.** Check the October claims in the [dcanter64 repository](https://github.com/dcanter64/erdos-699) against the cubic model, in particular the band $T\le16$. Record any overlap. Most of their other index-three claims are already implied by the dyadic reduction and Lee's search. [External status](external-status.md#sweep-log)
 
 ### Parked
@@ -82,6 +82,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 
 - First pass over the five frontier indices, 1 December. Outputs: the [quartic column model](quartic-columns.md), [power pairs and unit cofactors](quartic-power-pairs.md), [canonical blocks](canonical-blocks.md), [six-seven bridge](six-seven-bridge.md), [quintic columns](quintic-columns.md) and [octic classes](octic-classes.md). The [original order](queue-decision.md) is preserved.
 - Cubic series, 1 December: small groups at every height, allocation products through 97, two-adic order bounds, near-threshold Thue reduction, and the monomial barrier. [Cubic note](cubic-quotients.md)
+- **A2**, 4 December, in one session. Both checkpoints were reached. Proposition 1, $2^{6t}g_o^3E<4n/15$ in the class $48\bmod72$, comes from $HQ$ and is new when $6\mu+3\nu+\varepsilon<1$. At the sample profile $u\sim n^{1/10},\ v\sim n^{3/10}$, an exact Bézout certificate shows that no polynomial improves the earlier $\tau<3/40$. [Two-adic note](quartic-two-adic.md) · [Replay](../verification/check-quartic-two-adic.mjs)
 
 ## Changing the queue
 
@@ -184,3 +185,4 @@ Use the audited version of the cubic reduction $n=2^h u$ with $u$ odd. Chhoda re
 [LTSRoot]: https://lefttosolve.com/p/Erdos699.erdos_699.R1.H2
 [Lee]: https://github.com/Paulee314/erdos699/blob/b21a2954665007cd792a526bc48ff06ffe4e2ada/README.md
 [Lucas]: https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Nat/Choose/Lucas.lean
+- **4 December 2026, A2 done.** Proposition 1 and the barrier certificate meet both checkpoints. The polynomial route is exhausted at the sample profile, but tangent polynomials remain open where $u,v$ are small and at row three. V1 is promoted to **Now** as the first **Next** item. A3 is added to **Next** for the undecided windows. B6's start condition is met. [Two-adic note](quartic-two-adic.md)
