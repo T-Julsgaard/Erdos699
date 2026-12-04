@@ -23,6 +23,22 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 
 ## Sweep log
 
+### 4 December 2026
+
+- **Left to Solve, main entry.** Still open, no holder, reductions R1 and R2 unchanged, no new proved step. The newest main-entry activity is from 2 December. [Main entry][LTS]
+- **Left to Solve notes** (brief generated 4 December 17:27 UTC). New notes, all from 2 December, none with a proof:
+  - Solitude1312: at $i=3$, odd $n$ forces $n\mid j$ or $j=n/3$ with $(n-2)\mid8$. For even $n$ with $j/n=A/Q$, $n-1\mid3A(A-Q)$, so $n-1\le3Q^2/4$. This is subsumed by the dyadic reduction and the bounds in the [cubic note](cubic-quotients.md).
+  - 2148cdo-beep (four notes): an exhaustive search with no counterexample for $n\le10^9$, and a structured search for $3\le i\le30$. Both lie inside Lee's reported $n<10^{12}$. The author reports the strict exceptions $(2188,3,1094)$ and $(3^{13}+1,3,797162)$. Replayed here with Kummer's theorem: the only common primes $p\ge3$ are $3^6$ and $3^{12}$ respectively, so both satisfy the main statement with $p=i$. The author also remarks that the residue conditions alone do not force $n=2j$, for example $(n,j)=(162,70)$.
+- **Left to Solve, step R1.H2.** On 3 December wesleyfei1 added a third split R3 (PR 173508). Its H1 is the even-row case $4<j$, $2j\le n\le j^2$, $2\mid n$. Its H2 is $4\le i<j\le n/2$, $n\le j^2$, $3i<2j$. This reorganizes the far range and proves nothing. hellosky983 took the step and released it on 2 December. [R1.H2][LTSH2]
+- **Left to Solve, strict variant.** Changed: Buffett's hypothesis H2 is now marked **proved**. It states that there is some $B\ge1$ such that the strict conclusion holds whenever $i\ge B$ and $j>Bi$. H3 ($\theta(x)\sim x$) was already proved, and H1 is still open. H1 is the eventual statement in $n$ for each fixed $i\ge2$. $B$ is existential, so the result is ineffective, and the frontier indices $3,4,5,6,8$ are far below any useful $B$. It changes no case here. caolvchong218 took and released the entry on 2 December. [Strict entry][LTSStrict]
+- **Erdős Problem a Day.** Unchanged: only Menauges's 30 November submission, reviewed PARTIAL. [Problem page][EPAD]
+- **erdosproblems.com.** The problem page and forum returned HTTP 403 to the fetcher, so they were not checked. The forum was already closed to new comments as of the 2 December sweep. [Problem page][EP] · [Forum][Forum]
+- **Plasma wiki and Chhoda.** No change. The last 699 commit is from 19 October, and Zenodo still shows v1. [Plasma history][PlasmaHistory] · [Chhoda][Chhoda]
+- **dcanter64/erdos-699.** The README claims are unchanged (partial progress, no human referee). [Repository](https://github.com/dcanter64/erdos-699)
+- **Found late: the-omega-institute/trureturing issues** (24–29 September, missing from earlier sweeps). Issue [#9670][Omega9670] is closed but states the problem is open. At $i=3$ it gives a structured CRT search with no counterexample, reaching $n\approx2.9\cdot10^{16}$ only on rows with $v_2(n)\le37$. Chhoda's $v_2(n)\ge61$ already excludes all those rows. At $i=4$ it gives a hypothesis-restricted search to $10^{15}$, far below the class exclusions through $10^{1000}$ in the [quartic note](quartic-columns.md). Issue [#11316][Omega11316] proves a mod-19 lemma that excludes the single row $n=2^{15}$ at index three, which is inside Lee's range. Neither has Lean, and neither changes the frontier.
+- **General search.** Found nothing newer than the items above and no December claim of a proof or counterexample.
+- **Net effect.** No outside source has closed index 3, 4, 5, 6 or 8. None duplicates the cubic or quartic results of 1–2 December. The queue is unchanged, and A2 stays **Now**.
+
 ### 2 December 2026, recheck
 
 - Rechecked the Left to Solve main and strict entries, the main agent brief, Erdős Problem a Day, the Plasma 699 commit history and Chhoda's Zenodo record at the start of the second session. Nothing is dated after the morning sweep. Left to Solve shows only relative times, so its dates are inferred from the brief generated at 01:14 UTC. The Erdős Problem a Day review of Menauges's submission is dated 1 December and is already in the entry below. Zenodo still shows v1. erdosproblems.com and the general web search were not repeated.
@@ -48,5 +64,7 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 [Forum]: https://www.erdosproblems.com/forum/thread/699
 [LTSH2]: https://lefttosolve.com/p/Erdos699.erdos_699.R1.H2
 [DB]: https://github.com/teorth/erdosproblems
+[Omega9670]: https://github.com/the-omega-institute/trureturing/issues/9670
+[Omega11316]: https://github.com/the-omega-institute/trureturing/issues/11316
 [PlasmaHistory]: https://github.com/plasma-ai/erdos/commits/main/wiki/research/erdos_699
 [Chhoda]: https://zenodo.org/records/23217290

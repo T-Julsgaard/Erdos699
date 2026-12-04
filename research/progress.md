@@ -8,7 +8,7 @@
 
 ## Start here
 
-0. Run the external sweep in [external status](external-status.md) and log what changed. Last sweep: 2 December 2026, with a recheck of the fast-moving sources later that day. No outside source has closed a frontier index.
+0. Run the external sweep in [external status](external-status.md) and log what changed. Last sweep: 4 December 2026. The strict variant's large-$i$ hypothesis is now proved on Left to Solve, but ineffectively. No outside source has closed a frontier index or duplicated the December cubic and quartic results.
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
 2. Work on the **Now** item in the [research queue](attack-plan.md#active-queue). Its entry gives the reason, first calculation, checkpoint and stop rule. Quick task Q1 can run alongside it. The [status table](attack-plan.md#status-by-index) summarizes every index.
 3. Before finishing, update the queue under its [rules](attack-plan.md#changing-the-queue), add a line to its change log, and replace the first paragraph of this page with the new checkpoint.
