@@ -23,7 +23,7 @@ As of 2 December 2026. "Elsewhere" lists the strongest outside result and its ev
 | $i=8$ | 127 classes modulo 88200. A bad row needs $n>2^{1698583}$. Ineffective finiteness. | Certificate for $20826$ replayed. 26 of the 58 open boxes at $67376$ need $e_2\ge.0499$. Overlap bound in the pattern $(1,3,0,2)$. [Octic note](octic-classes.md) | The other 32 boxes, the hard pattern, and any effective bound. |
 | $i=6$ | 23 classes modulo 1800. A bad row needs $n\ge2^{23881424}$. Ineffective finiteness. | Seventh-row column bound at $(2,1,0)$. Lines and conics cannot improve it. [Six-seven bridge](six-seven-bridge.md) | Effective exclusion of the growing inverse configurations. |
 | $i=5$ | Classes $9,64\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact symmetric low-label system. A quotient-digit family is excluded at large heights. All-degree obstruction at class nine. [Quintic note](quintic-columns.md) | Growing cofactors, where linear forms in logarithms are too weak. |
-| $i=4$ | Classes $27,48\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact column model. Classes with $u=1$ or $v=1$ excluded at every height. Class 48: $2^{6t}g_o^3E<4n/15$, and a two-adic polynomial barrier at the sample profile. [Quartic columns](quartic-columns.md) · [Power pairs](quartic-power-pairs.md) · [Invariants](canonical-blocks.md) · [Two-adic order](quartic-two-adic.md) | The intermediate regime, for example $u\sim n^{1/10},\ v\sim n^{3/10}$, including all odd columns. |
+| $i=4$ | Classes $27,48\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact column model. Classes with $u=1$ or $v=1$ excluded at every height. Class 48: $2^{6t}g_o^3E<4n/15$ and $2^{\min(6t,a)}g_oI<n$ at row zero. At row three, $3^{5s}G^2<27n$ (interior) and $3^{5s}uG^2<1130n$ (endpoint), when $v\ll n^{1/5}$. Barriers at the sample profile up to degree six. [Quartic columns](quartic-columns.md) · [Power pairs](quartic-power-pairs.md) · [Invariants](canonical-blocks.md) · [Two-adic order](quartic-two-adic.md) · [Tangent polynomials](quartic-row-three.md) | The intermediate regime, for example $u\sim n^{1/10},\ v\sim n^{3/10}$, including all odd columns. Two-adic windows at $u$ bounded. |
 | $i=3$ | $n=2^hu$ with $h\ge61$ (Chhoda) and $3u^3<2^h$. A reported search gives $n>10^{23}$, not replayed. Finiteness only under $abc$. | $C_0,C_2\ge11$ and $C_1\ge23$ at every height. Outer allocation product $m\ge\max(99,2\sqrt u+1)$ on twice-square rows. Two-adic order bounds (19), (20). Bounded gaps reduce to Thue equations. Monomial barrier (21). The first-order threshold bound reduces to (1), by (27). [Cubic note](cubic-quotients.md) | Unconditional finiteness. The regime with growing gaps $h-6t,\ h-3s$ and growing allocations. |
 
 At $4,5,6,8$ finiteness is known but not effective. The bounded exclusions there are astronomically high, so any effective bound below them closes an index once the bounded computation is verified. At $3$, finiteness itself is open.
@@ -34,24 +34,26 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**A3. Index 4: tangent polynomials at the rows of high smooth valuation.** Added 4 December 2026, promoted to **Now** the same day after V1. Budget: two sessions.
+**B1. Cubic middle group of order $n^{1/3}$.** Promoted to **Now** on 5 December 2026. Budget: two sessions. Use the four separate bounds in (22) and the paired column factorizations. Look for a constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. A1 is parked, so this is the main cubic route that does not need uniform Thue control. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
 
-- **Why.** A2 found that the cubic $Q$, tangent to $n=0$ with contact four, gives the new bound $2^{6t}g_o^3E<4n/15$. The LP exploration leaves undecided windows. One is two-adic at row zero for small $u$, between $\tau=(1-\nu)/6$ and (1). The other is three-adic at row three, between $\sigma\approx0.144$ and $0.167$ at interior labels. In both, the only excluding polynomials found are tangent to a row. The same structure with the primes swapped is two-adic at row three in the class $27\bmod72$. [Two-adic note](quartic-two-adic.md#bounded-lp-exploration)
-- **First calculation.** Prove the three-adic analogue of Proposition 1 with the quartic $T$, where $T(3,j)=4(j-1)^4$, and with the products that the dual LP selects at $\sigma=0.16,\ r_3=1$. Then extend the tangent search to degree six.
-- **Done when.** A proved inequality excludes a stated part of a window, or a Bézout certificate closes a window as a barrier.
-- **Stop when.** Two sessions pass without either, or degree six finds no new violator.
+- **First calculation.** Keep $B$ as a variable in (22) and in the identity (28). Look for a relation among $U,V,C_0,C_2$ that the balanced profile violates. **Done when** a stated sector of the balanced profile is excluded, or the four bounds are shown to admit a realizable relaxed profile. **Stop when** two sessions pass without either.
 
 ### Next
 
-**B1. Cubic middle group of order $n^{1/3}$.** Use the four separate bounds in (22) and the paired column factorizations. Look for a constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. A1 is parked, so this is the main cubic route that does not need uniform Thue control. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
+**B6. Index 5: tangent polynomials.** Promoted from the backlog on 5 December 2026. Budget: one session.
 
-- **First calculation.** Keep $B$ as a variable in (22) and in the identity (28). Look for a relation among $U,V,C_0,C_2$ that the balanced profile violates. **Done when** a stated sector of the balanced profile is excluded, or the four bounds are shown to admit a realizable relaxed profile. **Stop when** two sessions pass without either.
+- **Why.** At index four, the polynomials $Q$, $R$, $T$ and $U$ come from a mechanical search: multiplicities at the low-label points plus contact with a row of high smooth valuation. Each gave a proposition. The same search can run at index five, where the powers of two and three sit on rows zero and one in the classes $9,64\bmod72$. The quintic note's [all-degree obstruction](quintic-columns.md#a-residual-obstruction-for-pure-degree-bounds) bounds multiplicities only, and leaves out smooth-prime contact.
+- **First calculation.** Set up the fifteen low-label points of index five. Run the cutting-plane tangent search, with contact along the row carrying $2^a$ or $3^b$, at the quintic note's sample profile and at bounded cofactors. Then turn any violator into a proposition with the proofs of the [tangent note](quartic-row-three.md).
+- **Done when.** A proved column-order bound at five, or a certificate that contact adds nothing there.
+- **Stop when.** One session passes without either.
 
 ### Quick tasks
 
 Do these alongside the main item when they fit in part of a session.
 
 - **Q1. Complete allocation product 99.** The capped check at $m=99$ left one hard progression, and a separate probe found witnesses at every state of its 19,032,486-state orbit. Integrate that probe into the [allocation checker](../verification/check-cubic-outer-allocations.mjs) or a separate checker, and complete the other $m=99$ parameter choices. Done when the replay passes and the [cubic note](cubic-quotients.md#replay-for-larger-fixed-allocation-products) states $m\ge\max(101,2\sqrt u+1)$.
+
+- **Q2. The sextic $R$ at index three.** $R=-12H^3+6n(n-1)H^2-3n(n-1)^2(n-2)H+n(n-1)^3(n-2)^2$ is the cubic companion of $Q$, and is defined at index three too. Check whether $R$, with $HQR$ or $H^2H_1R$, improves the two-adic bounds (19) and (20) of the [cubic note](cubic-quotients.md). Done when the comparison is recorded either way.
 
 ### Backlog
 
@@ -61,8 +63,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 2. **B3. Cubic allocations uniformly in $m$.** Use the reciprocity test (26) to exclude a whole family of allocation products, rather than one $m$ at a time. [Reciprocity test](cubic-quotients.md#a-reciprocity-test-for-an-odd-factor-of-the-exponent-gap)
 3. **B4. Index 6.** Exclude the growing simultaneous inverse configurations at $(2,1,0)$ effectively, starting from (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six).
 4. **B5. Index 8.** Handle the 32 open boxes at $67376\bmod88200$, and find a lower bound on $T_8$ in the hard pattern. [Octic note](octic-classes.md#a-partial-transfer-to-67376bmod88200)
-5. **B6. Index 5.** Look for a cofactor equation that treats four and five together. A2 has reported: check whether $Q$ or a tangent analogue gives a column-order bound at five.
-6. **B7. Outside claims at index 3.** Check the October claims in the [dcanter64 repository](https://github.com/dcanter64/erdos-699) against the cubic model, in particular the band $T\le16$. Record any overlap. Most of their other index-three claims are already implied by the dyadic reduction and Lee's search. [External status](external-status.md#sweep-log)
+5. **B7. Outside claims at index 3.** Check the October claims in the [dcanter64 repository](https://github.com/dcanter64/erdos-699) against the cubic model, in particular the band $T\le16$. Record any overlap. Most of their other index-three claims are already implied by the dyadic reduction and Lee's search. [External status](external-status.md#sweep-log)
 
 ### Parked
 
@@ -78,6 +79,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - Cubic series, 1 December: small groups at every height, allocation products through 97, two-adic order bounds, near-threshold Thue reduction, and the monomial barrier. [Cubic note](cubic-quotients.md)
 - **A2**, 4 December, in one session. Both checkpoints were reached. Proposition 1, $2^{6t}g_o^3E<4n/15$ in the class $48\bmod72$, comes from $HQ$ and is new when $6\mu+3\nu+\varepsilon<1$. At the sample profile $u\sim n^{1/10},\ v\sim n^{3/10}$, an exact Bézout certificate shows that no polynomial improves the earlier $\tau<3/40$. [Two-adic note](quartic-two-adic.md) · [Replay](../verification/check-quartic-two-adic.mjs)
 - **V1**, 4 December, in one session. Every retained certificate of Plasma's closures at seven and nine regenerates exactly at the pinned revision on an independent machine, including 9,811,438 and 11,599,987 joint witnesses with matching SHA-256 sequence digests. No discrepancy. [Replay note](v1-plasma-replay.md)
+- **A3**, 4–5 December, in one session. Propositions 2 and 3 bound the three-adic order at row three: $3^{5s}G_{r_3}^2<27n$ at interior labels and $3^{5s}uG_{r_3}^2<1130n$ at endpoint labels, when $v\ll n^{1/5}$. Proposition 4 gives $2^{\min(6t,a)}g_oI<n$ from the sextic $R$. At the sample profile no polynomial up to degree six moves the row-three windows, so the stop rule fired there. A double-counting error in A2's certificate LP was corrected. [Tangent note](quartic-row-three.md) · [Replay](../verification/check-quartic-row-three.mjs)
 
 ## Changing the queue
 
@@ -182,3 +184,4 @@ Use the audited version of the cubic reduction $n=2^h u$ with $u$ odd. Chhoda re
 [Lucas]: https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Nat/Choose/Lucas.lean
 - **4 December 2026, A2 done.** Proposition 1 and the barrier certificate meet both checkpoints. The polynomial route is exhausted at the sample profile, but tangent polynomials remain open where $u,v$ are small and at row three. V1 is promoted to **Now** as the first **Next** item. A3 is added to **Next** for the undecided windows. B6's start condition is met. [Two-adic note](quartic-two-adic.md)
 - **4 December 2026, V1 done.** Both indices replay in full with no discrepancy. A3 is promoted to **Now**. The deduction review is parked as P5, since it is a referee task rather than a computation. P2's trigger has fired, and it is left for the next queue review. [Replay note](v1-plasma-replay.md)
+- **5 December 2026, A3 done.** Its checkpoint and its stop rule were both reached. Propositions 2–4 exclude parts of the small-cofactor windows. Degree six leaves the sample-profile row-three windows open. B1 moves to **Now**. B6 is promoted to **Next**, with a sharper first calculation, because the tangent search was the productive tool at index four. Q2 is added, since $R$ also makes sense at index three. Correction: A2's certified LP values double-counted the line $n=0$. The fix is recorded in both notes, and the exact barrier stands. [Tangent note](quartic-row-three.md)

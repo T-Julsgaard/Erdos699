@@ -1,8 +1,17 @@
 # Current research progress
 
-**V1 done, 4 December 2026: Plasma's closures at seven and nine replay in full, with no discrepancy.** At the pinned revision `6ca84eeb`, on Windows with a serial shim, every retained certificate regenerates exactly. This covers the finite intervals, the exact residual rows and columns, and the Farkas forests. It also covers all 9,811,438 and 11,599,987 joint witnesses, with identical counts and SHA-256 sequence digests, in 6,706 s and 8,719 s. This is a replayed certificate, not a review of the deductions, which is parked as P5. [Replay note](v1-plasma-replay.md)
+**A3 done, 5 December 2026: tangent polynomials give three new column-order bounds at index four.** All are in the class $48\bmod72$.
 
-**Next action:** take A3. Prove the three-adic analogue of Proposition 1 at row three with the quartic $T$, $T(3,j)=4(j-1)^4$, and the products that the dual LP selects at $\sigma=0.16,\ r_3=1$. Then extend the tangent search to degree six. [Research queue](attack-plan.md#active-queue)
+- At row three, a quartic $T$ with $T(3,j)=4(j-1)^4$ proves $3^{5s}G_{r_3}^2<27n$ when the maximal three-power $3^s$ sits at an interior label.
+- A quintic $U$ proves $3^{5s}uG_{r_3}^2<1130n$ at endpoint labels.
+- Both need $v^5<(n-3)/C$. Otherwise $n-3<Cv^5$.
+- At row zero, the sextic $R=-12H^3+6n(n-1)H^2-3n(n-1)^2(n-2)H+n(n-1)^3(n-2)^2$, the cubic companion of $Q$, proves $2^{\min(6t,a)}g_oI<n$. With Proposition 1 this gives $2^{12t}g_o^4v<4n^2/15$.
+
+At the sample profile, no polynomial up to degree six moves the row-three windows. A3's stop rule fired there, and the barrier $\tau<3/40$ stands. A2's certificate LP double-counted the line $n=0$. It is corrected, the A2 table has an erratum, and the exact barrier is unaffected. [Tangent note](quartic-row-three.md) · [Replay](../verification/check-quartic-row-three.mjs)
+
+**Next action:** take B1 at index three. Keep $B$ as a variable in (22) and the identity (28), and look for a relation among $U,V,C_0,C_2$ that the balanced profile violates. Quick task Q2 checks whether $R$ helps at index three. [Research queue](attack-plan.md#active-queue)
+
+**V1, 4 December:** Plasma's closures at seven and nine replay in full, with no discrepancy. [Replay note](v1-plasma-replay.md)
 
 **A2, 4 December:** in the class $48\bmod72$, $2^{6t}g_o^3E<4n/15$, with a barrier at the sample profile. [Two-adic note](quartic-two-adic.md)
 
@@ -29,6 +38,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [octic frontier replay](../verification/check-eight-frontier.py) checks 948 archived scalar witnesses, the $7/6$ endpoint, and the rank of the selected-overlap jet matrix. The [octic column checker](../verification/check-octic-columns.mjs) checks the explicit carry bounds and 4,739,532 exponent pairs through $h=10^{1000}$. No candidate satisfies the four-cofactor box there. [Replay instructions](octic-classes.md#reproduction-and-bounded-exact-rows)
 - The [cubic checker](../verification/check-cubic-quotients.mjs) also proves the threshold identities (27) and (28) by grid evaluation.
 - The [two-adic quartic checker](../verification/check-quartic-two-adic.mjs) checks the identities for $Q$, the divisibility $2^{6t+2}g_o^3Q_1^3Q_2^2E\mid HQ$ on 2,000 constructed class-48 columns, and the barrier certificate in exact arithmetic. [Proposition and barrier](quartic-two-adic.md) [Identities](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1)
+- The [row-three checker](../verification/check-quartic-row-three.mjs) checks $T$, $U$ and $R$ by exact Taylor shifts, the three-adic and two-adic orders, and the size bounds. It also tests the divisibilities of Propositions 2–4 on 6,000 constructed class-48 columns. [Tangent note](quartic-row-three.md)
 - The [cubic checker](../verification/check-cubic-quotients.mjs) validates the periodic tests and the bounded exclusion through $10^9$ under the known dyadic reduction. The new row-only restriction retains 207 of the 387 tested rows. [Cubic replay](cubic-quotients.md#bounded-replay)
 - The [small cubic group checker](../verification/check-cubic-small-groups.m) compares two Magma integral-point routines on six fixed quartics. The returned points exclude the three surviving periodic branches at all heights after the exponent, sign and column checks. [All-height calculation](cubic-quotients.md#all-height-exclusion-of-the-three-small-branches)
 - The [square-split Magma checker](../verification/check-cubic-square-splits.m) enumerates the four outer-group quartics with $m\le3$ on twice-square rows. All the integral points have $n\le32$. [Outer-group reduction](cubic-quotients.md#twice-square-rows-with-an-outer-group-close-to-one-full-factor)

@@ -97,14 +97,17 @@ For each profile, an upper value is the largest $\tau$ for which some split sati
 | $\mu$ | $\nu$ | Certified $\tau$ | Listed-curve bound | Earlier bound |
 | ---: | ---: | ---: | ---: | ---: |
 | 0.00 | 0.30 | 0.117 | 0.175 | 0.175 |
-| 0.05 | 0.10 | 0.150 | 0.175 | 0.175 |
-| 0.05 | 0.30 | 0.117 | 0.125 | 0.125 |
-| 0.10 | 0.10–0.40 | equal to the bound | $1/4-\mu-\nu/4$ | same |
+| 0.05 | 0.10 | ~~0.150~~ 0.142 | 0.175 | 0.175 |
+| 0.05 | 0.30 | ~~0.117~~ 0.115 | 0.125 | 0.125 |
+| 0.10 | 0.10 | ~~equal to the bound~~ 0.117 | 0.125 | 0.125 |
+| 0.10 | 0.20–0.40 | equal to the bound | $1/4-\mu-\nu/4$ | same |
 | 0.15 | 0.10–0.30 | equal to the bound | $1/4-\mu-\nu/4$ | same |
+
+**Correction, 5 December 2026.** The struck values came from a certificate LP that let the line $n=0$ both carry $\tau$ and cover the origin. The corrected values are shown. At $(0.05,0.1)$ and $(0.1,0.1)$ the corrected barrier equals Proposition 1, so (1) is optimal there in this model. The exact barrier certificate below is unaffected. [Correction and updated table](quartic-row-three.md#correction-to-the-a2-lp-table)
 
 On this grid, and without tangent curves, the listed-curve bound never beats the earlier bounds. Where the certified value is smaller, the model is undecided, and that is where $Q$ helps.
 
-At $(\mu,\nu)=(0,0.3)$ a search of degree at most four, for multiplicities plus contact order along $n=0$, finds $Q$. Its multiplicities are $(2,2)$ on row one and $(1,2,1)$ on row two, with contact four at the origin. The dual LP shows that the excluding combination is exactly $HQ$, which is (1). It excludes $\tau=0.17$. The value $\tau=0.15$ survives every polynomial of degree at most four, so the window between the certified $(1-\nu)/6$ and (1) is still open there.
+At $(\mu,\nu)=(0,0.3)$ a search of degree at most four, for multiplicities plus contact order along $n=0$, finds $Q$. Its multiplicities are $(2,2)$ on row one and $(1,2,1)$ on row two, with contact four at the origin. The dual LP shows that the excluding combination is exactly $HQ$, which is (1). It excludes $\tau=0.17$. The value $\tau=0.15$ survives every polynomial of degree at most four. At degree six the sextic $R$ excludes it, and the window shrinks to $[0.117,0.140]$. [Proposition 4](quartic-row-three.md#proposition-4-a-two-adic-sextic)
 
 **Three-adic lead at row three.** In this class $3^{b+1}\Vert n-3$, with $3^b$ of order $n^{0.7}$ at the sample profile. So row three plays the part that row zero plays at index three. With $\tau=0$ the results are:
 

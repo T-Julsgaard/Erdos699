@@ -17,11 +17,17 @@ def joint(mu, nu, tau, sig, r3, ret=False):
         A_ub.append(list(c[1][1:]) + [0]*k); b_ub.append(c[0] - extra(c, tau, sig, r3) - mu*c[1][0])
     M = np.array([mv for _, mv, _ in sup], float).T   # 10 x k
     # coverage: x_P - sum lam mult <= 0 ; for P=0: mu - ... <= 0
+    # The line n carries tau and the line n - 3 carries sigma along their contact
+    # point; only the excess lambda - tau (lambda - sigma) may cover that point.
+    R3P = 6 + r3
     for P in range(10):
         row = [0]*nx + list(-M[P])
-        if P == 0: A_ub.append(row); b_ub.append(-mu)
+        rhs = 0.0
+        if P == 0: rhs -= tau
+        if P == R3P: rhs -= sig
+        if P == 0: A_ub.append(row); b_ub.append(-mu + rhs)
         else:
-            row[P-1] = 1; A_ub.append(row); b_ub.append(0)
+            row[P-1] = 1; A_ub.append(row); b_ub.append(rhs)
     A_ub.append([0]*nx + [d for d,_,_ in sup]); b_ub.append(1)
     A_eq = [[1,1,0,0,0,0,0,0,0]+[0]*k,[0,0,1,1,1,0,0,0,0]+[0]*k,[0,0,0,0,0,1,1,1,1]+[0]*k]
     bounds = [(0,None)]*nx + [(0,None)]*(k-2) + [(tau,None),(sig,None)]
