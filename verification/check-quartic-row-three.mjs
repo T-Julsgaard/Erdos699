@@ -185,6 +185,10 @@ const RR = [
 for (let n = -9n; n <= 9n; n++) for (let j = -9n; j <= 9n; j++) assert.equal(ev(RR, n, j), RH(n, j * (n - j)));
 for (let j = -20n; j <= 20n; j++) assert.equal(ev(RR, 0n, j), 12n * j ** 6n);
 assert.deepEqual(mults(RR), [1, 3, 3, 2, 2, 2, 0, 1, 1, 0]);
+// Index three (queue Q2): with n weight six and j weight one, the least monomial weight of R is 6,
+// so w(R) + 3(3 + 3) + 2(2 + 2 + 2) = 36 = 6 deg R: equality in the monomial barrier (21) of the cubic note.
+assert.equal(Math.min(...RR.map(([, a, b]) => 6 * a + b)), 6);
+assert.equal(6 + 3 * (3 + 3) + 2 * (2 + 2 + 2), 6 * 6);
 // dR/dH = -36H^2 + 12n(n-1)H - 3n(n-1)^2(n-2) has discriminant -288 n (n-3)(n-1)^2 < 0 for n > 3,
 // so R decreases in H; on 0 < H <= n^2/4 it lies in [R(n, n^2/4), n(n-1)^3(n-2)^2).
 for (let n = 4n; n <= 200n; n++) {

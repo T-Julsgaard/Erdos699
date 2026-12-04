@@ -273,6 +273,16 @@ Assume first that none of the three curves divides $F$. The restriction of $F$ t
 
 Each removable factor $j,n-j,Q$ satisfies (21) with equality. The lines have degree one and weight one, and $Q$ has degree four and weight four. Monomial weight and local multiplicities add under products. Factoring these three curves out therefore proves (21) for all $F$.
 
+**The sextic $R$ is another equality case** (queue task Q2, 5 December 2026). At index four the [sextic](quartic-row-three.md#proposition-4-a-two-adic-sextic)
+
+$$
+R=-12H^3+6n(n-1)H^2-3n(n-1)^2(n-2)H+n(n-1)^3(n-2)^2,\qquad R(0,j)=12j^6,
+$$
+
+proves a new two-adic bound. Here it has multiplicities $(3,3,2,2,2)$ at the five points, and $w(R)=6$ from the monomials $12j^6$ and $-4n$. So $6+3\cdot6+2\cdot6=6\deg R$, and $R$ meets (21) with equality, like $j$, $n-j$ and $Q$.
+
+Its own bound, $2^{\min(6t,h)}g_o<\lambda^3n$, from $R<n(n-1)^3(n-2)^2=4\lambda^3nQ_1^3M^2$, is weaker than (19). In exponents it reads $6\tau+\mu<1$ against $6\tau+3\mu<1$, and it also loses $W_0L_0$. Its multiplicity is the same at the three row-two points, so it cannot keep $B$ as (22) does. The products $HQR$ and $H^2H_1R$ multiply these bounds and improve neither (19) nor (20). At index four the gain came only from the row-three points $(3,1),(3,2)$, which do not exist here. *Status: algebraic comparison. The weight and multiplicities are checked in the [row-three checker](../verification/check-quartic-row-three.mjs).*
+
 In particular, degree at most $3d$ and multiplicity at least $d$ at all five points force $w(F)\le6d$. If $t/h\le1/6$, at least one monomial has order at most $dh$ from its powers of $n,j$. Thus the five-point method cannot obtain a strict power saving in this range from the monomial orders alone. The bound applies with different uniform multiplicities on the two rows, since the deductions in (21) are six times the sum of those multiplicities. More generally, at the balanced size profile with both row-one groups of order $n^{1/2}$ and all row-two groups of order $n^{1/3}$, (21) bounds the weighted contribution for arbitrary multiplicities. Extra cancellation or a size inequality stronger than this profile remains available.
 
 ## Small groups by exact periodic tests

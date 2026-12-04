@@ -53,8 +53,6 @@ Do these alongside the main item when they fit in part of a session.
 
 - **Q1. Complete allocation product 99.** The capped check at $m=99$ left one hard progression, and a separate probe found witnesses at every state of its 19,032,486-state orbit. Integrate that probe into the [allocation checker](../verification/check-cubic-outer-allocations.mjs) or a separate checker, and complete the other $m=99$ parameter choices. Done when the replay passes and the [cubic note](cubic-quotients.md#replay-for-larger-fixed-allocation-products) states $m\ge\max(101,2\sqrt u+1)$.
 
-- **Q2. The sextic $R$ at index three.** $R=-12H^3+6n(n-1)H^2-3n(n-1)^2(n-2)H+n(n-1)^3(n-2)^2$ is the cubic companion of $Q$, and is defined at index three too. Check whether $R$, with $HQR$ or $H^2H_1R$, improves the two-adic bounds (19) and (20) of the [cubic note](cubic-quotients.md). Done when the comparison is recorded either way.
-
 ### Backlog
 
 These items are ready to start, in rank order. Promote one when an item above finishes or stops.
@@ -80,6 +78,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **A2**, 4 December, in one session. Both checkpoints were reached. Proposition 1, $2^{6t}g_o^3E<4n/15$ in the class $48\bmod72$, comes from $HQ$ and is new when $6\mu+3\nu+\varepsilon<1$. At the sample profile $u\sim n^{1/10},\ v\sim n^{3/10}$, an exact Bézout certificate shows that no polynomial improves the earlier $\tau<3/40$. [Two-adic note](quartic-two-adic.md) · [Replay](../verification/check-quartic-two-adic.mjs)
 - **V1**, 4 December, in one session. Every retained certificate of Plasma's closures at seven and nine regenerates exactly at the pinned revision on an independent machine, including 9,811,438 and 11,599,987 joint witnesses with matching SHA-256 sequence digests. No discrepancy. [Replay note](v1-plasma-replay.md)
 - **A3**, 4–5 December, in one session. Propositions 2 and 3 bound the three-adic order at row three: $3^{5s}G_{r_3}^2<27n$ at interior labels and $3^{5s}uG_{r_3}^2<1130n$ at endpoint labels, when $v\ll n^{1/5}$. Proposition 4 gives $2^{\min(6t,a)}g_oI<n$ from the sextic $R$. At the sample profile no polynomial up to degree six moves the row-three windows, so the stop rule fired there. A double-counting error in A2's certificate LP was corrected. [Tangent note](quartic-row-three.md) · [Replay](../verification/check-quartic-row-three.mjs)
+- **Q2**, 5 December. $R$ gives nothing new at index three. It is another equality case of the monomial barrier (21), and its bound is weaker than (19). [Cubic note](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree)
 
 ## Changing the queue
 
@@ -185,3 +184,4 @@ Use the audited version of the cubic reduction $n=2^h u$ with $u$ odd. Chhoda re
 - **4 December 2026, A2 done.** Proposition 1 and the barrier certificate meet both checkpoints. The polynomial route is exhausted at the sample profile, but tangent polynomials remain open where $u,v$ are small and at row three. V1 is promoted to **Now** as the first **Next** item. A3 is added to **Next** for the undecided windows. B6's start condition is met. [Two-adic note](quartic-two-adic.md)
 - **4 December 2026, V1 done.** Both indices replay in full with no discrepancy. A3 is promoted to **Now**. The deduction review is parked as P5, since it is a referee task rather than a computation. P2's trigger has fired, and it is left for the next queue review. [Replay note](v1-plasma-replay.md)
 - **5 December 2026, A3 done.** Its checkpoint and its stop rule were both reached. Propositions 2–4 exclude parts of the small-cofactor windows. Degree six leaves the sample-profile row-three windows open. B1 moves to **Now**. B6 is promoted to **Next**, with a sharper first calculation, because the tangent search was the productive tool at index four. Q2 is added, since $R$ also makes sense at index three. Correction: A2's certified LP values double-counted the line $n=0$. The fix is recorded in both notes, and the exact barrier stands. [Tangent note](quartic-row-three.md)
+- **5 December 2026, Q2 done.** The sextic $R$ meets (21) with equality and gives no improvement at index three. [Cubic note](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree)

@@ -9,7 +9,7 @@
 
 At the sample profile, no polynomial up to degree six moves the row-three windows. A3's stop rule fired there, and the barrier $\tau<3/40$ stands. A2's certificate LP double-counted the line $n=0$. It is corrected, the A2 table has an erratum, and the exact barrier is unaffected. [Tangent note](quartic-row-three.md) · [Replay](../verification/check-quartic-row-three.mjs)
 
-**Next action:** take B1 at index three. Keep $B$ as a variable in (22) and the identity (28), and look for a relation among $U,V,C_0,C_2$ that the balanced profile violates. Quick task Q2 checks whether $R$ helps at index three. [Research queue](attack-plan.md#active-queue)
+**Next action:** take B1 at index three. Keep $B$ as a variable in (22) and the identity (28), and look for a relation among $U,V,C_0,C_2$ that the balanced profile violates. Q2 is done: $R$ meets the monomial barrier (21) with equality and adds nothing at index three. [Research queue](attack-plan.md#active-queue)
 
 **V1, 4 December:** Plasma's closures at seven and nine replay in full, with no discrepancy. [Replay note](v1-plasma-replay.md)
 
