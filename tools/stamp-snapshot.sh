@@ -28,6 +28,7 @@ mkdir -p "$snapshots" timestamps
 if [ "${1:-}" = "--upgrade" ]; then
   for proof in timestamps/*.ots; do
     ots upgrade "$proof" || true
+    rm -f "$proof.bak"   # the client keeps the pre-upgrade proof; the upgraded one contains it
     tar="$snapshots/$(basename "$proof" .ots)"
     [ -f "$tar" ] && ots verify -f "$tar" "$proof" || true
   done
