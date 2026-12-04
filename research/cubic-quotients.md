@@ -285,6 +285,44 @@ Its own bound, $2^{\min(6t,h)}g_o<\lambda^3n$, from $R<n(n-1)^3(n-2)^2=4\lambda^
 
 In particular, degree at most $3d$ and multiplicity at least $d$ at all five points force $w(F)\le6d$. If $t/h\le1/6$, at least one monomial has order at most $dh$ from its powers of $n,j$. Thus the five-point method cannot obtain a strict power saving in this range from the monomial orders alone. The bound applies with different uniform multiplicities on the two rows, since the deductions in (21) are six times the sum of those multiplicities. More generally, at the balanced size profile with both row-one groups of order $n^{1/2}$ and all row-two groups of order $n^{1/3}$, (21) bounds the weighted contribution for arbitrary multiplicities. Extra cancellation or a size inequality stronger than this profile remains available.
 
+### A rational family of relaxed columns with middle group $n^{1/3}$
+
+*Status: algebraic proof for the family and its row-zero obstruction. Bounded experiment for its dyadic members. This completes queue item B1, 5 December 2026, through its second checkpoint.* Rows one and two alone admit the middle size $B\sim n^{1/3}$ on an explicit rational curve. For an integer $y$ put
+
+$$
+n=\frac{2y^3-9y^2+9y+4}{2},\qquad j=\frac{(y-2)(y+1)(2y-3)}{6},\qquad k=n-j .
+\tag{29}
+$$
+
+All nine shifted values factor:
+
+| Value | Factorization | Value | Factorization |
+| --- | --- | --- | --- |
+| $2(n-1)$ | $(y-2)(2y^2-5y-1)$ | $2(n-2)$ | $y(y-3)(2y-3)$ |
+| $6j$ | $(y-2)(y+1)(2y-3)$ | $3k$ | $(y-3)(2y^2-5y-1)$ |
+| $6(j-1)$ | $y(2y^2-5y-1)$ | $3(k-1)$ | $y(y-2)(2y-7)$ |
+| $6(j-2)$ | $(y-3)(2y^2+y+2)$ | $3(k-2)$ | $(2y-3)(y^2-4y+1)$ |
+
+**Claim.** For $y\equiv8\pmod9$ and $y\ge8$, $n$ and $j$ are integers with $4\le j<n/2$. The column passes every low-label test on rows one and two at primes $p\ge5$. The only power of three on these rows is $9\Vert n-1$. It is active, and $j\equiv0\pmod9$. For odd $y$ the middle group is exactly $B=y$. Up to powers of two and three, the other groups are $U\asymp y$, $V\asymp y^2$ and $C_0,C_2\asymp y$. So the exponents tend to $(\upsilon,\nu',\gamma_0,\beta,\gamma_2)=(1/3,2/3,1/3,1/3,1/3)$, with row two exactly balanced.
+
+*Proof.* Let $p\ge5$ and $p^e\Vert n-1$. The factor $y-2$ divides $6j$, and $2y^2-5y-1$ divides $6(j-1)$. A prime dividing both would divide $6$. So $p^e$ divides one of them, hence $j$ or $j-1$. On row two, $2y-3$, $y$ and $y-3$ divide $6j$, $6(j-1)$ and $6(j-2)$. Their pairwise gcds divide $3$, so each $p^e\Vert n-2$ goes to one label. At $y\equiv8\pmod9$, $y-2$ and $2y^2-5y-1$ are $6\bmod9$, and $9\mid y+1$. Thus $9\Vert n-1$ and $27\mid6j$. The factors of $2(n-2)$ and $2n\equiv2\pmod9$ are prime to three. Finally $n/2-j=y(2y^2-17y+29)/12>0$ for $y\ge7$. $\square$
+
+In the curve picture of (21), (29) is a rational cubic that meets the lines $n=1$ and $n=2$ only at the five low-label points. It meets $n=1$ once at $(1,0)$ and twice at $(1,1)$, and $n=2$ once at each of $(2,0),(2,1),(2,2)$, at $y=3/2,0,3$.
+
+**Consequences.**
+
+1. *The four bounds admit a realizable relaxed profile.* Every relation that follows from rows one and two holds on the family. Examples are the four column factorizations of B2 and the identities behind (22)–(28). The four lines of (22), evaluated with $v=W_0=L_0=W_1=L_1=1$, hold for 10,801 of the 11,111 members with $y\le10^5$. So no relation among $U,V,C_0,B,C_2$ built only from rows one and two and sizes can exclude $\beta=1/3$.
+2. *The two-adic order of $n$ does not exclude it either.* The polynomial $2n(y)$ vanishes modulo two at both residues and has odd derivative $6y^2-18y+9$. So it has two simple two-adic roots, and $v_2(2n(y))$ is unbounded on each class $y\equiv8\pmod9$.
+3. *Row zero excludes it.* The identity
+   $$(2y^2+y-2)\cdot2n+(-2y^2+3y+4)\cdot6j=16$$
+   gives $\gcd(n,j)\mid16$. The active row-zero labels need $u/\eta\mid j$, so $u=\eta$. Since $3\nmid n$ on the class, $n=2^h$. Then $2y^3-9y^2+9y+4=2^{h+1}$ is a Thue–Mahler equation with effectively finitely many solutions. The checker finds no member through $h\le4000$. The only solutions of $2n(y)=2^{h+1}c$ with $c\in\{1,3\}$ there are $y=0,3,4$, with $n=2,2,12$. *All heights: unresolved here. They need a Thue–Mahler solve.*
+
+So B1 has its answer. Excluding the middle sector at $n^{1/3}$ must use row zero, either $u/\eta\mid j$ or $3u^3<2^h$, beyond the orders $t,s$. For a general column this is the CRT coincidence between $j\bmod Q_1M$ and $j\equiv0\bmod u/\eta$. The family shows where that input is needed. It also shows that relaxing row zero is too weak.
+
+**Open: a balanced sextic.** A sextic curve with pattern $(3,3)$ on $n=1$ and $(2,2,2)$ on $n=2$ would realize the fully balanced profile, with $U\sim V\sim n^{1/2}$. Write $j=UC_0a=VBb+1=C_2\gamma+2$ and $n-1=LUV$, $n-2=LC_0BC_2$, with monic groups. After translation and scaling this leaves 20 unknowns and 20 coefficient equations. The same count is 11 and 11 for the cubic pattern of (29). So finitely many complex curves are expected for each pattern. Whether a rational sextic exists is not settled. The scratch search for relaxed columns through $n\le10^8$ found only members of (29) near the balanced profile.
+
+**Replay.** `node verification/check-cubic-middle-family.mjs 100000 4000` runs in under a second. It proves the nine factorizations and the Bézout identity exactly, by evaluation at 41 points above the degrees. It checks the three-adic class. For each of the 11,111 members it factors $n-1,n-2$ directly and tests every low label, confirms $B$ is the odd part of $y$, and evaluates (22). It finds the dyadic members through $h\le4000$ from the two two-adic roots. A planted label error at $y=98$ makes it fail. [Family checker](../verification/check-cubic-middle-family.mjs)
+
 ## Small groups by exact periodic tests
 
 The outer-group equations in the earlier [bounded-group theorem](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md) take the following form. Put $C=C_0,x=k$, or $C=C_2,x=j$. Then
@@ -562,7 +600,7 @@ On row one, the four columns $j=5,6,25,26$ at $n=56$ test both destinations of t
 
 The same checker tests (11) and (12) in both orientations on three square-row columns, including $(n,j,u)=(147456,33705,9)$. It also checks the two divisibilities behind (14) with $(X,B,s)=(16,5,2)$ and $(56,3,116)$, one on each side of the factor split.
 
-For (19) and (20), the checker evaluates both positive products on all 1,984 columns $4\le j<n/2$ of the multiples of eight from $16$ through $256$. It checks the required cubes of row-one and row-two components whenever the corresponding local label holds, including an inactive single three on row two. It verifies 2,252 exact orders and 1,561 lower bounds at two across the two products. It also proves the polynomial identities behind (27) and (28) by evaluation on a $10	imes10$ grid in $(n,H)$, which exceeds their degrees $6$ and $3$.
+For (19) and (20), the checker evaluates both positive products on all 1,984 columns $4\le j<n/2$ of the multiples of eight from $16$ through $256$. It checks the required cubes of row-one and row-two components whenever the corresponding local label holds, including an inactive single three on row two. It verifies 2,252 exact orders and 1,561 lower bounds at two across the two products. It also proves the polynomial identities behind (27) and (28) by evaluation on a $10\times10$ grid in $(n,H)$, which exceeds their degrees $6$ and $3$.
 
 The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ when $W_0^2L$ is set to one and 85 with its actual value. Running the same command with argument $1000000000$ tests 387 rows, with 1,470 row-one columns and 240 that also pass row zero. No column passes every low label. Inequality (10) retains 238 rows with unit lifted mass and 207 with the actual mass. The statistic assigns a unit factor at a component whose quotient is one, since that component already rules out a bad column by its size. The CRT replay still checks all rows in the original dyadic range.
 
