@@ -19,7 +19,7 @@ As of 2 December 2026. "Elsewhere" lists the strongest outside result and its ev
 | $i=1,2$; $j\le3i/2$; $n=2j$ | Elementary for $i\le2$. Price's near-diagonal and central cases, accepted by Bloom. | — | Closed. |
 | $i\ge290$ | Chhoda's analytic proof with two finite checks. Lean receipt with one analytic axiom (Dusart). | Both finite checks replayed. | Fresh Lean build. |
 | $10\le i\le289$ | Chhoda's computer-assisted claim. Plasma gives a second route. | — | Full certificate replay. |
-| $i=7,9$ | Plasma's all-height claims of 19 October, pending review. | V1 replay at the pin, 4 December: all retained certificates at seven regenerate exactly, including every joint witness sequence; at nine the quick check and finite certificates do, and the full witness run is in progress. [Replay note](v1-plasma-replay.md) | The full witness run at nine. Review of the deductions. |
+| $i=7,9$ | Plasma's all-height claims of 19 October, pending review. | V1, 4 December: every retained certificate at both indices regenerates exactly at the pin, including all joint witness sequences. [Replay note](v1-plasma-replay.md) | Review of the deductions (P5). |
 | $i=8$ | 127 classes modulo 88200. A bad row needs $n>2^{1698583}$. Ineffective finiteness. | Certificate for $20826$ replayed. 26 of the 58 open boxes at $67376$ need $e_2\ge.0499$. Overlap bound in the pattern $(1,3,0,2)$. [Octic note](octic-classes.md) | The other 32 boxes, the hard pattern, and any effective bound. |
 | $i=6$ | 23 classes modulo 1800. A bad row needs $n\ge2^{23881424}$. Ineffective finiteness. | Seventh-row column bound at $(2,1,0)$. Lines and conics cannot improve it. [Six-seven bridge](six-seven-bridge.md) | Effective exclusion of the growing inverse configurations. |
 | $i=5$ | Classes $9,64\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact symmetric low-label system. A quotient-digit family is excluded at large heights. All-degree obstruction at class nine. [Quintic note](quintic-columns.md) | Growing cofactors, where linear forms in logarithms are too weak. |
@@ -34,22 +34,14 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**V1. Independent replay of the claimed closures at seven and nine.** Promoted to **Now** on 4 December 2026. Budget: one session per index.
-
-- **Why.** The five-index frontier rests on Plasma's 19 October claims, which are pending review. An independent replay protects the rest of the work and is a useful contribution in its own right.
-- **First calculation.** From the pinned revision `6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d`, run the documented quick mode for index seven. Then run the full witness regeneration if the runtime allows. Record commands, runtime, digests and output. Repeat for index nine. [Replay guide](https://erdosproblems.ai/wiki/research/erdos_699/computations) · [Claim](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai)
-- **Done when.** A replay note covers both indices and reports any discrepancy.
-- **Stop when.** The replay needs resources beyond this machine. Record what was checked and park the rest.
-- **Status, 4 December.** Index seven passes in full: 187 direction records and 9,811,438 witnesses, in 6,706 s serial. At nine the quick check passes and the finite certificates regenerate identically. The full witness regeneration is running, at 75 of 321 directions after 100 minutes. [Replay note](v1-plasma-replay.md)
-
-### Next
-
-**A3. Index 4: tangent polynomials at the rows of high smooth valuation.** Added 4 December 2026. Budget: two sessions.
+**A3. Index 4: tangent polynomials at the rows of high smooth valuation.** Added 4 December 2026, promoted to **Now** the same day after V1. Budget: two sessions.
 
 - **Why.** A2 found that the cubic $Q$, tangent to $n=0$ with contact four, gives the new bound $2^{6t}g_o^3E<4n/15$. The LP exploration leaves undecided windows. One is two-adic at row zero for small $u$, between $\tau=(1-\nu)/6$ and (1). The other is three-adic at row three, between $\sigma\approx0.144$ and $0.167$ at interior labels. In both, the only excluding polynomials found are tangent to a row. The same structure with the primes swapped is two-adic at row three in the class $27\bmod72$. [Two-adic note](quartic-two-adic.md#bounded-lp-exploration)
 - **First calculation.** Prove the three-adic analogue of Proposition 1 with the quartic $T$, where $T(3,j)=4(j-1)^4$, and with the products that the dual LP selects at $\sigma=0.16,\ r_3=1$. Then extend the tangent search to degree six.
 - **Done when.** A proved inequality excludes a stated part of a window, or a Bézout certificate closes a window as a barrier.
 - **Stop when.** Two sessions pass without either, or degree six finds no new violator.
+
+### Next
 
 **B1. Cubic middle group of order $n^{1/3}$.** Use the four separate bounds in (22) and the paired column factorizations. Look for a constraint on $U,V,C_0,C_2$ beyond the balanced profile, where (21) limits the degree argument. A1 is parked, so this is the main cubic route that does not need uniform Thue control. [Middle-group bounds](cubic-quotients.md#bounds-that-retain-the-middle-group)
 
@@ -75,15 +67,17 @@ These items are ready to start, in rank order. Promote one when an item above fi
 ### Parked
 
 - **P1. Lean formalization and Left to Solve submissions.** Reactivate when the user asks, or when a result is short and stable. One candidate is the exact low-block and quotient equivalence.
-- **P2. Full replay of Chhoda's middle range $10\le i\le289$.** Reactivate after V1.
+- **P2. Full replay of Chhoda's middle range $10\le i\le289$.** Reactivate after V1. V1 is done (4 December), so P2 can be promoted at the next queue review.
 - **P3. Counterexample search beyond the published ranges.** Reactivate only if a structural argument predicts specific candidate rows.
 - **P4. A1, uniform control of the two-adic threshold families at index 3.** Parked on 2 December 2026 under its stop rule. The lead is the identity (27), which is a weakening of (9). The obstruction is in the [cubic note](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1). Reactivate if a divisibility for $w$ or $r_0$ beyond (1) appears, or a root-approximation bound that is uniform in $a$ for $aY^3-Y^2+Y-1$.
+- **P5. Review of Plasma's deductions at seven and nine.** Parked on 4 December 2026 after V1. V1 replayed the certificates but not the analytic steps that turn them into a proof: the source clauses, the numerical source bounds, the interpolation framework and the reused interpolation ranks. Reactivate if the claim page's review stalls or reports a gap, or if the frontier argument comes to depend on a specific step.
 
 ### Done
 
 - First pass over the five frontier indices, 1 December. Outputs: the [quartic column model](quartic-columns.md), [power pairs and unit cofactors](quartic-power-pairs.md), [canonical blocks](canonical-blocks.md), [six-seven bridge](six-seven-bridge.md), [quintic columns](quintic-columns.md) and [octic classes](octic-classes.md). The [original order](queue-decision.md) is preserved.
 - Cubic series, 1 December: small groups at every height, allocation products through 97, two-adic order bounds, near-threshold Thue reduction, and the monomial barrier. [Cubic note](cubic-quotients.md)
 - **A2**, 4 December, in one session. Both checkpoints were reached. Proposition 1, $2^{6t}g_o^3E<4n/15$ in the class $48\bmod72$, comes from $HQ$ and is new when $6\mu+3\nu+\varepsilon<1$. At the sample profile $u\sim n^{1/10},\ v\sim n^{3/10}$, an exact Bézout certificate shows that no polynomial improves the earlier $\tau<3/40$. [Two-adic note](quartic-two-adic.md) · [Replay](../verification/check-quartic-two-adic.mjs)
+- **V1**, 4 December, in one session. Every retained certificate of Plasma's closures at seven and nine regenerates exactly at the pinned revision on an independent machine, including 9,811,438 and 11,599,987 joint witnesses with matching SHA-256 sequence digests. No discrepancy. [Replay note](v1-plasma-replay.md)
 
 ## Changing the queue
 
@@ -187,3 +181,4 @@ Use the audited version of the cubic reduction $n=2^h u$ with $u$ odd. Chhoda re
 [Lee]: https://github.com/Paulee314/erdos699/blob/b21a2954665007cd792a526bc48ff06ffe4e2ada/README.md
 [Lucas]: https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Data/Nat/Choose/Lucas.lean
 - **4 December 2026, A2 done.** Proposition 1 and the barrier certificate meet both checkpoints. The polynomial route is exhausted at the sample profile, but tangent polynomials remain open where $u,v$ are small and at row three. V1 is promoted to **Now** as the first **Next** item. A3 is added to **Next** for the undecided windows. B6's start condition is met. [Two-adic note](quartic-two-adic.md)
+- **4 December 2026, V1 done.** Both indices replay in full with no discrepancy. A3 is promoted to **Now**. The deduction review is parked as P5, since it is a referee task rather than a computation. P2's trigger has fired, and it is left for the next queue review. [Replay note](v1-plasma-replay.md)

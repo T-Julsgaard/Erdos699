@@ -1,8 +1,8 @@
 # Current research progress
 
-**V1 checkpoint, 4 December 2026: Plasma's closure at seven replays in full.** At the pinned revision `6ca84eeb`, on Windows with a serial shim, every retained certificate for index seven regenerates exactly. This covers the finite intervals, 28 exact rows, the Farkas forest and all 9,811,438 joint witnesses, with identical counts and SHA-256 digests. At nine the quick check passes and the finite certificates regenerate byte-identically. The full witness run is still in progress. This is a replayed certificate, not a review of the deductions. [Replay note](v1-plasma-replay.md)
+**V1 done, 4 December 2026: Plasma's closures at seven and nine replay in full, with no discrepancy.** At the pinned revision `6ca84eeb`, on Windows with a serial shim, every retained certificate regenerates exactly. This covers the finite intervals, the exact residual rows and columns, and the Farkas forests. It also covers all 9,811,438 and 11,599,987 joint witnesses, with identical counts and SHA-256 sequence digests, in 6,706 s and 8,719 s. This is a replayed certificate, not a review of the deductions, which is parked as P5. [Replay note](v1-plasma-replay.md)
 
-**Next action:** when the index-nine full run finishes (its log is `../plasma-erdos/tmp/erdos699/full_9.log`), record the result in the replay note and close V1. Then park the deduction review as P5 and promote A3. If the run cannot be finished, rerun it with the command in the replay note. [Research queue](attack-plan.md#active-queue)
+**Next action:** take A3. Prove the three-adic analogue of Proposition 1 at row three with the quartic $T$, $T(3,j)=4(j-1)^4$, and the products that the dual LP selects at $\sigma=0.16,\ r_3=1$. Then extend the tangent search to degree six. [Research queue](attack-plan.md#active-queue)
 
 **A2, 4 December:** in the class $48\bmod72$, $2^{6t}g_o^3E<4n/15$, with a barrier at the sample profile. [Two-adic note](quartic-two-adic.md)
 
@@ -38,6 +38,6 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 
 ## Working frontier
 
-The frontier is $\{3,4,5,6,8\}$. It uses the published computer-assisted closures at seven and nine, replayed independently in full at seven and partly at nine (queue item V1). Use the Phase 1 record for which claims rely on which inputs. The first-pass order $4\to6\to5\to8\to3$ is complete, and the queue now ranks the work by evidence. [Status by index](attack-plan.md#status-by-index) · [Evidence and limitations](phase-1.md#status-and-evidence)
+The frontier is $\{3,4,5,6,8\}$. It uses the published computer-assisted closures at seven and nine, replayed independently in full at both indices (V1); the review of their deductions is outstanding (P5). Use the Phase 1 record for which claims rely on which inputs. The first-pass order $4\to6\to5\to8\to3$ is complete, and the queue now ranks the work by evidence. [Status by index](attack-plan.md#status-by-index) · [Evidence and limitations](phase-1.md#status-and-evidence)
 
 When resuming after future work, replace the first paragraph and the relevant next steps with the latest checkpoint. Keep details in linked proof or experiment notes so this page stays short enough to read at startup.

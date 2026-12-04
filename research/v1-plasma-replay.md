@@ -1,6 +1,6 @@
 # V1: independent replay of the claimed closures at seven and nine
 
-*4 December 2026. Status: index seven fully replayed, index nine full witness run in progress. Replayed computation of Plasma's retained records. This is not a review of the deductions those records encode.*
+*4 December 2026. Status: both indices fully replayed, with no discrepancy. Replayed computation of Plasma's retained records. This is not a review of the deductions those records encode.*
 
 ## What was run
 
@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | `*_complete.py --quick`: rebuild the combined report, compare with the retained `*_complete.json` | pass, 16 s | pass, 397 s |
 | `*_finite_intervals.py`, then `*_finite.py`: regenerate the finite certificates, then `git diff` against the pin | identical, 3 s + 0 s | identical, 135 s + 1 s |
-| `*_complete.py` (full): regenerate every joint witness sequence, compare counts and SHA-256 sequence digests | pass: 187 direction records, 9,811,438 witnesses, every count and sequence digest equal; 6,706 s serial | running (75 of 321 directions after 100 min serial) |
+| `*_complete.py` (full): regenerate every joint witness sequence, compare counts and SHA-256 sequence digests | pass: 187 direction records, 9,811,438 witnesses, every count and sequence digest equal; 6,706 s serial | pass: 321 direction records, 11,599,987 witnesses, every count and sequence digest equal; 8,719 s serial |
 
 The quick reports restate the claim's structure:
 
@@ -36,7 +36,7 @@ SHA-256 of the main retained files at the pin:
 
 ## What this does and does not establish
 
-- **Established.** On an independent machine and operating system, the retained certificates at the pin regenerate exactly. This covers the finite intervals, the exact residual rows and columns, the polynomial (Farkas) certificate and the joint witness sequences (in full at seven; at nine the full regeneration is still running, and only the retained record's bindings were checked so far). The combined checkers' consistency assertions all pass: source sets, endpoint bindings, the height caps that link the finite range to the tail, and the coverage of the polynomial forest.
+- **Established.** On an independent machine and operating system, the retained certificates at the pin regenerate exactly. This covers the finite intervals, the exact residual rows and columns, the polynomial (Farkas) certificate and every joint witness sequence at both indices. The combined checkers' consistency assertions all pass: source sets, endpoint bindings, the height caps that link the finite range to the tail, and the coverage of the polynomial forest.
 - **Not established.**
   - The correctness of the analytic deductions that turn these certificates into a proof. Examples are the source clauses, the numerical source bounds and the interpolation framework.
   - The modular interpolation ranks, which the drivers reuse and do not recompute. The finite records state `new_ranks_recomputed: false`.
@@ -56,7 +56,7 @@ export PYTHONPATH=<this repo>/verification/plasma-replay/win-shim
 (cd wiki/research/erdos_699/computations && ../../../../.venv/Scripts/python.exe erdos_699_index_9_finite_intervals.py && ../../../../.venv/Scripts/python.exe erdos_699_index_9_finite.py)
 git diff --stat -- wiki/research/erdos_699/computations     # expect no output
 .venv/Scripts/python.exe wiki/research/erdos_699/computations/erdos_699_index_7_complete.py   # full mode, about 2 h serial
-.venv/Scripts/python.exe wiki/research/erdos_699/computations/erdos_699_index_9_complete.py   # full mode, several hours serial
+.venv/Scripts/python.exe wiki/research/erdos_699/computations/erdos_699_index_9_complete.py   # full mode, about 2.5 h serial
 ```
 
 On Linux or macOS the shim is unnecessary. Use `.venv/bin/python` and the default eight workers.
