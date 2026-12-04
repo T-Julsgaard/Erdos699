@@ -19,7 +19,7 @@ As of 2 December 2026. "Elsewhere" lists the strongest outside result and its ev
 | $i=1,2$; $j\le3i/2$; $n=2j$ | Elementary for $i\le2$. Price's near-diagonal and central cases, accepted by Bloom. | — | Closed. |
 | $i\ge290$ | Chhoda's analytic proof with two finite checks. Lean receipt with one analytic axiom (Dusart). | Both finite checks replayed. | Fresh Lean build. |
 | $10\le i\le289$ | Chhoda's computer-assisted claim. Plasma gives a second route. | — | Full certificate replay. |
-| $i=7,9$ | Plasma's all-height claims of 19 October, pending review. | One rational leaf at seven replayed. | Independent replay (V1). |
+| $i=7,9$ | Plasma's all-height claims of 19 October, pending review. | V1 replay at the pin, 4 December: all retained certificates at seven regenerate exactly, including every joint witness sequence; at nine the quick check and finite certificates do, and the full witness run is in progress. [Replay note](v1-plasma-replay.md) | The full witness run at nine. Review of the deductions. |
 | $i=8$ | 127 classes modulo 88200. A bad row needs $n>2^{1698583}$. Ineffective finiteness. | Certificate for $20826$ replayed. 26 of the 58 open boxes at $67376$ need $e_2\ge.0499$. Overlap bound in the pattern $(1,3,0,2)$. [Octic note](octic-classes.md) | The other 32 boxes, the hard pattern, and any effective bound. |
 | $i=6$ | 23 classes modulo 1800. A bad row needs $n\ge2^{23881424}$. Ineffective finiteness. | Seventh-row column bound at $(2,1,0)$. Lines and conics cannot improve it. [Six-seven bridge](six-seven-bridge.md) | Effective exclusion of the growing inverse configurations. |
 | $i=5$ | Classes $9,64\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact symmetric low-label system. A quotient-digit family is excluded at large heights. All-degree obstruction at class nine. [Quintic note](quintic-columns.md) | Growing cofactors, where linear forms in logarithms are too weak. |
@@ -40,6 +40,7 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **First calculation.** From the pinned revision `6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d`, run the documented quick mode for index seven. Then run the full witness regeneration if the runtime allows. Record commands, runtime, digests and output. Repeat for index nine. [Replay guide](https://erdosproblems.ai/wiki/research/erdos_699/computations) · [Claim](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai)
 - **Done when.** A replay note covers both indices and reports any discrepancy.
 - **Stop when.** The replay needs resources beyond this machine. Record what was checked and park the rest.
+- **Status, 4 December.** Index seven passes in full: 187 direction records and 9,811,438 witnesses, in 6,706 s serial. At nine the quick check passes and the finite certificates regenerate identically. The full witness regeneration is running, at 75 of 321 directions after 100 minutes. [Replay note](v1-plasma-replay.md)
 
 ### Next
 

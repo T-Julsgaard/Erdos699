@@ -1,8 +1,10 @@
 # Current research progress
 
-**Queue updated on 4 December 2026: A2 done, V1 is now active.** At index four, in the class $48\bmod72$, the cubic polynomial $Q$ transfers. Its product with $H$ proves $2^{6t}g_o^3E<4n/15$ for every bad column, where $t=v_2(j)$ and $g_o$ is the odd part of $\gcd(n,j)$. This is new when $6\mu+3\nu+\varepsilon<1$, i.e. for small $u,v$. At the sample profile $u\sim n^{1/10},\ v\sim n^{3/10}$, an exact Bézout certificate shows a barrier: no polynomial, using multiplicities and two-adic or three-adic monomial orders, improves the earlier $\tau<3/40$. Columns with odd $j$ are untouched. A bounded LP exploration leaves two undecided windows, both reached only by polynomials tangent to a row, and these became queue item A3. [Two-adic note](quartic-two-adic.md) · [Replay](../verification/check-quartic-two-adic.mjs)
+**V1 checkpoint, 4 December 2026: Plasma's closure at seven replays in full.** At the pinned revision `6ca84eeb`, on Windows with a serial shim, every retained certificate for index seven regenerates exactly. This covers the finite intervals, 28 exact rows, the Farkas forest and all 9,811,438 joint witnesses, with identical counts and SHA-256 digests. At nine the quick check passes and the finite certificates regenerate byte-identically. The full witness run is still in progress. This is a replayed certificate, not a review of the deductions. [Replay note](v1-plasma-replay.md)
 
-**Next action:** take V1. From the pinned Plasma revision, run the documented quick mode for the closure at seven, record commands, runtime, digests and output, then repeat at nine. [Research queue](attack-plan.md#active-queue)
+**Next action:** when the index-nine full run finishes (its log is `../plasma-erdos/tmp/erdos699/full_9.log`), record the result in the replay note and close V1. Then park the deduction review as P5 and promote A3. If the run cannot be finished, rerun it with the command in the replay note. [Research queue](attack-plan.md#active-queue)
+
+**A2, 4 December:** in the class $48\bmod72$, $2^{6t}g_o^3E<4n/15$, with a barrier at the sample profile. [Two-adic note](quartic-two-adic.md)
 
 **Latest research checkpoint (1 December): at index three, the near-threshold column orders reduce to fixed binary cubics.** For any fixed upper bound on $h-6t$, (24) effectively bounds the bad pairs, including varying $u$. Equation (25) gives the analogous reduction for $h-3s$ with bounded $u$. On dyadic rows, the replay gives $h-6t\ge7$ when $\lambda=1$, $h-6t\ge4$ when $\lambda=3$, and $h-3s\ge6$ when $\lambda=1$. The open regime allows growing gaps and growing allocations. [Boundary reductions and checks](cubic-quotients.md#effective-finiteness-near-the-two-adic-thresholds)
 
@@ -36,6 +38,6 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 
 ## Working frontier
 
-The frontier is $\{3,4,5,6,8\}$. It uses the published computer-assisted closures at seven and nine, whose full independent replays remain outstanding (queue item V1). Use the Phase 1 record for which claims rely on which inputs. The first-pass order $4\to6\to5\to8\to3$ is complete, and the queue now ranks the work by evidence. [Status by index](attack-plan.md#status-by-index) · [Evidence and limitations](phase-1.md#status-and-evidence)
+The frontier is $\{3,4,5,6,8\}$. It uses the published computer-assisted closures at seven and nine, replayed independently in full at seven and partly at nine (queue item V1). Use the Phase 1 record for which claims rely on which inputs. The first-pass order $4\to6\to5\to8\to3$ is complete, and the queue now ranks the work by evidence. [Status by index](attack-plan.md#status-by-index) · [Evidence and limitations](phase-1.md#status-and-evidence)
 
 When resuming after future work, replace the first paragraph and the relevant next steps with the latest checkpoint. Keep details in linked proof or experiment notes so this page stays short enough to read at startup.
