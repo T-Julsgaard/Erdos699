@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B30. Test cubic factors at the six obstructed profiles.** Added on 6 December 2026 after B29. Budget: one bounded support search.
+**B31. Test a Bézout cover using cubic supports.** Added on 6 December 2026 after B30. Budget: one dual-directed search at the hardest profile.
 
-- **Why.** The [six obstructions](octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles) cover every line and conic factor. Cubics are the next degree that can change the weight inequalities.
-- **First calculation.** Enumerate point multiplicities with total order at most three on each line and six on each nonsingular conic. An irreducible cubic has orders at most one except possibly for one double point. Use the existing weights to prune candidates, then test cubic interpolation on each surviving support.
-- **Done when.** Verify the weight-three inequality for cubic factors at the six profiles, or exhibit a cubic factor and a checked profile where its weighted multiplicity exceeds three.
-- **Stop when.** The bounded search exceeds the session. Record the exact constraints, any offending supports, and the unexamined domain.
+- **Why.** The [six weight certificates](octic-classes.md#cubic-factors-satisfy-the-same-six-bounds) now price every factor of degree at most three. A weighted Bézout cover of cost at most one would impose the same bound on every irreducible factor and remove the dependence on jet surjectivity.
+- **First calculation.** At $(.3888,.4304,.5907,.0657)$, solve the minimum-cost cover of the rational point weights by line and conic supports. The preliminary numerical cost for these weights is about $1.04749$. Use the cover LP's dual weights as the threshold in the cubic multiplicity search and check any surviving cubic by exact interpolation.
+- **Done when.** Exhibit a cubic support that lowers the cost, or give exact evidence that the checked dual satisfies the cubic inequalities. If a cover has cost at most one, verify its coefficients and the bounds for every curve it uses.
+- **Stop when.** The search exceeds the session or the dual already meets all cubic support bounds. Record the remaining gap to one and the precise tested family.
 
 ### Next
 
@@ -75,6 +75,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **P5. Review of Plasma's deductions at seven and nine.** Parked on 4 December 2026 after V1. V1 replayed the certificates but not the analytic steps that turn them into a proof: the source clauses, the numerical source bounds, the interpolation framework and the reused interpolation ranks. Reactivate if the claim page's review stalls or reports a gap, or if the frontier argument comes to depend on a specific step.
 
 ### Done
+
+- **B30, 6 December 2026 (Codex).** Exact cubic interpolation rules out all 1,048 line-admissible profiles exceeding weight three for one of the six certificates. The obstruction now permits cubic factors. [Replay](octic-classes.md#cubic-factors-satisfy-the-same-six-bounds)
 
 - **B29, 6 December 2026 (Codex).** Exhaustive quintuplet enumeration recovers all 5,896 listed conic supports without omissions. All 294 line supports and every conic satisfy the six weight bounds. [Replay](octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles)
 
@@ -129,6 +131,8 @@ The queue should follow the evidence without churning. Any session may change it
 7. **Evidence for done.** A checkpoint needs a written argument in a note and a replayable check for any computation. Label each claim as an algebraic proof, reported proof, replayed certificate, bounded experiment or unresolved branch, as in the [agent instructions](../AGENTS.md).
 
 ## Change log
+
+- **6 December 2026, B30 done and B31 added (Codex).** Cubics obey all six bounds. B31 looks for a degree-one-cost Bézout cover so that factors of higher degree can be handled without a separate interpolation search for each degree. [Replay](octic-classes.md#cubic-factors-satisfy-the-same-six-bounds)
 
 - **6 December 2026, B29 done and B30 added (Codex).** The exhaustive line and conic audit extends all six obstructions to both degrees. B30 tests the first remaining factor degree. [Replay](octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles)
 

@@ -510,6 +510,16 @@ All 294 line supports through at least two points satisfy the weight-one bound f
 
 **Replay.** Run `python verification/octic-b23/check-positive-conics.py --exhaustive` with NumPy and python-flint, then `python verification/octic-b23/check-positive-line-obstructions.py`.
 
+#### Cubic factors satisfy the same six bounds
+
+An irreducible plane cubic has order at most three in total on any line by Bézout. It has at most one double point, since a line through two double points would have total order at least four. A triple point would make the cubic homogeneous of degree three after translation to that point, and hence a product of lines over an algebraic closure.
+
+The checker enumerates all multiplicity profiles on the grid that satisfy these restrictions and can exceed weight three for at least one certificate. It takes the pointwise maximum of the six weights to bound the unassigned rows. The enumeration processes the rows of the triangular grid in turn, with line-intersection counts maintained for the other lines. There are 2,994 multiplicity profiles above weight three for the pointwise maximum. Of these, 1,048 exceed weight three for an actual certificate.
+
+For each of those 1,048 profiles, the evaluation matrix on the ten cubic monomials has full column rank. At the possible double point the matrix also imposes both first derivative conditions. Full rank modulo 1009 implies full rank in characteristic zero, so none of these profiles can lie on a cubic with the specified orders. Reducible cubics satisfy the bound by adding the line and conic bounds. This extends the all-degree symmetric-jet obstruction at the six profiles to factors of degrees one, two and three.
+
+**Replay.** Run `python verification/octic-b23/check-cubic-factor-obstructions.py` with python-flint.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
