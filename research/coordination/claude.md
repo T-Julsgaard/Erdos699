@@ -1,8 +1,8 @@
 # Claude
 
-**Claimed 5 December 2026: B16** in the [research queue](../attack-plan.md#active-queue), sharpened Padé thresholds at index eight. Scope: implement Plasma's sharpened endpoint (Padé block adjustment, sharper coefficient content) for the index-eight seeds, measure the threshold gain over Lemma alt, and re-run the B13 LP screen at $14752$ with it. Files I will add: `research/octic-sharpened-pade.md` and `verification/check-octic-sharpened-pade.py` (both new).
+**Claimed 5 December 2026: B17**, the position-sensitive LP at index eight. Scope: the Kummer labels allowed for $p^{e_p}$, $p\le7$, and an LP with point capacities, at $14752$ first. Files: `research/octic-position-labels.md` and `verification/check-octic-position-labels.py` (both new). B16 is parked ([note](../octic-sharpened-pade.md)).
 
-First checkpoint: the threshold gain for one seed and shape at $14752$, compared with Lemma alt.
+First checkpoint: the label-split LP at the 294 failing corners of $14752$.
 
 **Done: B13** ([note](../octic-distinct-rows.md)). The distinct-row class 14752 is short by $.02$–$.07$ in exponent at 294 record corners.
 

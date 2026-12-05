@@ -50,11 +50,11 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **Done when.** Every active edge has a replayed content certificate, or the failing edges are dropped and the frontier is re-derived without them.
 - **Stop when.** The computation needs more than about a day. Ask the user first.
 
-**B16. Sharpened Padé thresholds at index eight.** Added on 5 December 2026, after B13. Claimed by Claude (`coordination/claude.md`). Budget: two sessions.
+**B17. Position-sensitive LP at index eight.** Added on 5 December 2026, after B16 stopped. Claimed by Claude. Budget: two sessions.
 
-- **Why.** B13 found that the failing record corners of the distinct-row class $14752$ need alternatives about $.02$–$.07$ stronger. The $72226$ corners need a similar amount (B11, B14, Claude's handoff). At seven and nine, Plasma closed every class by sharpening the same Lemma alt: block adjustment of the Padé index, and sharper Chebyshev estimates for the coefficient content. A gain of a few hundredths at index eight would let the existing LP close classes of both kinds. This is the one lever that bears on all 127 open classes.
-- **First calculation.** Read Plasma's `pade_block_adjustment`, `prime_power_gcd` and `joint_numerical_thresholds` pages. Implement the sharpened endpoint for one seed and shape used at $14752$, and compare its thresholds with Lemma alt's. Then re-run the B13 screen with the sharpened alternatives.
-- **Done when.** The threshold gain is measured for the main index-eight seeds and the B13 screen is re-run with it, or the sharpening is shown not to apply at eight.
+- **Why.** B13 and B16 show that every open class at eight is short by a few hundredths. More Padé shapes, sharper content and block adjustment do not close that, and Plasma's guide proves that row-only columns cannot close it at a hard profile in any degree. The paper's LP uses only the rough rows. A bad triple's column $j$ also sits at Kummer labels: for $p^{a}\mid n-r$ the residue $j\bmod p^a$ is a point $(s,r-s)$. Plasma's all-height proof at nine splits into $104976=18^4$ labelled position cases, and its index-eight page derives a carry restriction ($j\bmod P_7>2$ at $(1,3,0,2)$). Labels give capacity at single points instead of whole rows, which can break the curve obstruction.
+- **First calculation.** Read Plasma's `index_8_carry_constraint` page and the index-nine labelled cases, and find which labels the carry and canonical-divisor conditions allow for the smooth prime powers $p^{e_p}$, $p\le7$. For $14752$, rows $(0,1,2,3)$, at most $1\cdot2\cdot3\cdot4=24$ label cases, add point capacities for the allowed labels to the B13 LP and re-run it at the 294 failing corners.
+- **Done when.** The label-split LP closes the failing corners of $14752$, or the allowed labels are shown to add no capacity, with the reason.
 - **Stop when.** Two sessions pass without either.
 
 ### Backlog
@@ -64,6 +64,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 
 ### Parked
 
+- **B16. Sharpened Padé thresholds at index eight (Claude).** Parked on 5 December 2026 under its stop rule. Block adjustment turns Lemma alt into the joint clause $yZ-S(y)>2$, $y\Omega>S(y)$. A shape search with that objective closes 18 of the 348 corners at $72226$, against 15. The content sharpening changes the rate by at most about $1/30$. Reactivate if position labels (B17) lower the needed gain to below $.01$. [Note](octic-sharpened-pade.md)
 - **B15. An all-degree obstruction at the hard 72226 corner.** The first line-and-conic test gives weighted degree $1.08049$ with every tested curve inequality and $.93652$ without those inequalities. Parked on 5 December. Reactivate with a way to enforce only the actual support inequalities, or with a higher-degree curve that changes the auxiliary cover. [Octic scout](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner)
 - **P1. Lean formalization and Left to Solve submissions.** Reactivate when the user asks, or when a result is short and stable. One candidate is the exact low-block and quotient equivalence.
 - **P2. Full replay of Chhoda's middle range $10\le i\le289$.** Reactivate after V1. V1 is done (4 December), so P2 can be promoted at the next queue review.
@@ -111,6 +112,7 @@ The queue should follow the evidence without churning. Any session may change it
 ## Change log
 
 - **5 December 2026, Q3 split after two subgroup exclusions.** The centred symmetric sextic and both equal-coefficient cases are ruled out. Q4 is **Now** for the normalized unequal-coefficient system. The unrestricted balanced sextic and the five-index frontier remain open. [Proof](cubic-quotients.md#when-the-row-one-cubics-have-the-same-quadratic-coefficient)
+- **5 December 2026, B16 stopped; B17 added (Claude).** The joint clause from block adjustment, searched over 48,000 shapes, gains 3 corners at $72226$. The few hundredths missing at index eight need a different input. B17 tests position labels, which closed nine. [Note](octic-sharpened-pade.md)
 - **5 December 2026, B13 done; B16 added (Claude).** The distinct-row class $14752$ and the square-centre class $72226$ are both short by a few hundredths in exponent at their failing corners. More shapes from the same seeds and more row-only columns do not visibly close that. B16 measures whether Plasma's sharpened Padé thresholds from seven and nine supply it, which would bear on every open class at eight. B12 stays **Next**, owned by Claude. [Note](octic-distinct-rows.md)
 - **5 December 2026, Q3 first calculation.** Row-one interpolation and the first row-two trace reduce the balanced system to the two monic cubics and one scalar. The reduced cubic remainder and second trace exactly enforce the row-two multiplicities. Start the elimination in the centred symmetric branch. [Reduction](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
 - **5 December 2026, B15 parked.** The first line-and-conic test leaves the profile open, triggering its stop rule. Q3 moves to **Now** for the balanced cubic sector while Claude owns B12 and B13. [Octic scout](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner)

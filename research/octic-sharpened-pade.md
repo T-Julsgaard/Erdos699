@@ -20,6 +20,8 @@ For the 348 bad corners of `i8_screen_new2110` take the 1,102 edges at hand: Chh
 
 The reason is the second condition. Past the first breakpoint the slope of $y\Omega-S(y)$ is $\Omega-K_{r_1}$. The edges were selected to maximize $Z$, which drives $\Omega$ almost to zero: the least $\Omega$ among the $67376$ edges is $.0009$, while each $K_r$ is of order one or more. So the usable shortfall $S\le y\Omega$ is tiny. Block adjustment can only pay with shapes that trade $Z$ for a larger $\Omega$.
 
-## Next step
+## Shape search for the joint clause: B16 stopped
 
-Search shapes and seeds with the joint clause as the objective: maximize the exit raises at the bad corners, rather than $Z$. Do this first at $72226$, where $\theta_p$ is known, then at $14752$ with the B13 screen. If no shape gives a gain of order $.03$, the stop rule of B16 applies to this route. The remaining sharpening (prime-power content, $\psi$ instead of $\vartheta$, and flexible interval choices) changes the asymptotic content rate only through the tail $t>30S$, by at most about $1/30$. That is too little.
+`verification/octic-b16/joint-clause-search.py` samples 6,000 random shapes per seed for each of the eight seeds ($c\le120$, any $d$, $e\le5c$), with the joint-clause exits as the objective. On the same axis gauge it closes 18 of the 348 corners at $72226$, against 15 before. The median best margin is still $-.030$. The best shapes have $\Omega$ of order ten: for example $225/224$ with shape $(113,91,95)$, $\Omega\approx11.4$, $Z\approx1077$. They gain only a few corners, because raising $\Omega$ costs $Z$ in proportion. *Bounded experiment.* So neither the content sharpening nor block adjustment supplies the missing $.02$–$.07$ at index eight. B16 is parked under its stop rule.
+
+The lever left is position information. The LP of the paper's Appendix C gives the smooth prime powers $p^{e_p}\mid n-r_p$ no capacity. Plasma's index-nine proof splits into labelled position cases ($104976=18^4$), and its index-eight page uses a carry restriction on $j\bmod P_7$. That is queue item B17.

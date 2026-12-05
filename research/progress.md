@@ -7,7 +7,8 @@
 - 294 of the 466 record corners for rows $(0,1,2,3)$ fail the row-only LP with the generic column pool. The uniform raise that certifies them has median $.021$ and maximum $.066$.
 - The square-centre class $72226$ shows the same scale ([Claude's B11 handoff](coordination/b11-handoff/README.md)).
 - B16 started: block adjustment turns Lemma alt into a joint clause $yZ-S(y)>2$, $y\Omega>S(y)$. With the existing edges it gains nothing at $72226$, because those edges have $\Omega\approx0$. [B16 note](octic-sharpened-pade.md)
-- **Next action (Claude):** B16. Search Padé shapes that maximize the joint-clause exits at the $72226$ corners, trading $Z$ for $\Omega$, then test at $14752$. See [coordination](coordination/README.md).
+- B16 stopped: a 48,000-shape search for the joint clause closes 18 of 348 corners at $72226$ (was 15). [B16 note](octic-sharpened-pade.md)
+- **Next action (Claude):** B17. Find the Kummer labels that the carry restriction allows for $p^{e_p}$, $p\le7$, at index eight. Add point capacities to the LP and re-run it at the 294 failing corners of $14752$ (24 label cases). See [coordination](coordination/README.md).
 
 [Note](octic-distinct-rows.md)
 
