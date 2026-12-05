@@ -1,14 +1,16 @@
 # Current research progress
 
-**B6 done, 5 December 2026: at index five, contact along the smooth rows gives only the smooth power already in $H^3H_1^2H_2$.**
+**B2 session one, 5 December:** at index three, put $e=bd=H_1/(Q_1B^2)$ and $r=H/(Q_1A)$. Identity (30) puts every column with a fixed pair $(e,r)$ on a genus-one quartic $W^2=\lambda P(B)$, so each pair leaves effectively finitely many columns, at every $h$ and $u$ (Proposition 6). The degenerate pairs leave only $B=1$. A search over $e,r\le60$ and $B\le2\cdot10^5$ finds no dyadic row. Bounded $e$ alone is not finite at the level of (30), because of a Pell sequence with $B$ even. [Bounded pairs](cubic-quotients.md#bounded-bd-and-bounded-hq_1a) · [Replay](../verification/check-cubic-bounded-bd.mjs)
+
+**Next action:** B2 session two. For bounded $e$ and growing $r$, use the conic $Z^2=e^2B^2+\lambda^2Y^2+\lambda e$ with $n-2=2B(Z+eB)/\lambda$, and impose $n=2^hu$, $3u^3<2^h$ and $B$ odd. [Research queue](attack-plan.md#active-queue)
+
+**B6, 5 December: at index five, contact along the smooth rows gives only the smooth power already in $H^3H_1^2H_2$.**
 
 - Proposition 5, proved: in both quintic classes, $6\tau<3-6\mu-5\nu$ for the column order at the origin, and $5\sigma<3-6\mu-5\nu$ at a row-one label. At the sample profiles these are $\tau<.0867$ and $\sigma<.104$ in class 64, and $\sigma<.0667$ and $\tau<.08$ in class 9.
 - Lines and conics through the fifteen points reproduce exactly these values. So do cubics, which were tested at the class-64 origin.
 - Exact Bézout certificates show that no polynomial of any degree excludes column orders up to $1/20$, $3/50$, $1/40$ and $7/200$ in the four cases. The interval in between is open.
 
 [Quintic note](quintic-columns.md#column-orders-and-contact-along-the-smooth-rows) · [Replay](../verification/check-quintic-contact.py)
-
-**Next action:** take B2 at index three: the sector where $bd=H_1/(Q_1B^2)$ is bounded. For each bounded $bd$, write the column as a fixed curve in $(B,U)$ using $C_0a+Bd=\lambda V$ and $C_2c+Bb=\lambda U$, and combine it with $n=2^hu$. B1 showed that row zero has to enter. [Research queue](attack-plan.md#active-queue)
 
 **B1, 5 December:** rows one and two alone admit $B\sim n^{1/3}$ on the rational cubic $n=(2y^3-9y^2+9y+4)/2$, $j=(y-2)(y+1)(2y-3)/6$. Row zero excludes it, because $\gcd(n,j)\mid16$. So any exclusion of the middle sector must use $u/\eta\mid j$ or $3u^3<2^h$. [Cubic note](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)
 
@@ -41,6 +43,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [octic frontier replay](../verification/check-eight-frontier.py) checks 948 archived scalar witnesses, the $7/6$ endpoint, and the rank of the selected-overlap jet matrix. The [octic column checker](../verification/check-octic-columns.mjs) checks the explicit carry bounds and 4,739,532 exponent pairs through $h=10^{1000}$. No candidate satisfies the four-cofactor box there. [Replay instructions](octic-classes.md#reproduction-and-bounded-exact-rows)
 - The [cubic checker](../verification/check-cubic-quotients.mjs) also proves the threshold identities (27) and (28) by grid evaluation.
 - The [two-adic quartic checker](../verification/check-quartic-two-adic.mjs) checks the identities for $Q$, the divisibility $2^{6t+2}g_o^3Q_1^3Q_2^2E\mid HQ$ on 2,000 constructed class-48 columns, and the barrier certificate in exact arithmetic. [Proposition and barrier](quartic-two-adic.md) [Identities](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1)
+- The [bounded-pair checker](../verification/check-cubic-bounded-bd.mjs) verifies (30), its discriminant and the degenerate cases, and replays the point search for $e,r\le40$. [Bounded pairs](cubic-quotients.md#bounded-bd-and-bounded-hq_1a)
 - The [quintic contact checker](../verification/check-quintic-contact.py) verifies the four barrier certificates exactly, recomputing every multiplicity, contact order and irreducible factor. [Contact](quintic-columns.md#column-orders-and-contact-along-the-smooth-rows)
 - The [middle-family checker](../verification/check-cubic-middle-family.mjs) proves the factorizations and Bézout identity of the cubic family (29), tests every low label on 11,111 members directly, and finds no dyadic member through $h\le4000$. [Family](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)
 - The [row-three checker](../verification/check-quartic-row-three.mjs) checks $T$, $U$ and $R$ by exact Taylor shifts, the three-adic and two-adic orders, and the size bounds. It also tests the divisibilities of Propositions 2–4 on 6,000 constructed class-48 columns. [Tangent note](quartic-row-three.md)

@@ -149,7 +149,7 @@ In exponents the four bounds are $6\tau<3-6\mu-5\nu$ and $5\sigma<3-6\mu-5\nu$. 
 | 9, origin ($\sigma$) | $1/40$ | $.0667$ |
 | 9, row one ($\tau$) | $7/200$ | $.08$ |
 
-The LP optima for the certificate are $.0506$, $.0614$, $.0294$ and $.0357$. Between those values and Proposition 5 the branch is unresolved. A cutting-plane search with polynomials of degree at most five, at $\tau=.07$ in class 64 at the origin, found only cuts with contact $K\le1$ in its first ten rounds. These are ordinary multiplicity curves that refine the split, not tangent polynomials. *Bounded search; see the queue log for its final state.*
+The LP optima for the certificate are $.0506$, $.0614$, $.0294$ and $.0357$. Between those values and Proposition 5 the branch is unresolved. A cutting-plane search with polynomials of degree at most five, at $\tau=.07$ in class 64 at the origin, made eleven cuts in 33 minutes. All had contact $K\le1$. They are ordinary multiplicity curves that refine the split, not tangent polynomials. It then found no violator, so $\tau=.07$ survives every polynomial of degree at most five there. *Bounded search: the multiplicity enumeration had slack four and a 120-second cap per degree.*
 
 So contact gives index five no analogue of the index-four tangent propositions in degree at most three. Its only gain is the smooth power already inside $H^3H_1^2H_2$. Moreover, at these profiles some group split survives every polynomial at every column order up to the certified values.
 

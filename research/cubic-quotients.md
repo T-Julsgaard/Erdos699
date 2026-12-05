@@ -323,6 +323,48 @@ So B1 has its answer. Excluding the middle sector at $n^{1/3}$ must use row zero
 
 **Replay.** `node verification/check-cubic-middle-family.mjs 100000 4000` runs in under a second. It proves the nine factorizations and the Bézout identity exactly, by evaluation at 41 points above the degrees. It checks the three-adic class. For each of the 11,111 members it factors $n-1,n-2$ directly and tests every low label, confirms $B$ is the odd part of $y$, and evaluates (22). It finds the dyadic members through $h\le4000$ from the two two-adic roots. A planted label error at $y=98$ makes it fail. [Family checker](../verification/check-cubic-middle-family.mjs)
 
+### Bounded $bd$ and bounded $H/(Q_1A)$
+
+*Status: algebraic proof of effective finiteness for each fixed pair, bounded search for the points. Queue item B2, first session, 5 December 2026.* Put
+
+$$
+e=\frac{H_1}{Q_1B^2}=bd,\qquad r=\frac{H}{Q_1A},\qquad Y=\frac{D}{2B}.
+$$
+
+These are positive integers by (1), and $Y$ is an integer because $B$ is odd and divides $D=(k-1)-(j-1)$. Substituting $H=Q_1Ar$, $H_1=Q_1B^2e$, $\lambda Q_1=n-1$ and $2AB=n-2$ into $D^2=n^2-4H$ gives
+
+$$
+\lambda(eB^2+\lambda)^2-er(2eB^3+2\lambda B+r)=\lambda r^2Y^2,\qquad n-2=\frac{2B(eB^2+\lambda)}{r}.
+\tag{30}
+$$
+
+Thus $W=\lambda rY$ satisfies $W^2=\lambda P(B)$ with
+
+$$
+P(B)=\lambda e^2B^4-2e^2rB^3+2\lambda^2eB^2-2\lambda erB+\lambda^3-er^2,\qquad
+\operatorname{disc}P=-16e^9r^6(27er^2-16\lambda^3).
+$$
+
+**Proposition 6.** For each fixed $(e,r)$ there are only finitely many bad cubic columns, with an effective bound, whatever $h$ and $u$.
+
+*Proof.* If $27er^2\ne16\lambda^3$, then $P$ has four distinct roots. The column then gives an integral point on a genus-one quartic model. Baker's method bounds such points effectively, and (30) recovers $n$ from $B$. Equality needs $\lambda=3$ and $er^2=16$, that is $(e,r)\in\{(16,1),(4,2),(1,4)\}$. There $3P=3(cB-1)^2q(B)$ with $c=4,2,1$, and $3q(B)=(3cB-1)^2+32$. So $X^2-(3cB-1)^2=32$, whose only solution with $B\ge1$ is $B=1$. This is excluded by $C_1\ge23$. $\square$
+
+Bounded pairs control the earlier quantities. The strengthened divisibilities give $r\ge g^2W_0L_0\ge4^t(u/\eta)^2W_0L_0$ and $e\ge2^sW_1L_1$. So a bounded pair bounds $t$, $s$ and $u$, but not $h$, and Proposition 6 needs no dyadic input. Unlike (24) and (25), it does not need the gaps $h-6t$ or $h-3s$ to be bounded. The integral points themselves are not computed here. That needs a quartic integral-point routine such as Magma's.
+
+**Bounded search.** With $1\le e,r\le60$, odd $3\le B\le2\cdot10^5$ and $4\mid n$, the integral points of (30) give only $n=496$, $9{,}892$, $175{,}492$ and $335{,}548$. None is a dyadic row with $3u^3<2^h$. The last is the member $y=71$ of family (29), at $(e,r)=(15,32)$.
+
+Without the parity conditions a Pell sequence appears at $\lambda=e=1$: $B=2,12,70,\ldots$ and $r=1,5,29,\ldots$, with $n=22,698,23662,\ldots$. Every member has $B$ even, so none is a column. The sequence shows that bounded $e$ alone gives no finiteness from (30): $r$ must be controlled too.
+
+**What remains of B2.** The sector with $e$ bounded and $r$ growing, up to $r<\lambda B/2$. Here $Z=\lambda(eB^2+\lambda)/r-eB$ satisfies
+
+$$
+Z^2=e^2B^2+\lambda^2Y^2+\lambda e,\qquad n-2=\frac{2B(Z+eB)}{\lambda}.
+$$
+
+So the columns are integral points on a fixed conic surface for each $e$. Row zero has to enter through $n=2^hu$, as B1 predicts.
+
+**Replay.** `node verification/check-cubic-bounded-bd.mjs` takes 5 seconds. It checks (30), the formula for $n-2$ and the conic at 4,000 rational points, and the discriminant formula at 400 integer triples. It checks the three degenerate factorizations, and runs the point search with $e,r\le40$ and $B\le5\cdot10^4$. The wider search above is the same code run with arguments `60 200000`. [Checker](../verification/check-cubic-bounded-bd.mjs)
+
 ## Small groups by exact periodic tests
 
 The outer-group equations in the earlier [bounded-group theorem](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md) take the following form. Put $C=C_0,x=k$, or $C=C_2,x=j$. Then
