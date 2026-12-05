@@ -215,7 +215,7 @@ So the content premises of the record chain are replayed certificates. The endpo
 
 ### A frontier for 67376 without the record
 
-*Status: replayed certificates, conditional on the endpoint inequalities of 66 archived edges. Queue item B22, 5 December 2026.*
+*Status: replayed certificates throughout; the lemmas used are reported proofs, listed below. Queue item B22, 5 December 2026.*
 
 **What the record rests on.** For the rows $(0,2,1,1)$, the 948 record corners come from a middle-prime-5 base frontier, then the archived pairwise clauses and 51 AP-triple, 66 coincident, 6 product and 49 square-centre-product clauses. Each clause has the form "$u_p>n^{a_p}$ for some listed $p$", where $u_p$ is the cofactor of $p$ on its row. Replaying these stages from the archived files reproduces 582, 665, 806 and 948 corners, exactly as stored. The base has no certificate in the archive: `pairwise_fresh_certificate.json`, `edge37_certificate.json` and four `weighted_product_pade_*` files are missing.
 
@@ -234,7 +234,48 @@ The 590 closing certificates are checked by `check-octic-67376.py`'s exact routi
 
 So the record frontier, its 19,335-corner refinement and the B5 branch certificates are not needed at $67376$. *Replayed certificates for the branching and the gaps.*
 
-**What remains.** The square-centre edges were checked in B9, with contents in B12. All 94 pass at $2^{4348354}$ with their certified starts (`edges-status-4348354.json`). The content premises of the 66 archived edges are among the 474 certified from their recorded $M_0$ (`record-content.log`). The endpoint inequalities of those 66 edges are not yet replayed. They use two Padé variants: pairwise edges with seeds $aP-bQ=1$, and the coincident variant. Their archive audits report PASS but are flagged `independently_audited: False`.
+**The clauses' own inputs.** The square-centre edges were checked in B9, with contents in B12. All 94 pass at $2^{4348354}$ with their certified starts (`edges-status-4348354.json`). The content premises of the 66 archived edges are among the 474 certified from their recorded $M_0$ (`record-content.log`). All have $M_0\ge2000$, as the prime-interval lemma needs for $t\le1000$.
+
+Their endpoint inequalities are now replayed too (`check-archived-edges.py`). The 66 edges use one construction, the archive's unequal-degree Padé lemma, with seeds $aP-bQ=D_0>0$:
+
+| Seeds | Edges |
+| --- | --- |
+| $9-8=1$, $128-125=3$, $8-7=1$, $49-3\cdot16=1$ | 48 pairwise |
+| $245-243=2$, $35-32=3$ | 13 coincident |
+| $4375-2\cdot2187=1$ | 5 coincident with fixed coefficients |
+
+The lemma is stated in `unbalanced_pade_audit.tex`, and its coincident-row form in `coincident_prime_extensions.tex`, `additional_coincident_prime_triples.tex` and `coefficient_coincident_prime_triples.tex`. Its argument:
+
+- Write the rows as $X=P^{hm}U$ and $Y=Q^{cm}W$, with $|X-Y|\le100$.
+- The cleared identity $a^{hm}P^{hm}P_\delta-b^{cm}Q^{cm}Q_\delta=E_\delta$ gives $P^{hm}T_\delta=E_\delta W-b^{cm}Q_\delta(X-Y)$, where $T_\delta=a^{hm}P_\delta W-b^{cm}Q_\delta U$.
+- The adjacent determinant is nonzero, so some $T_\delta\ne0$. For $m>M$ this forces $n\ge Y>\kappa e^{Zm}$.
+- At the prime realizing the stripping index, $\log u_v>\tau_v\log n-L_v$.
+
+The checker rebuilds $\Omega$, $Z$, $\kappa_1$ and $\kappa$ from the formulas in those notes:
+
+- the Robbins factorial bound;
+- the maxima of the two integrands, found from their concave logarithms;
+- exact rational beta integrals.
+
+It does not run archived code. It then checks $\Omega>0$, $M_0\Omega>\log\kappa_1$, $(\tau_v-\alpha_v)H>\max(L_v,0)$ and $(1-\alpha_v)H>K_v(M_0+1)+\log2$ for every seed prime. For unit seeds its $\Omega$ and $Z$ agree with B9's Lemma alt routine to $10^{-50}$, and its $Z$ agrees with all 66 recorded values. All 66 edges pass at $2^{1698583}$, with least large-$m$ margin $.042$ and least endpoint margin $132$. They also pass at the archive's $2^{1010000}$, with least endpoint margin $70$. *Reported lemma, replayed arithmetic.*
+
+**Consequence.** $67376\bmod88200$ is closed at all heights. Every computation is replayed:
+
+- the finite range to $2^{11131760}$ (B12 and B22 CRT steps, from Chhoda's $2^{1698583}$);
+- the branching from $(0,0,0,0)$ and its 590 closing certificates;
+- the 20 pencils;
+- the content premises and endpoint inequalities of all 160 Padé clauses;
+- the pair alternatives.
+
+The proofs it relies on are reported:
+
+- Chhoda's finite range;
+- Lemma alt with the square-centre transfer, and the archive's general unequal-degree Padé lemma, which contains it for unit seeds;
+- BFT Lemma 5.2 for the content intervals;
+- Plasma's unequal-block and numerical-threshold lemmas for the two pair alternatives;
+- the polynomial-column height argument behind the gap certificates (Chhoda; constant as in the replayed $20826$ certificate).
+
+No archived frontier is used.
 
 The search tried other options first:
 
@@ -243,7 +284,7 @@ The search tried other options first:
 - The coincident edges, which put 5 and 7 on one row, are therefore needed.
 - The AP-triple, product and square-centre-product families are not.
 
-**Replay.** `python verification/octic-b22/bypass-frontier.py W14 11131760` replays the stored clause list `bypass-clauses.json` in about 15 seconds. With `--search` it rebuilds the list from all candidates. It first runs `check-octic-67376.py` in B22 mode and writes `bypass-frontier.json`.
+**Replay.** `python verification/octic-b22/check-archived-edges.py W14 [HEIGHT_BITS]` checks the 66 archived edges in under a second (log `check-archived-edges.log`). `python verification/octic-b22/bypass-frontier.py W14 11131760` replays the stored clause list `bypass-clauses.json` in about 15 seconds (log `bypass-frontier.log`). With `--search` it rebuilds the list from all candidates. It first runs `check-octic-67376.py` in B22 mode and writes `bypass-frontier.json`.
 
 ### Conditional refinement at 72226
 

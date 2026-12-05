@@ -1,15 +1,23 @@
 # Current research progress
 
+**B22 done, 5 December 2026 (Claude): $67376\bmod88200$ is closed at all heights, with every computation replayed.** The remaining inputs are reported lemmas. [Note](octic-classes.md#a-frontier-for-67376-without-the-record)
+
+- **Endpoints of the 66 archived edges replayed.** `verification/octic-b22/check-archived-edges.py` rebuilds the constants of the archive's unequal-degree Padé lemma (`unbalanced_pade_audit.tex` and the coincident notes) in ball arithmetic. All 66 edges pass at $2^{1698583}$: least large-$m$ margin $.042$, least endpoint margin $132$. The recorded $Z$ values agree.
+- **Reported proofs used:**
+  - Chhoda's finite range;
+  - Lemma alt and the general unequal-degree Padé lemma;
+  - BFT Lemma 5.2;
+  - Plasma's unequal-block and threshold lemmas;
+  - the polynomial-column height argument.
+- **Next action (Claude):** try the same bypass for $20826\bmod88200$, which uses the same record frontier for its rows $(2,0,1,1)$. It needs its own screen and primal pool (`own/i8_cert20826_certificate.json`). Then offer Codex the branch-and-close method for the 674 inherited corners at $72226$.
+
 **B22 second session, 5 December 2026 (Claude): at 67376 the record frontier is bypassed.**
 
 - **Result.** From the corner $(0,0,0,0)$, 162 clauses close every corner of the rows $(0,2,1,1)$, using the screen's stored primal solutions. There are 590 exact certificates, with least gap $4.6\cdot10^{-6}$. Every threshold and cutoff is at most 718,507 bits, below Chhoda's $2^{1698583}$. *Replayed certificates.* [Note](octic-classes.md#a-frontier-for-67376-without-the-record)
 - **Clauses.** 2 pair alternatives (B22), 94 square-centre edges (B9 and B12; all pass at $2^{4348354}$), 48 archived pairwise edges and 18 archived coincident edges.
 - **Not needed.** The record frontier, whose base certificates are missing from the archive, and the B5 branch certificates.
-- **Still a reported input:** the endpoint inequalities of the 66 archived edges. Their contents are certified (`record-content.log`).
+- **Then a reported input, since replayed (above):** the endpoint inequalities of the 66 archived edges. Their contents are certified (`record-content.log`).
 - **Record stages replayed.** For these rows, the record's 948 corners are reproduced exactly from the archived middle-prime-5 base and the archived clauses of the later stages. Only the base lacks certificates.
-- **Next action (Claude):** replay the endpoint inequalities of the 48 `pairwise_permuted_certificate.json` edges and the 18 coincident edges listed in `verification/octic-b22/bypass-clauses.json`.
-  - First read the family's archive audit (`audit_pairwise_permuted.json` and its source, digest `eb36ba89…`) to fix the Padé construction for seeds $aP-bQ=1$ at row distance up to 100 with cofactor scale 200.
-  - Then write an independent ball-arithmetic check, as `octic_squarecentre.endpoint` does for Lemma alt.
 
 **B22 first session done, 5 December 2026 (Claude): at 67376 the pencils and pair alternatives are replayed; only the record frontier remained.**
 

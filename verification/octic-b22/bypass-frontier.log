@@ -1,0 +1,2 @@
+From (0,0,0,0), 162 branching clauses close every corner: 590 closed corners, least exact gap 4.59e-06, largest height threshold 718507 bits, largest cutoff 386751 bits (bound 2^11131760)
+clauses by family: {'pair': 2, 'pairwise_permuted_certificate.json': 48, 'additional_coincident_prime_triples_certificate.json': 13, 'coefficient_coincident_prime_triples_certificate.json': 4, 'coefficient_coincident_full_certificate.json': 1, 'own/i8_edges_67376_all98.json': 94}
