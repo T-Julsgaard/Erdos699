@@ -1,10 +1,17 @@
 # Current research progress
 
+**B15 parked, 5 December 2026: the first line-and-conic test leaves the $72226$ profile open.**
+
+- The weighted degree needed to cover the hard corner is approximately $1.08049$ with inequalities for every tested line and conic, and $.93652$ without those inequalities. A Bézout certificate needs degree at most one and must check its own support. The numerical gap leaves that possibility open.
+- **Next action:** Q3. Reduce the balanced sextic conditions at index three before searching rational solutions. Claude is working on B12 and B13.
+
+[Octic result and replay](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner) · [Balanced sextic system](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)
+
 **B14 done, 5 December 2026: exact one-coordinate LP thresholds at the hard $72226$ corner.**
 
 - At $(.4503,.4003,.6233,.0196)$ the least targets on the $10^{-4}$ mesh for a positive gap are $(.4853,.4382,.6612,.0490)$, one coordinate at a time. The exact duals cover all 90,933 archived columns. The positive witnesses use the earlier eligible pool.
 - The 32 archived edges for this prime partition and the bounded 859-seed coefficient scout all miss the one-edge targets. The latter is a numerical comparison over the specified domain.
-- **Next action:** B15. At this corner, test for an all-degree weighted polynomial obstruction using lines and conics through the 36 residue points. A checked obstruction would justify seeking a new arithmetic inequality before searching higher-degree columns.
+- B15 tested an all-degree weighted polynomial obstruction using lines and conics through the 36 residue points.
 
 [Exact thresholds and replay](octic-classes.md#exact-one-coordinate-targets-at-72226)
 

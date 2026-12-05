@@ -126,6 +126,14 @@ The strongest checked $28/27$ edge at the original corner falls short of the pos
 
 **Replay.** Run `python verification/check-octic-72226-thresholds.py PATH` with the same `w14` directory. The standard-library checker verifies the exact primal equality, each dual inequality and the archive digest. Run `python verification/check-octic-72226-coefficient-scout.py PATH` with NumPy for the two seed comparisons.
 
+### Line-and-conic obstruction test at the hard corner
+
+At $(.4503,.4003,.6233,.0196)$, auxiliary curves can furnish a bound for an irreducible polynomial outside their support by Bézout. Give each auxiliary curve a nonnegative weight and use its point multiplicities to induce weights on the 36 points. Require the total induced weight in each row to be at least that row's gain. A combination of weighted degree at most one, whose support curves themselves obey the proposed inequality, would prove the all-degree obstruction by factoring an arbitrary polynomial.
+
+The numerical scout finds 294 line incidence patterns and 154,723 nonsingular conic incidence patterns through the 36 lattice points. The minimum weighted degree is approximately $1.10935$ using lines and $1.08049$ using lines and conics, when the induced weights must satisfy the degree inequality for every tested curve. Dropping those curve inequalities gives approximately $.93652$. The first search therefore gives no Bézout obstruction. The gap between the two optima leaves open a combination that checks only its actual support, as well as a certificate using higher-degree curves. The result is a numerical comparison of these programs.
+
+**Replay.** Run `python verification/check-octic-72226-bezout-scout.py` with NumPy and SciPy. Conic discovery uses rounded minors, and the script checks the found null vectors directly on their defining points. [Scout](../verification/check-octic-72226-bezout-scout.py)
+
 ### Position patterns of the open classes
 
 *Status: bounded computation from the published class list. 5 December 2026.* Chhoda leaves 127 classes open at index eight. For each, the row of $p\in\{2,3,5,7\}$ is $n\bmod p^k$ with $p^k=8,9,25,49$, and it lies in $0,\dots,7$. In 119 classes the four primes lie on four different rows. Eight classes have a shared row: $7400$, $23177$, $40376$, $49050$, $65025$, $67376$, $72226$ and $80802$. Only $67376$ and $72226$ have two primes on row one and the other two on rows zero and two, where $(n-1)^2-n(n-2)=1$ applies. The other six admit square identities with a row outside $\{0,1,2\}$ or with a constant larger than one, for example $(n-2)^2-n(n-4)=4$ for $23177$. The square-centre pipeline of this note therefore reaches at most eight classes. The 119 classes with distinct rows need a different alternative (queue item B13). [Pattern script](../verification/check-octic-class-patterns.py)

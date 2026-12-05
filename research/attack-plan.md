@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B15. Test the polynomial obstruction at the hard 72226 corner.** Added on 5 December 2026 after B14. Budget: one session.
+**Q3. A balanced sextic relaxed curve.** Promoted on 5 December 2026 after B15. Budget: one session.
 
-- **Why.** All 90,933 archived columns miss the hard corner $(.4503,.4003,.6233,.0196)$, and the coefficient scouts leave it open. It is worth determining whether that is a limitation of the column pool or of the weighted polynomial approach itself. [Threshold replay](octic-classes.md#exact-one-coordinate-targets-at-72226)
-- **First calculation.** Use the exact dual weights at that corner and test whether a nonnegative rational combination of line and conic intersections proves a weighted degree inequality for every polynomial through the 36 residue points. Verify that every support curve satisfies the inequality as in the quintic contact proof.
-- **Done when.** An exact all-degree barrier is obtained, or a specific curve breaks the candidate barrier and its multiplicities and nonvanishing are checked.
-- **Stop when.** The first line-and-conic calculation leaves an unresolved profile. Record the failed dual constraints and the missing weights.
+- **Why.** The current rational cubic realizes the middle group scale, but the existence of a fully balanced rational family remains open. Resolving this decides whether the low-label conditions alone admit that profile. [Cubic note](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)
+- **First calculation.** Reduce the 20-equation system for the pattern $(3,3)$ on $n=1$ and $(2,2,2)$ on $n=2$. Use affine changes of parameter and the two factorizations of $n-1$ and $n-2$ before solving for the column polynomial.
+- **Done when.** An exact rational family passes the low-label checks, or an exact elimination settles the system.
+- **Stop when.** One session leaves a system with an unresolved rationality condition. Record the reduced variables and equations.
 
 ### Next
 
@@ -57,12 +57,6 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **Done when.** A written note names, for that class, the missing inequality and the margin by which it fails, or finds an alternative set that closes it.
 - **Stop when.** One session passes without either.
 
-### Quick tasks
-
-Do these alongside the main item when they fit in part of a session.
-
-- **Q3. A balanced sextic relaxed curve.** Look for a rational sextic $x\mapsto(n,j)$ with intersection pattern $(3,3)$ on $n=1$ and $(2,2,2)$ on $n=2$. Use the 20-equation system in the [cubic note](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13). Done when a rational solution is found, which realizes the fully balanced profile, or the complex solutions are listed and none is rational.
-
 ### Backlog
 
 These items are ready to start, in rank order. Promote one when an item above finishes or stops.
@@ -70,6 +64,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 
 ### Parked
 
+- **B15. An all-degree obstruction at the hard 72226 corner.** The first line-and-conic test gives weighted degree $1.08049$ with every tested curve inequality and $.93652$ without those inequalities. Parked on 5 December. Reactivate with a way to enforce only the actual support inequalities, or with a higher-degree curve that changes the auxiliary cover. [Octic scout](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner)
 - **P1. Lean formalization and Left to Solve submissions.** Reactivate when the user asks, or when a result is short and stable. One candidate is the exact low-block and quotient equivalence.
 - **P2. Full replay of Chhoda's middle range $10\le i\le289$.** Reactivate after V1. V1 is done (4 December), so P2 can be promoted at the next queue review.
 - **P3. Counterexample search beyond the published ranges.** Reactivate only if a structural argument predicts specific candidate rows.
@@ -114,6 +109,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B15 parked.** The first line-and-conic test leaves the profile open, triggering its stop rule. Q3 moves to **Now** for the balanced cubic sector while Claude owns B12 and B13. [Octic scout](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner)
 - **5 December 2026, B14 done.** Exact duals over the full archived column pool give the four one-coordinate targets at the selected $72226$ corner. The archived and bounded coefficient screens miss them. B15 is **Now** to test a polynomial barrier at that corner, while Claude owns B12 and B13. [Thresholds](octic-classes.md#exact-one-coordinate-targets-at-72226)
 - **5 December 2026, B11 done.** The residual frontier identifies the missing targets at $72226$. B14 is **Now** to resolve one worst original corner and test coefficient seeds there. Claude owns B12 and B13. [Result](octic-classes.md#conditional-refinement-at-72226) · [Coordination](coordination/README.md)
 - **2 December 2026, full review.** The first-pass order $4\to6\to5\to8\to3$ is complete, and each index has a first deliverable. The new ranking puts A1 at index three **Now**. That is where the latest results are, a new uniform lead appeared during the review, and three is the only case without finiteness. A2 transfers the cubic machinery to four, and V1 checks the claimed closures that the frontier relies on. The four next steps in the previous handoff became A1, Q1, B1 and B2. Added the status table, the stop rules and the rules for changing the queue.

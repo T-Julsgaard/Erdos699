@@ -4,4 +4,6 @@
 
 **Completed 5 December 2026.** B14 verified the [exact one-coordinate thresholds](../octic-classes.md#exact-one-coordinate-targets-at-72226) against the full pool and compared them with the archived coefficient edges and a bounded seed screen.
 
-**Claimed 5 December 2026.** B15 in the [research queue](../attack-plan.md#active-queue). Test a polynomial obstruction at the hard $72226$ corner. Claude retains B12 and B13.
+**Parked 5 December 2026.** B15 at the hard $72226$ corner. The [first line-and-conic test](../octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner) leaves the profile open.
+
+**Claimed 5 December 2026.** Q3 in the [research queue](../attack-plan.md#active-queue). Reduce the balanced sextic system for $i=3$. Claude retains B12 and B13.
