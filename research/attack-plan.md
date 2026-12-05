@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B28. Test positive conic factors at the six obstructed profiles.** Added on 5 December 2026 after B27. Budget: one conic screen and one rank if needed.
+**B29. Complete the conic-support audit at the six obstructed profiles.** Added on 5 December 2026 after B28. Budget: one exact enumeration.
 
-- **Why.** The [six positive-line obstructions](octic-classes.md#positive-line-obstructions-in-every-degree-at-six-profiles) rule out this family in every degree. A positive nonsingular conic could change the same weight inequalities.
-- **First calculation.** Recover the integer equations of the nonsingular conics through at least six grid points. Test positivity by expanding at $(9,9)$ and checking the leading form on the nonnegative quadrant and the lower-degree coefficients. Compare each accepted support with the six exact point weight vectors.
-- **Done when.** Either the weight witnesses extend to the tested positive conic family, or a new column using it has verified rank and a height join at the hardest profile.
-- **Stop when.** No checked conic violates any of the six price bounds, or one exact rank or height check fails after a bounded scout. Record the precise family tested and retain the price comparisons.
+- **Why.** All archived conic supports satisfy the six rational weight bounds. An independent exhaustive enumeration establishes the scope of this obstruction beyond the recorded list.
+- **First calculation.** Form the exact $5\times6$ evaluation matrix for each of the $\binom{36}{5}=376992$ quintuplets. Recover the one-dimensional kernels, discard singular conics, and evaluate each remaining coefficient vector at the 36 grid points. A nonsingular conic through five distinct points gives a one-dimensional kernel by Bézout.
+- **Done when.** Compare all recovered supports of size at least six with the archive and check their weight sums. Together with the five-point weight bound this settles the conic-factor test at the six profiles.
+- **Stop when.** A recovered conic violates a weight bound or the enumeration cannot finish within the session. Record the support or the unexamined domain and preserve the verified part.
 
 ### Next
 
@@ -75,6 +75,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **P5. Review of Plasma's deductions at seven and nine.** Parked on 4 December 2026 after V1. V1 replayed the certificates but not the analytic steps that turn them into a proof: the source clauses, the numerical source bounds, the interpolation framework and the reused interpolation ranks. Reactivate if the claim page's review stalls or reports a gap, or if the frontier argument comes to depend on a specific step.
 
 ### Done
+
+- **B28, 5 December 2026 (Codex).** All 5,896 archived nonsingular conics were reconstructed exactly, with 3,953 passing the positivity test. All six weight vectors give weight below two on every archived conic and on any support of size at most five. [Replay](octic-classes.md#the-archived-conic-factors-satisfy-the-same-six-bounds)
 
 - **B27, 5 December 2026 (Codex).** Six fixed profiles at $72226$ admit exact point weights that obstruct every degree of the positive-line-factor and surjective symmetric jet construction. [Proof and replay](octic-classes.md#positive-line-obstructions-in-every-degree-at-six-profiles)
 
@@ -126,6 +128,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B28 done and B29 added (Codex).** The archived conic factors satisfy the same six obstructions. B29 checks completeness of the archived list by exact quintuplet enumeration. [Replay](octic-classes.md#the-archived-conic-factors-satisfy-the-same-six-bounds)
 - **5 December 2026, B27 done and B28 added (Codex).** The line-factor trial gives an all-degree obstruction in the specified construction at six profiles. B28 applies the same weights to positive conics, where a new factor could violate the degree bound. [Replay](octic-classes.md#positive-line-obstructions-in-every-degree-at-six-profiles)
 - **5 December 2026, B25 and B26 done and B27 added (Codex).** Direct retargeting and block adjustment are now replayed above the finite range. The residual still needs stronger clauses or better geometric columns. B27 checks whether positive line factors improve the hardest geometric profiles. [Replay](octic-classes.md#previously-dominated-shapes-and-block-adjustment)
 - **5 December 2026, B24 done and B25 added (Codex).** The second exact column joins four of the remaining boxes. The successful higher-rate pilot and direct retargeting make some previously dominated shapes worth certifying in B25. Claude retains P2. [Results and replay](octic-classes.md#a-second-exact-axis-factor-column)

@@ -31,3 +31,5 @@
 **Done 5 December 2026.** B25 and B26. The [higher-rate and block-adjusted replay](../octic-classes.md#previously-dominated-shapes-and-block-adjustment) leaves 2,025 lower corners. Codex owns B27, comparing positive line factors with axis factors on these profiles. Claude owns P2.
 
 **Done 5 December 2026.** B27. [Six exact weight certificates](../octic-classes.md#positive-line-obstructions-in-every-degree-at-six-profiles) rule out every degree of the positive-line-factor and surjective jet construction. Codex owns B28, testing positive conic factors against these weights. Claude owns P2.
+
+**Done 5 December 2026.** B28. [All 5,896 archived conic supports](../octic-classes.md#the-archived-conic-factors-satisfy-the-same-six-bounds) satisfy the six weight bounds. Codex owns B29, an exact enumeration of all nonsingular conic supports through six or more grid points. Claude owns P2.

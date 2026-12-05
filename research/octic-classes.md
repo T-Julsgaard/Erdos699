@@ -494,6 +494,14 @@ For any proposed factor product of degree $d_F$ and resulting row orders $\mu_t$
 
 **Replay.** Run `python verification/octic-b23/check-positive-line-obstructions.py`. The check uses integer arithmetic for the line weights, norm and finite degree budgets.
 
+#### The archived conic factors satisfy the same six bounds
+
+Recovering the exact equations and supports of the 5,896 archived nonsingular conics gives 3,953 with a positivity certificate on $X,Y\ge9$. The certificate writes the shifted conic as a nonnegative quadratic form on the nonnegative quadrant, plus linear terms with nonnegative coefficients and a strictly positive constant. For coefficients $(a,b,c)$ of the quadratic part, the check is $a,c\ge0$ and either $b\ge0$ or $b^2\le4ac$.
+
+Each of the six point weight vectors charges at most $1.660239$ to any archived conic support, below its degree two. Each vector also charges less than two to the five heaviest points, so any nonsingular conic through at most five grid points satisfies the same bound. The previous all-degree obstruction therefore extends to columns using these conics together with the positive lines and a surjective symmetric residual jet map. The six residual boxes remain open.
+
+**Replay.** Run `python verification/octic-b23/check-positive-conics.py` with python-flint. It reconstructs the integer coefficients, confirms nonsingularity and the full support, then checks the positivity and weight bounds. An exhaustive support check independent of the recorded conic list is the next calculation.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
