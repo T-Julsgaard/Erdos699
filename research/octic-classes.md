@@ -184,7 +184,17 @@ Every threshold and cutoff lies below $2^{6957356}$.
 - The record is flagged `analytic_extension_not_independently_audited`.
 - Its 23 edge files hold 3,304 edges with 474 distinct content premises. 252 of these are trivial ($G=0$).
 
-`content-certificate.py` certifies all 474 from their recorded $M_0$, with no raised start, in 25 minutes (`record-content.log`). This uses B12's definition of the content, which is the selected-slope prime product of Lemma alt. That definition is confirmed for the Lemma-alt families: B12 matched the $20826$ premise block for block. The 39 premises from the AP-triple families (`small_middle_product_content`, `additional_ap_content`) concern "adjacent coefficient contents" of another Padé variant. For those, the match of definitions still has to be checked. The endpoint inequalities and the frontier refinements of the chain are not yet replayed.
+`content-certificate.py` certifies all 474 from their recorded $M_0$, with no raised start, in 25 minutes (`record-content.log`). This uses B12's definition of the content, the selected-slope prime product. It matches every family in the chain. For the first exact block of one certificate from each family, B12's value agrees with the archived value to the archive's rounding:
+
+| Certificate | Family | Value |
+| --- | --- | --- |
+| `content538` | Lemma alt | 10581.7402 |
+| `small_middle_product_content_324` | AP triples | 1470.1262 |
+| `small_middle_product_content_13912_strong` | AP triples | 4082.463 |
+| `additional_ap_content_433` | AP triples | 2213.1384 |
+| `additional_ap_content_1289` | AP triples | 5849.249 |
+
+So the content premises of the record chain are replayed certificates. The endpoint inequalities and the frontier refinements of the chain are not yet replayed.
 
 *Consequence.* With B9 and B12, $67376\bmod88200$ is closed at all heights, provided the record frontier for rows $(0,2,1,1)$ holds. That frontier has 948 corners and is shared with $20826$. Every computation is replayed here. The closure also uses four reported proofs:
 

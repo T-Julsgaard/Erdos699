@@ -23,11 +23,10 @@
   - 23 edge files hold 3,304 edges. 1,447 of them have no content fields: 1,360 unbalanced edges and the analytic graph audits.
   - The others rest on 474 distinct content premises $(\text{shape},G,M_0)$. Most cite archived content certificates (`relaxed_graph_certificate.json`, `i14_graph_certificate.json`, `small_middle_product_content_*.json`), which have exact covers to $10^6$ plus an analytic part. But 275 edges name no source, and 12 cite files missing from the archive.
   - Output: `record-chain.json`.
-- **Content premises of the chain, done.** All 474 premises certify from their recorded $M_0$ under B12's definition (`record-content.log`); 252 are trivial. The 39 AP-triple premises still need their content definition matched.
+- **Content premises of the chain, done.** All 474 premises certify from their recorded $M_0$ (`record-content.log`); 252 are trivial. B12's definition matches the archived content values block for block in both families, Lemma alt and AP triples. *Replayed certificates.*
 - **Pencil 16 regenerated.** Height 15,340 bits, as archived, so all 20 pencils are regenerated. A second CRT step gives ES(8) at $67376$ to $2^{11131760}$.
 - **72226.** Five CRT steps give ES(8) to $2^{72953120}$, and 77 of the 134 B21 corners have cutoffs inside (`verification/octic-b21/cutoffs-72953120.log`).
 - **Next action (Claude):**
-  - Check the AP-triple content definition: the 39 premises from `small_middle_product_content_*` and `additional_ap_content_*`. Compare `general_pade.py` and the family's `check_*` script with B12's selected-slope product, and recertify them if they differ.
   - Then rerun the chain's endpoint inequalities, as in B9, at the certified range. Replay the frontier refinements from the base frontier (`refine` in `audit_eight_squarecenter_frontier.py`).
 
 **Q4 done, 5 December 2026.** [Proposition 10](cubic-quotients.md#excluding-every-rational-balanced-sextic) excludes every rational degree-six polynomial family with row-one degrees $(3,3)$ and row-two degrees $(2,2,2)$. Newton sums fix the column shift at $1/2$. The two Bézout quotients must be quadratic, and the outer-label quartic forces their difference to be linear. Comparing it with the middle quadratic then forces centred reflection and the nonsquare discriminant $52$. This is an algebraic proof for that polynomial profile. The index-three problem remains open.
