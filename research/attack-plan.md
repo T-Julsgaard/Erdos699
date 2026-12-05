@@ -22,7 +22,7 @@ As of 2 December 2026. "Elsewhere" lists the strongest outside result and its ev
 | $i=7,9$ | Plasma's all-height claims of 19 October, pending review. | V1, 4 December: every retained certificate at both indices regenerates exactly at the pin, including all joint witness sequences. [Replay note](v1-plasma-replay.md) | Review of the deductions (P5). |
 | $i=8$ | 127 classes modulo 88200. A bad row needs $n>2^{1698583}$. Ineffective finiteness. | Certificate for $20826$ replayed. 26 of the 58 open boxes at $67376$ need $e_2\ge.0499$. Overlap bound in the pattern $(1,3,0,2)$. [Octic note](octic-classes.md) | The other 32 boxes, the hard pattern, and any effective bound. |
 | $i=6$ | 23 classes modulo 1800. A bad row needs $n\ge2^{23881424}$. Ineffective finiteness. | Seventh-row column bound at $(2,1,0)$. Lines and conics cannot improve it. [Six-seven bridge](six-seven-bridge.md) | Effective exclusion of the growing inverse configurations. |
-| $i=5$ | Classes $9,64\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact symmetric low-label system. A quotient-digit family is excluded at large heights. All-degree obstruction at class nine. [Quintic note](quintic-columns.md) | Growing cofactors, where linear forms in logarithms are too weak. |
+| $i=5$ | Classes $9,64\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact symmetric low-label system. A quotient-digit family is excluded at large heights. All-degree obstruction at class nine. Column orders $6\tau,5\sigma<3-6\mu-5\nu$, with a contact barrier below. [Quintic note](quintic-columns.md) | Growing cofactors, where linear forms in logarithms are too weak. |
 | $i=4$ | Classes $27,48\bmod72$. A bad row needs $n>2^{1010000}$. Ineffective finiteness. | Exact column model. Classes with $u=1$ or $v=1$ excluded at every height. Class 48: $2^{6t}g_o^3E<4n/15$ and $2^{\min(6t,a)}g_oI<n$ at row zero. At row three, $3^{5s}G^2<27n$ (interior) and $3^{5s}uG^2<1130n$ (endpoint), when $v\ll n^{1/5}$. Barriers at the sample profile up to degree six. [Quartic columns](quartic-columns.md) · [Power pairs](quartic-power-pairs.md) · [Invariants](canonical-blocks.md) · [Two-adic order](quartic-two-adic.md) · [Tangent polynomials](quartic-row-three.md) | The intermediate regime, for example $u\sim n^{1/10},\ v\sim n^{3/10}$, including all odd columns. Two-adic windows at $u$ bounded. |
 | $i=3$ | $n=2^hu$ with $h\ge61$ (Chhoda) and $3u^3<2^h$. A reported search gives $n>10^{23}$, not replayed. Finiteness only under $abc$. | $C_0,C_2\ge11$ and $C_1\ge23$ at every height. Outer allocation product $m\ge\max(99,2\sqrt u+1)$ on twice-square rows. Two-adic order bounds (19), (20). Bounded gaps reduce to Thue equations. Monomial barrier (21). The first-order threshold bound reduces to (1), by (27). Rows one and two admit $B\sim n^{1/3}$ on the rational cubic (29), which row zero excludes. [Cubic note](cubic-quotients.md) | Unconditional finiteness. The regime with growing gaps $h-6t,\ h-3s$ and growing allocations. Any exclusion of the middle sector must use row zero. |
 
@@ -34,21 +34,21 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B6. Index 5: tangent polynomials.** Promoted from the backlog on 5 December 2026 and to **Now** after B1 on the same day. Budget: one session.
-
-- **Why.** At index four, the polynomials $Q$, $R$, $T$ and $U$ come from a mechanical search: multiplicities at the low-label points plus contact with a row of high smooth valuation. Each gave a proposition. The same search can run at index five, where the powers of two and three sit on rows zero and one in the classes $9,64\bmod72$. The quintic note's [all-degree obstruction](quintic-columns.md#a-residual-obstruction-for-pure-degree-bounds) bounds multiplicities only, and leaves out smooth-prime contact.
-- **First calculation.** Set up the fifteen low-label points of index five. Run the cutting-plane tangent search, with contact along the row carrying $2^a$ or $3^b$, at the quintic note's sample profile and at bounded cofactors. Then turn any violator into a proposition with the proofs of the [tangent note](quartic-row-three.md).
-- **Done when.** A proved column-order bound at five, or a certificate that contact adds nothing there.
-- **Stop when.** One session passes without either.
-
-### Next
-
-**B2. Cubic small lifted mass.** Promoted from the backlog on 5 December 2026, after B1. Budget: two sessions.
+**B2. Cubic small lifted mass.** Promoted from the backlog on 5 December 2026, after B1, and to **Now** after B6 on the same day. Budget: two sessions.
 
 - **Why.** B1 showed that rows one and two admit $B\sim n^{1/3}$ on the rational cubic (29). There $bd$ grows like $n^{1/3}$, so the family does not reach the sector of bounded $bd=H_1/(Q_1B^2)$. That sector includes $B$ of order $\sqrt n$, where (22) is strongest.
 - **First calculation.** Use $j=C_0Ua,\ j-1=BVb,\ k=C_2Vc,\ k-1=BUd$ with $UV=Q_1$ and the reduced relations $C_0a+Bd=\lambda V$, $C_2c+Bb=\lambda U$. For each bounded value of $bd$, write the column as a fixed curve in $(B,U)$ and combine it with $n=2^hu$. [Row-one lift](cubic-quotients.md#lifts-on-the-row-at-n-1)
 - **Done when.** The bounded-$bd$ sector is excluded at all heights for $bd\le X$ with an explicit $X$, or reduced to named Thue–Mahler equations.
 - **Stop when.** Two sessions pass without either.
+
+### Next
+
+**B3. Cubic allocations uniformly in $m$.** Promoted from the backlog on 5 December 2026, after B6. Budget: one session.
+
+- **Why.** Fixed allocation products are closed one at a time through $m\le97$, and B1 showed that rows one and two cannot carry the cubic alone. The reciprocity test (26) uses the dyadic shape of row zero, which is the input B1 says is necessary. [Reciprocity test](cubic-quotients.md#a-reciprocity-test-for-an-odd-factor-of-the-exponent-gap)
+- **First calculation.** Apply (26) with $m$ as a parameter, and find which residue conditions on $m$ and the exponent gap it excludes without fixing $m$.
+- **Done when.** An infinite family of allocation products is excluded at all heights, or the test is shown to need $m$ fixed.
+- **Stop when.** One session passes without either.
 
 ### Quick tasks
 
@@ -62,10 +62,9 @@ Do these alongside the main item when they fit in part of a session.
 
 These items are ready to start, in rank order. Promote one when an item above finishes or stops.
 
-1. **B3. Cubic allocations uniformly in $m$.** Use the reciprocity test (26) to exclude a whole family of allocation products, rather than one $m$ at a time. [Reciprocity test](cubic-quotients.md#a-reciprocity-test-for-an-odd-factor-of-the-exponent-gap)
-2. **B4. Index 6.** Exclude the growing simultaneous inverse configurations at $(2,1,0)$ effectively, starting from (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six).
-3. **B5. Index 8.** Handle the 32 open boxes at $67376\bmod88200$, and find a lower bound on $T_8$ in the hard pattern. [Octic note](octic-classes.md#a-partial-transfer-to-67376bmod88200)
-4. **B7. Outside claims at index 3.** Check the October claims in the [dcanter64 repository](https://github.com/dcanter64/erdos-699) against the cubic model, in particular the band $T\le16$. Record any overlap. Most of their other index-three claims are already implied by the dyadic reduction and Lee's search. [External status](external-status.md#sweep-log)
+1. **B4. Index 6.** Exclude the growing simultaneous inverse configurations at $(2,1,0)$ effectively, starting from (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six).
+2. **B5. Index 8.** Handle the 32 open boxes at $67376\bmod88200$, and find a lower bound on $T_8$ in the hard pattern. [Octic note](octic-classes.md#a-partial-transfer-to-67376bmod88200)
+3. **B7. Outside claims at index 3.** Check the October claims in the [dcanter64 repository](https://github.com/dcanter64/erdos-699) against the cubic model, in particular the band $T\le16$. Record any overlap. Most of their other index-three claims are already implied by the dyadic reduction and Lee's search. [External status](external-status.md#sweep-log)
 
 ### Parked
 
@@ -83,6 +82,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **V1**, 4 December, in one session. Every retained certificate of Plasma's closures at seven and nine regenerates exactly at the pinned revision on an independent machine, including 9,811,438 and 11,599,987 joint witnesses with matching SHA-256 sequence digests. No discrepancy. [Replay note](v1-plasma-replay.md)
 - **A3**, 4–5 December, in one session. Propositions 2 and 3 bound the three-adic order at row three: $3^{5s}G_{r_3}^2<27n$ at interior labels and $3^{5s}uG_{r_3}^2<1130n$ at endpoint labels, when $v\ll n^{1/5}$. Proposition 4 gives $2^{\min(6t,a)}g_oI<n$ from the sextic $R$. At the sample profile no polynomial up to degree six moves the row-three windows, so the stop rule fired there. A double-counting error in A2's certificate LP was corrected. [Tangent note](quartic-row-three.md) · [Replay](../verification/check-quartic-row-three.mjs)
 - **B1**, 5 December, in one session, through its second checkpoint. The rational cubic (29) passes every low label on rows one and two, with $B=y\sim n^{1/3}$ and row two exactly balanced. So the four bounds (22) admit a realizable relaxed profile. A Bézout identity gives $\gcd(n,j)\mid16$ on the curve, so row zero excludes it. Through $h\le4000$ it meets no dyadic row. Any exclusion of the middle sector must use row zero. [Cubic note](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13) · [Replay](../verification/check-cubic-middle-family.mjs)
+- **B6**, 5 December, in one session, through its first checkpoint. Proposition 5: $H^3H_1^2H_2$ with its smooth power gives $6\tau<3-6\mu-5\nu$ at the origin and $5\sigma<3-6\mu-5\nu$ at row one, in both classes. Lines, conics and cubics give nothing more. Exact Bézout certificates show that no polynomial excludes column orders up to $1/20$, $3/50$, $1/40$ and $7/200$ at the sample profiles. Between these and Proposition 5 the branch is open. [Quintic note](quintic-columns.md#column-orders-and-contact-along-the-smooth-rows) · [Replay](../verification/check-quintic-contact.py)
 - **Q2**, 5 December. $R$ gives nothing new at index three. It is another equality case of the monomial barrier (21), and its bound is weaker than (19). [Cubic note](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree)
 
 ## Changing the queue
@@ -189,5 +189,6 @@ Use the audited version of the cubic reduction $n=2^h u$ with $u$ odd. Chhoda re
 - **4 December 2026, A2 done.** Proposition 1 and the barrier certificate meet both checkpoints. The polynomial route is exhausted at the sample profile, but tangent polynomials remain open where $u,v$ are small and at row three. V1 is promoted to **Now** as the first **Next** item. A3 is added to **Next** for the undecided windows. B6's start condition is met. [Two-adic note](quartic-two-adic.md)
 - **4 December 2026, V1 done.** Both indices replay in full with no discrepancy. A3 is promoted to **Now**. The deduction review is parked as P5, since it is a referee task rather than a computation. P2's trigger has fired, and it is left for the next queue review. [Replay note](v1-plasma-replay.md)
 - **5 December 2026, A3 done.** Its checkpoint and its stop rule were both reached. Propositions 2–4 exclude parts of the small-cofactor windows. Degree six leaves the sample-profile row-three windows open. B1 moves to **Now**. B6 is promoted to **Next**, with a sharper first calculation, because the tangent search was the productive tool at index four. Q2 is added, since $R$ also makes sense at index three. Correction: A2's certified LP values double-counted the line $n=0$. The fix is recorded in both notes, and the exact barrier stands. [Tangent note](quartic-row-three.md)
+- **5 December 2026, B6 done.** Proposition 5 meets the first checkpoint, and the certificates show that contact adds no index-four-style tangent polynomial in degree at most three. B2 moves to **Now** and B3 to **Next**. B3 is promoted because B1 identified the dyadic shape of row zero as the necessary input, and (26) uses it. [Quintic note](quintic-columns.md#column-orders-and-contact-along-the-smooth-rows)
 - **5 December 2026, B1 done.** The relaxed search through $n\le10^8$ led to the rational cubic (29), a barrier for relations built from rows one and two. B6 moves to **Now** and B2 to **Next**. B2's bounded-$bd$ sector is not reached by the family. Q3 is added for the balanced sextic. [Cubic note](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)
 - **5 December 2026, Q2 done.** The sextic $R$ meets (21) with equality and gives no improvement at index three. [Cubic note](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree)

@@ -121,6 +121,40 @@ $$
 
 for every nonzero polynomial. The row capacities are $(.11,.41,1,1,1)$, strictly dominating both small-row exponents at class nine. Subtracting $.01$ at row zero and $.005$ at each row-one point gives positive weights at the target, with strict slack on non-row curves. The original weights have squared norm $939846/10^6<1$, so they also obstruct obtaining a unit gain using a residual quadratic cost below one, by the same Cauchy argument as the published obstruction. The equality and margin tests here concern exponent sizes. Actual possible prime powers and higher digits are separate arithmetic inputs.
 
+## Column orders and contact along the smooth rows
+
+*Queue item B6, 5 December 2026. Status: algebraic proof for Proposition 5, exact Bézout certificates for the barrier, bounded search for the gap between them.* At index four the tangent polynomials gained by contact with a row carrying a large smooth power. Here the smooth powers sit on rows zero and one. In class $64\bmod72$ they are $2^a\Vert n$ and $3^b\Vert n-1$. In class $9\bmod72$ they are $3^b\Vert n$ and $2^a\Vert n-1$. Write $\mu,\nu$ for the exponents of the row-zero and row-one cofactors $R_0,R_1$. The profiles are $(\mu,\nu)=(.13,.34)$ and $(.10,.40)$, respectively. The column order is $\rho=\log_n$ of the smooth power dividing $j$ at the origin, or $j-r$ at a row-one label $r$.
+
+**Proposition 5.** In the notation of the product table, with $U_0$ the row-four endpoint group,
+
+$$
+\begin{aligned}
+&\text{class }64:&\ 2^{6v_2(j)}R_0^6R_1^5U_0&<C n^3, &\ 3^{5v_3(j-r)}R_0^6R_1^5U_0&<Cn^3\quad(r\in\{0,1\}),\\
+&\text{class }9:&\ 3^{6v_3(j)}R_0^6R_1^5U_0&<C n^3, &\ 2^{5v_2(j-r)}R_0^6R_1^5U_0&<Cn^3\quad(r\in\{0,1\}),
+\end{aligned}
+$$
+
+with $C=120^9/4096$. *Proof.* The product $H^3H_1^2H_2$ is divisible by $R_0^6R_1^5R_2^4R_3^3R_4^2U_0$ (table above). At the origin, $H^3$ supplies the smooth power cubed of $H=jk$, since $j$ and $k$ have the same order there. At a row-one label, $j-r$ and $k-(1-r)\equiv-(j-r)$ have the same order modulo the full smooth power of $n-1$. So $H^3H_1^2$ supplies its fifth power. Every $R_t$ is supported on primes at least five, so the smooth power multiplies the divisor. Finally $H^3H_1^2H_2<H^6\le n^{12}/4096$, and $R_t\ge n/120$ for $t=2,3,4$ gives $R_2^4R_3^3R_4^2\ge(n/120)^9$. $\square$
+
+In exponents the four bounds are $6\tau<3-6\mu-5\nu$ and $5\sigma<3-6\mu-5\nu$. At the profiles this gives $\tau<.0867$ and $\sigma<.104$ in class 64, and $\sigma<.0667$ and $\tau<.08$ in class 9. These are the first column-order bounds at index five. They reuse a product that is already known.
+
+**Curves of degree at most three find nothing more.** The [covering LP](../verification/quintic-tangent/qcover.py) takes all 1,145 lines and conics through the fifteen points, including the conics tangent to the row line at the site. Its curve-inequality optimum is exactly the exponent bound of Proposition 5 in all four cases. At the class-64 origin, adding 2,245 cubics changes neither the optimum nor the certificate value. These are cubics through nine points, and cubics through the site tangent to its row line and through seven more points. For class 64 at the origin, the dual weights are $1/3,1/6,1/6,1/3$ on $H$, $j(k-2)$, $(j-2)k$ and $H_1$, which multiply to $H^3H_1^2H_2$.
+
+**Barrier.** For each case there is an exact Bézout certificate, with eleven conics and lines covering a group split $x$ at the given profile. The row line through the site carries the contact credit and covers the site only with its coefficient minus $\rho$. Every irreducible factor of every support curve satisfies its own inequality. Hence no polynomial of any degree, with any contact along the row line, excludes that split at the certified column order:
+
+| Class, site | Certified, all degrees | Proposition 5 |
+| --- | --- | --- |
+| 64, origin ($\tau$) | $1/20$ | $.0867$ |
+| 64, row one ($\sigma$) | $3/50$ | $.104$ |
+| 9, origin ($\sigma$) | $1/40$ | $.0667$ |
+| 9, row one ($\tau$) | $7/200$ | $.08$ |
+
+The LP optima for the certificate are $.0506$, $.0614$, $.0294$ and $.0357$. Between those values and Proposition 5 the branch is unresolved. A cutting-plane search with polynomials of degree at most five, at $\tau=.07$ in class 64 at the origin, found only cuts with contact $K\le1$ in its first ten rounds. These are ordinary multiplicity curves that refine the split, not tangent polynomials. *Bounded search; see the queue log for its final state.*
+
+So contact gives index five no analogue of the index-four tangent propositions in degree at most three. Its only gain is the smooth power already inside $H^3H_1^2H_2$. Moreover, at these profiles some group split survives every polynomial at every column order up to the certified values.
+
+**Replay.** `py verification/check-quintic-contact.py` verifies the four certificates in `verification/quintic-tangent/cert_*.json` exactly. It recomputes every multiplicity, contact order and irreducible factor from the curves and takes about a second. The search scripts are `qcover.py` (curve family and both LPs), `qcubics.py`, `qcert.py` (certificate extraction) and `qsearch.py` (cutting-plane search), all in `verification/quintic-tangent/`.
+
 ## Replay and the exact cofactor boxes
 
 Run `node verification/check-quintic-columns.mjs` for the product orders, rational bounds, covering and comparison of the exact symmetric low tests with the prime-by-prime tests on 61,582 pairs through $n=3000$. The local control $(n,j,p,t)=(2529,627,5,4)$ has $e=2$, quotient $N=101=(401)_5$, and column quotient $25=(100)_5$. It passes at this active $5^2$ block and gives $v_5(H_2)=6$. The inactive control $n=81,j=7$ has $5\Vert n-1$, which is omitted even though $7\bmod5>1$.
