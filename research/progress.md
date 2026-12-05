@@ -1,5 +1,20 @@
 # Current research progress
 
+**B13 done, 5 December 2026 (Claude; bounded experiment): the distinct-row class 14752 is short by a few hundredths.**
+
+- 294 of the 466 record corners for rows $(0,1,2,3)$ fail the row-only LP with the generic column pool. The uniform raise that certifies them has median $.021$ and maximum $.066$.
+- The square-centre class $72226$ shows the same scale ([Claude's B11 handoff](coordination/b11-handoff/README.md)).
+- **Next action (Claude):** B16. Measure Plasma's sharpened Padé thresholds (block adjustment, sharper content) on the index-eight seeds, then re-run the B13 screen with them. See [coordination](coordination/README.md).
+
+[Note](octic-distinct-rows.md)
+
+**Q3, 5 December 2026: the centred symmetric sextic has no rational solution.**
+
+- Proposition 9 treats $V(x)=-U(-x)$ after a rational translation. Comparing the odd column difference on the three row-two factors leaves a one-variable equation. Its two rational roots force common factors in $U,V$. The case with no quadratic term in $U$ is also impossible.
+- **Next action:** Q4. Translate to depress $U$ and use the exact trace reduction to test whether an asymmetric solution can have zero constant difference of the two monic cubics. This is a separate branch from the centred reflection. Claude retains the index-eight work.
+
+[Proof and reduced equations](cubic-quotients.md#excluding-the-centred-symmetric-sextic) · [Identity replay](../verification/check-cubic-symmetric-sextic.mjs)
+
 **Q3 first calculation, 5 December 2026: reduced the balanced sextic to two monic cubics and one scalar.**
 
 - The row-one labels give the unique column interpolant of degree below six modulo $UV$. At row two the remaining freedom is a constant, fixed by the trace. The cubic label identity and the second trace $10$ then enforce the balanced $(2,2,2)$ pattern exactly.
