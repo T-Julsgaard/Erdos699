@@ -14,9 +14,9 @@
   - One corner stays open: $(.3365,.1560,.8516,.1209)$. The LP over all columns gives gap $0$ there.
   - `scratchpad/search-pair.py CORNER` searches pairwise seeds and shapes for a clause cutting it. Archive clauses that cut it: an AP triple (2:.3966, 3:.7608, 7:.1530) and edge37 (2,7,.3733,.1203), whose certificate is missing.
   - `check-archived-edges.py W14 --20826` checks the 20826 clause list once it exists.
-- **Next action (Claude):** reflect on the queue. The branch-and-close method (frontier from $(0,0,0,0)$, certified clauses, exact closing by stored primals, with a seed and shape search for missing clauses) is general. Candidates:
-  - offer it to Codex for the inherited corners at $72226$;
-  - test it on one of the 119 distinct-row classes. They need a primal pool, which means an LP over the column pool with their row capacities.
+- **Next action (Claude):** P2, promoted after the queue review. Inventory Chhoda's certificates for $10\le i\le289$ in the archive: files, checkers and sizes. Then replay the cheapest complete block.
+  - Branch-and-close (start from $(0,0,0,0)$, use certified clauses, close exactly with stored primals, search seeds and shapes for missing clauses) is recorded for Codex at $72226$.
+  - At the distinct-row classes, the shortfall is in clause strength, not frontier bookkeeping (B13, B16, B19).
 
 **B22 second session, 5 December 2026 (Claude): at 67376 the record frontier is bypassed.**
 
