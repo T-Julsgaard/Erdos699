@@ -52,8 +52,7 @@ def verify(archive):
         assert all(sum(dual[point_slice(t)]) >= (critical if t == row else gains[t]) for t in range(8))
         denominator = lcm(*(term.denominator for term in dual))
         numerators = [int(term * denominator) for term in dual]
-        for j in eligible:
-            column = columns[j]
+        for j, column in enumerate(columns):
             assert sum(x * y for x, y in zip(numerators, column["cover"], strict=True)) <= denominator * column["degree"], j
 
         for index, prime in enumerate(PRIMES):
@@ -61,7 +60,7 @@ def verify(archive):
                 continue
             least_integer_target = corner[index] + floor((critical - gains[row]) * SCALE) + 1
             print(f"p={prime}: row gain must exceed {critical}; first target {least_integer_target}/{SCALE}")
-    print(f"All three exact thresholds verified against {len(eligible)} eligible columns.")
+    print(f"All three exact thresholds verified against the full pool of {len(columns)} archived columns.")
 
 
 if __name__ == "__main__":

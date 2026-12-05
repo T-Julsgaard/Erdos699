@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B14. Find the missing exponent raises at 72226.** Added on 5 December 2026 after B11. Budget: two sessions.
+**B15. Test the polynomial obstruction at the hard 72226 corner.** Added on 5 December 2026 after B14. Budget: one session.
 
-- **Why.** The eight consecutive smooth seeds leave 1,176 refined corners. At the hardest unchanged corner, $(.4503,.4003,.6233,.0196)$, the best checked edge misses the thresholds at both two and three. The required polynomial gap after branching may need larger raises still. [B11 replay and residual frontier](octic-classes.md#conditional-refinement-at-72226)
-- **First calculation.** The exact targets for a one-coordinate branch at that corner are $(.4853,.4382,.6612,.0490)$ in prime order. Test the centred coefficient-seed construction $aP-bQ=D_0$ against those targets, with the finite-height terms restored for each candidate. [Threshold replay](octic-classes.md#exact-one-coordinate-targets-at-72226)
-- **Done when.** A verified endpoint alternative splits the corner into branches with positive rational gaps, or there is a specific missing row-capacity inequality and a quantitative target for it.
-- **Stop when.** The first coefficient-seed screen gives no usable branch and there is no analytic target beyond the numerical deficit. Record the limiting coordinates and test a different queue item.
+- **Why.** All 90,933 archived columns miss the hard corner $(.4503,.4003,.6233,.0196)$, and the coefficient scouts leave it open. It is worth determining whether that is a limitation of the column pool or of the weighted polynomial approach itself. [Threshold replay](octic-classes.md#exact-one-coordinate-targets-at-72226)
+- **First calculation.** Use the exact dual weights at that corner and test whether a nonnegative rational combination of line and conic intersections proves a weighted degree inequality for every polynomial through the 36 residue points. Verify that every support curve satisfies the inequality as in the quintic contact proof.
+- **Done when.** An exact all-degree barrier is obtained, or a specific curve breaks the candidate barrier and its multiplicities and nonvanishing are checked.
+- **Stop when.** The first line-and-conic calculation leaves an unresolved profile. Record the failed dual constraints and the missing weights.
 
 ### Next
 
@@ -98,6 +98,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 
 - **B11**, 5 December. Continued the $67376$ pipeline on $72226$. The exact Pell enumeration confirms eight seeds. Directed endpoint checks give 2,257 alternatives conditional on content. Their 212 maximal vectors refine 348 open corners to 4,728; 3,552 have exact rational positive gaps, leaving 1,176, including 137 unchanged original corners. The largest direct target deficit among unchanged original corners is $.0034$. [Result and replay](octic-classes.md#conditional-refinement-at-72226)
 
+- **B14**, 5 December. Exact one-coordinate thresholds $(.4853,.4382,.6612,.0490)$ for the hard $72226$ corner, from duals verified for all 90,933 archived columns. All 32 matching archival coefficient edges and the bounded 859-seed scout miss these one-edge targets. [Thresholds and replay](octic-classes.md#exact-one-coordinate-targets-at-72226)
+
 ## Changing the queue
 
 The queue should follow the evidence without churning. Any session may change it within these rules.
@@ -112,7 +114,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
-- **5 December 2026, B14 first checkpoint.** Exact duals over the full retained column pool give the four one-coordinate targets at the selected $72226$ corner. The next comparison is with coefficient seeds and their finite-height bounds. [Thresholds](octic-classes.md#exact-one-coordinate-targets-at-72226)
+- **5 December 2026, B14 done.** Exact duals over the full archived column pool give the four one-coordinate targets at the selected $72226$ corner. The archived and bounded coefficient screens miss them. B15 is **Now** to test a polynomial barrier at that corner, while Claude owns B12 and B13. [Thresholds](octic-classes.md#exact-one-coordinate-targets-at-72226)
 - **5 December 2026, B11 done.** The residual frontier identifies the missing targets at $72226$. B14 is **Now** to resolve one worst original corner and test coefficient seeds there. Claude owns B12 and B13. [Result](octic-classes.md#conditional-refinement-at-72226) · [Coordination](coordination/README.md)
 - **2 December 2026, full review.** The first-pass order $4\to6\to5\to8\to3$ is complete, and each index has a first deliverable. The new ranking puts A1 at index three **Now**. That is where the latest results are, a new uniform lead appeared during the review, and three is the only case without finiteness. A2 transfers the cubic machinery to four, and V1 checks the claimed closures that the frontier relies on. The four next steps in the previous handoff became A1, Q1, B1 and B2. Added the status table, the stop rules and the rules for changing the queue.
 - **2 December 2026, A1 stopped.** The lead for (24) satisfies $N=2H^2H_1/(G^2Q_1^3M^2)$ exactly, so it is the product of (1) and weaker than (9). The stop rule fired in the first session. A1 parked as P4, A2 promoted to **Now**, and B1 promoted to **Next** as the remaining cubic route. The identity $Tw_1=\lambda B+Gr_0$ also shows that the two threshold families split by the parity of $j$. [Cubic note](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1)

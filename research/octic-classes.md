@@ -111,7 +111,7 @@ At the hardest original corner for the tested targets, $(.4503,.4003,.6233,.0196
 
 ### Exact one-coordinate targets at 72226
 
-At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the selected 43,862 columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
+At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
 
 | Prime | First target on the $10^{-4}$ mesh | Increase over the residual corner |
 | --- | ---: | ---: |
@@ -122,9 +122,9 @@ At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0
 
 For each row, the retained nonnegative polynomial weights give zero gap at its critical gain and positive gap above it. The dual puts nonnegative weights on the 36 points. Its point-weighted cover is at most the degree of every eligible column. In each row, its weight sum is at least the gain at the given profile. Summing these inequalities bounds the gain of every nonnegative polynomial combination by its degree at the critical value and below. This verifies optimality within the selected pool in exact arithmetic and uses the archived column data and the stated nonvanishing metadata.
 
-The strongest checked $28/27$ edge at the original corner falls short of the positive-polynomial targets by $.0378$ at two and $.0413$ at three. The coefficient-seed search for this corner should target the table directly. The table concerns a single disjunction; a chain of successive refinements can use different intermediate targets. [Rational primal and dual data](../verification/octic-72226/one-coordinate-certificates.json)
+The strongest checked $28/27$ edge at the original corner falls short of the positive-polynomial targets by $.0378$ at two and $.0413$ at three. Among the 32 archived coefficient edges with the right prime partition, the closest falls short by $.0580$ at five. A floating-point scout over all 859 coprime coefficient choices $1\le a,b\le12$ with $\max(a,b)>1$ and $1\le aP-bQ\le12$, split smooth products $1<P,Q<10^7$, and shapes $2\le c\le32$, $1\le d<c$, $1\le e\le2c$ gives a best margin of about $-.09985$ before the finite endpoint losses. The table concerns a single disjunction; a chain of successive refinements can use different intermediate targets. [Rational primal and dual data](../verification/octic-72226/one-coordinate-certificates.json)
 
-**Replay.** Run `python verification/check-octic-72226-thresholds.py PATH` with the same `w14` directory. The standard-library checker verifies the exact primal equality, each dual inequality and the archive digest.
+**Replay.** Run `python verification/check-octic-72226-thresholds.py PATH` with the same `w14` directory. The standard-library checker verifies the exact primal equality, each dual inequality and the archive digest. Run `python verification/check-octic-72226-coefficient-scout.py PATH` with NumPy for the two seed comparisons.
 
 ### Position patterns of the open classes
 

@@ -1,9 +1,10 @@
 # Current research progress
 
-**B14 first checkpoint, 5 December 2026: exact one-coordinate LP thresholds at the hard $72226$ corner.**
+**B14 done, 5 December 2026: exact one-coordinate LP thresholds at the hard $72226$ corner.**
 
-- At $(.4503,.4003,.6233,.0196)$ the least targets on the $10^{-4}$ mesh for positive gap are $(.4853,.4382,.6612,.0490)$, one coordinate at a time. Exact primal and dual comparisons verify the thresholds for all 43,862 eligible columns in the screen.
-- **Next action:** Adapt the archived coefficient-seed generator to the prime split $\{3,5\}\mid\{2,7\}$. Compare each target on its support with these exact thresholds before spending time on the other 1,175 residual corners.
+- At $(.4503,.4003,.6233,.0196)$ the least targets on the $10^{-4}$ mesh for a positive gap are $(.4853,.4382,.6612,.0490)$, one coordinate at a time. The exact duals cover all 90,933 archived columns. The positive witnesses use the earlier eligible pool.
+- The 32 archived edges for this prime partition and the bounded 859-seed coefficient scout all miss the one-edge targets. The latter is a numerical comparison over the specified domain.
+- **Next action:** B15. At this corner, test for an all-degree weighted polynomial obstruction using lines and conics through the 36 residue points. A checked obstruction would justify seeking a new arithmetic inequality before searching higher-degree columns.
 
 [Exact thresholds and replay](octic-classes.md#exact-one-coordinate-targets-at-72226)
 
