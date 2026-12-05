@@ -1,13 +1,5 @@
 # Current research progress
 
-**B3 done, 5 December 2026: the allocation test for twice-square rows needs the product $m$ fixed.**
-
-- Proposition 7, proved: for every odd $m$, with $m-1=v_02^{d_0}$, two parameter choices have exact solutions of (16) at $d=d_0$ with an inadmissible column. A third appears when $m+1$ is a power of two. These solutions pass every congruence and square test.
-- So every $m$ leaves progressions through $d_0$, and closing $d\ne d_0$ needs a Jacobi step with the constant $16K^3-8K+1$ or $16K^4-16K^3-8K^2+8K+1$ at $K=m-1$ (or a third quartic). That step depends on the doubling orbit modulo the constant.
-- Replayed: for $7\le m\le97$ the 96 branches that reach the Jacobi step are exactly these families. The hard progression at $m=99$ in Q1 is family II.
-
-[Algebraic families](cubic-quotients.md#algebraic-families-that-every-square-test-retains) · [Replay](../verification/check-cubic-outer-allocations.mjs)
-
 **B4 stopped, 5 December 2026: index six is parked as P7.**
 
 - In the pattern $(2,1,0)$ the rows are the $S$-unit pair $5^cQ_0-2^{a-1}u_2=1$, $2\cdot5^cQ_0-3^bu_3=1$. Bounded cofactors are effectively finite (standard reduction).
@@ -17,6 +9,14 @@
 [S-unit form and column identities](six-seven-bridge.md#the-inverse-configurations-as-s-unit-equations)
 
 **Next action:** B5 at index eight. At each of the 32 open corners at $67376\bmod88200$, choose the exponents of $\prod_sH_s^{a_s}$ by linear programming to maximize the gain that replaces (1) of the octic note, and record which corners get a positive gain. [Research queue](attack-plan.md#active-queue)
+
+**B3 done, 5 December 2026: the allocation test for twice-square rows needs the product $m$ fixed.**
+
+- Proposition 7, proved: for every odd $m$, with $m-1=v_02^{d_0}$, two parameter choices have exact solutions of (16) at $d=d_0$ with an inadmissible column. A third appears when $m+1$ is a power of two. These solutions pass every congruence and square test.
+- So every $m$ leaves progressions through $d_0$, and closing $d\ne d_0$ needs a Jacobi step with the constant $16K^3-8K+1$ or $16K^4-16K^3-8K^2+8K+1$ at $K=m-1$ (or a third quartic). That step depends on the doubling orbit modulo the constant.
+- Replayed: for $7\le m\le97$ the 96 branches that reach the Jacobi step are exactly these families. The hard progression at $m=99$ in Q1 is family II.
+
+[Algebraic families](cubic-quotients.md#algebraic-families-that-every-square-test-retains) · [Replay](../verification/check-cubic-outer-allocations.mjs)
 
 **B2 stopped, 5 December 2026: the cubic sector of bounded $bd$ is parked as P6.**
 
