@@ -37,7 +37,7 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 **Q3. A balanced sextic relaxed curve.** Promoted on 5 December 2026 after B15. Budget: one session.
 
 - **Why.** The current rational cubic realizes the middle group scale, but the existence of a fully balanced rational family remains open. Resolving this decides whether the low-label conditions alone admit that profile. [Cubic note](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)
-- **First calculation.** Reduce the 20-equation system for the pattern $(3,3)$ on $n=1$ and $(2,2,2)$ on $n=2$. Use affine changes of parameter and the two factorizations of $n-1$ and $n-2$ before solving for the column polynomial.
+- **First calculation.** The trace has eliminated the column coefficients. Test the reduced system in the centred symmetric branch $V(x)=-U(-x)$ by expressing the row-two trace and the cubic label identity in $x^2$. [Reduced system](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
 - **Done when.** An exact rational family passes the low-label checks, or an exact elimination settles the system.
 - **Stop when.** One session leaves a system with an unresolved rationality condition. Record the reduced variables and equations.
 
@@ -109,6 +109,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, Q3 first calculation.** Row-one interpolation and the first row-two trace reduce the balanced system to the two monic cubics and one scalar. The reduced cubic remainder and second trace exactly enforce the row-two multiplicities. Start the elimination in the centred symmetric branch. [Reduction](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
 - **5 December 2026, B15 parked.** The first line-and-conic test leaves the profile open, triggering its stop rule. Q3 moves to **Now** for the balanced cubic sector while Claude owns B12 and B13. [Octic scout](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner)
 - **5 December 2026, B14 done.** Exact duals over the full archived column pool give the four one-coordinate targets at the selected $72226$ corner. The archived and bounded coefficient screens miss them. B15 is **Now** to test a polynomial barrier at that corner, while Claude owns B12 and B13. [Thresholds](octic-classes.md#exact-one-coordinate-targets-at-72226)
 - **5 December 2026, B11 done.** The residual frontier identifies the missing targets at $72226$. B14 is **Now** to resolve one worst original corner and test coefficient seeds there. Claude owns B12 and B13. [Result](octic-classes.md#conditional-refinement-at-72226) · [Coordination](coordination/README.md)

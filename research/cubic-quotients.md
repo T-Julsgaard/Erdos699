@@ -348,6 +348,20 @@ So B1 has its answer. Excluding the middle sector at $n^{1/3}$ must use row zero
 
 **Open: a balanced sextic.** A sextic curve with pattern $(3,3)$ on $n=1$ and $(2,2,2)$ on $n=2$ would realize the fully balanced profile, with $U\sim V\sim n^{1/2}$. Write $j=UC_0a=VBb+1=C_2\gamma+2$ and $n-1=LUV$, $n-2=LC_0BC_2$, with monic groups. After translation and scaling this leaves 20 unknowns and 20 coefficient equations. The same count is 11 and 11 for the cubic pattern of (29). So finitely many complex curves are expected for each pattern. Whether a rational sextic exists is not settled. The scratch search for relaxed columns through $n\le10^8$ found only members of (29) near the balanced profile.
 
+#### Reduction to the two row-one cubics
+
+Let $U,V$ be coprime monic cubics and $L\ne0$, and put $n=1+LUV$. The row-one labels determine a unique $J_0$ of degree below six by $J_0\equiv0\pmod U$ and $J_0\equiv1\pmod V$. Explicitly, $J_0=U(U^{-1}\bmod V)$ with the inverse reduced to degree below three. Every column polynomial of degree at most six satisfying the row-one labels has the form $J=J_0+aUV$ for a constant $a$.
+
+In the six-dimensional algebra $A=\mathbb Q[x]/(UV-1/L)$, let $\operatorname{tr}$ be the trace of multiplication. Since $UV=1/L$ in $A$, the row-two labels force $\overline J=\overline J_0+s$, where $s=a/L$. For the balanced pattern the three eigenvalues $0,1,2$ have multiplicity two, so $\operatorname{tr}(\overline J)=6$ and
+
+$$
+s=1-\frac{\operatorname{tr}(\overline J_0)}6.
+$$
+
+It remains to solve two conditions on $U,V,L$: $\overline J(\overline J-1)(\overline J-2)=0$ in $A$, and $\operatorname{tr}(\overline J^2)=10$. These conditions also suffice for the required polynomial factors. The cubic identity makes multiplication by $\overline J$ diagonalizable over $\mathbb Q$. If its eigenspace dimensions are $m_0,m_1,m_2$, the dimension and two traces give $m_0+m_1+m_2=6$, $m_1+2m_2=6$ and $m_1+4m_2=10$. Thus each dimension is two. On the factor of $UV-1/L$ belonging to an eigenvalue $r$, $J-r$ vanishes modulo the entire factor, with its multiplicities. Equivalently, that eigenspace is the kernel of multiplication by $J-r$, of dimension $\deg\gcd(UV-1/L,J-r)$. The three gcds therefore recover $C_0,B,C_2$ as monic quadratics, including when a quadratic has a repeated root.
+
+The system has seven unknowns before affine normalization, the six coefficients of $U,V$ and $L$. The cubic identity gives six polynomial remainder equations after clearing denominators, and the second trace gives one more. Any solution of the cleared system must be checked with $L\ne0$ and $\gcd(U,V)=1$. Conditions making the coefficients produce integral admissible columns remain separate. This reduction is algebraic; the rational solutions of the reduced system are open.
+
 **Replay.** `node verification/check-cubic-middle-family.mjs 100000 4000` runs in under a second. It proves the nine factorizations and the Bézout identity exactly, by evaluation at 41 points above the degrees. It checks the three-adic class. For each of the 11,111 members it factors $n-1,n-2$ directly and tests every low label, confirms $B$ is the odd part of $y$, and evaluates (22). It finds the dyadic members through $h\le4000$ from the two two-adic roots. A planted label error at $y=98$ makes it fail. [Family checker](../verification/check-cubic-middle-family.mjs)
 
 ### Bounded $bd$ and bounded $H/(Q_1A)$

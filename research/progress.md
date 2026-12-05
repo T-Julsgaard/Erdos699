@@ -1,5 +1,12 @@
 # Current research progress
 
+**Q3 first calculation, 5 December 2026: reduced the balanced sextic to two monic cubics and one scalar.**
+
+- The row-one labels give the unique column interpolant of degree below six modulo $UV$. At row two the remaining freedom is a constant, fixed by the trace. The cubic label identity and the second trace $10$ then enforce the balanced $(2,2,2)$ pattern exactly.
+- **Next action:** Center the symmetric branch $V(x)=-U(-x)$ and use the even sextic and odd part of the column to eliminate the remaining coefficient variables. A solution here must still satisfy the integral column conditions.
+
+[Algebraic reduction](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
+
 **B15 parked, 5 December 2026: the first line-and-conic test leaves the $72226$ profile open.**
 
 - The weighted degree needed to cover the hard corner is approximately $1.08049$ with inequalities for every tested line and conic, and $.93652$ without those inequalities. A Bézout certificate needs degree at most one and must check its own support. The numerical gap leaves that possibility open.

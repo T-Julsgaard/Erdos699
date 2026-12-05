@@ -6,4 +6,4 @@
 
 **Parked 5 December 2026.** B15 at the hard $72226$ corner. The [first line-and-conic test](../octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner) leaves the profile open.
 
-**Claimed 5 December 2026.** Q3 in the [research queue](../attack-plan.md#active-queue). Reduce the balanced sextic system for $i=3$. Claude retains B12 and B13.
+**Claimed 5 December 2026.** Q3 in the [research queue](../attack-plan.md#active-queue). The [balanced sextic system](../cubic-quotients.md#reduction-to-the-two-row-one-cubics) is reduced to two monic cubics and a scalar. Next test the centred symmetric branch. Claude retains B12 and B13.
