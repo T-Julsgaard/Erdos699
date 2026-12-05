@@ -209,7 +209,8 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("frontier", type=Path)
     parser.add_argument("--height-bits", type=int, default=6957362)
-    parser.add_argument("--jet-columns", type=Path, help="check the open corners using recorded B21 jet columns")
+    parser.add_argument("--jet-columns", type=Path, action="append", default=[],
+                        help="check the open corners using recorded jet columns, in the order given")
     parser.add_argument("--certified-pencils", type=Path, help="use only replayed B22 pencils and verified explicit factors")
     args = parser.parse_args()
 
@@ -247,8 +248,11 @@ def main():
     joined = sum(t <= args.height_bits for t in thresholds)
     print(f"Checked {len(witnesses)} positive gaps, including {explicit} with explicit columns only.")
     print(f"At 2^{args.height_bits}: {joined} height joins, maximum cutoff 2^{maximum}.")
-    if args.jet_columns:
-        check_recorded_jets(args.jet_columns, frontier["open_corners"], losses, args.height_bits)
+    open_corners = frontier["open_corners"]
+    for directory in args.jet_columns:
+        jet_cutoffs = check_recorded_jets(directory, open_corners, losses, args.height_bits)
+        open_corners = [entry for entry in open_corners
+                        if jet_cutoffs.get(tuple(entry["corner"]), args.height_bits + 1) > args.height_bits]
 
 
 if __name__ == "__main__":

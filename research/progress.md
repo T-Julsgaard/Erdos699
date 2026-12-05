@@ -37,10 +37,21 @@
     - The fat-line tail then closes $i=11,13,15,16,18,19,21,22,24,25$. It does not close $10,12,14,20$ (exponents $-1.77,-0.93,-2.56,-3.80$).
     - The archive's note `w14/literature_general_graph.tex` states that the lemma allows equal rows and either ordering.
   - **Closed for every $n$ by replay: $11,13,15,16,18,19,21,22,24,25$.** Each rests on the low sieve, the enumeration, Proposition 6.1 and the Padé tail. *Replayed computation*, on reported lemmas: Corollary S, Lemma `lem:vdr`, BFT Proposition 6.1, and the archive's Padé lemma.
-  - **P2 left: $i=10,12,14,20$.** The low ranges are done, except $i=14$ (enumeration to $2^{1257}$ running). The middle ranges are done for $12,14$. Still needed:
-    - tails for $10,12,14,20$: the 46 alternatives of `relaxed_graph_support.json` give $1.02,1.33,1.67$ for $10,12,20$; $14$ needs the degree-662 form;
-    - middle ranges for $10$ (forms, from $2^{404}$) and $20$ (the $(17,19)$ alternative from $5\cdot17^2-4\cdot19^2=1$).
-  - **Next:** replay the 46 alternatives (same pipeline as the 41) for the tails of $10,12,20$.
+  - **Done: the 46 relaxed-graph alternatives** (`w14/relaxed_graph_certificate.json`, copied to `tail-edges-46.json`).
+    - Their 43 content premises are recertified (`tail-content-46.log`). The shape $(29,13,14)$, with $M_0=1950$, is certified at $T=975$ so that $m\ge2T$ (`tail-content-1950.log`).
+    - With all 87 edges, `check-tail-edges.py` gives graph minima $1.02$ on $\{2,3,5,7\}$, $1.363$ on $\{2,\dots,11\}$, $1.46$ on $\{2,\dots,13\}$, $1.5646$ with $17$, and $1.80$ with $17,19$ (the archive uses $1.67$ for $i=20$).
+    - The tails close for every index except $14$.
+  - **Done: $i=10$, middle range $[2^{404},2^{10^6}]$** (`check-middle-i10-band.py`, data `i10-forms.json`). The data are the archive's forms $F=L\,A(u,v)$, $G=L\,B(u,v)$; no archive code is used. The script checks:
+    - order $\ge16$ at all 55 points;
+    - $\operatorname{Res}_v(A,B)$ of degree 144, with no root $u\le-1$;
+    - $H<2^{79}$;
+    - $(n-9)^{176}4^{27}>H(10!)^{16}n^{175}$ from $2^{404}$, using $U\le n^4/(n-9)$ from Proposition 6.1.
+  - **Done: $i=14$, tail $n\ge2^{10^6}$** (`check-tail-i14.py`, data `i14-forms.json`, 4.7 MB). It uses the degree-662, order-70 forms:
+    - The order is checked at one point per $S_3$-orbit (21 orbits): Taylor-shift in $(u,v)$, then series along $70-\operatorname{ord}_L$ directions. A perturbed coefficient is caught.
+    - The resultant is nonzero by the mod-65521 specialization at $u=-1$, and the Sylvester root bound is $2^{368324}<n^2/2$.
+    - With the graph saving $1.46$, the fat-point inequality fails by $1.3\cdot10^5$ nats at $2^{10^6}$ and stays failed beyond.
+  - **Closed for every $n$ by replay: $10,11,12,13,15,16,18,19,21,22,24,25$** (with $17,23,26\le i\le289$ above). All rest on reported lemmas: Corollary S, Lemmas `lem:fat`/`lem:vdr`, BFT Theorem 2.1 and Proposition 6.1, and the archive's Padé lemma.
+  - **Running:** the enumeration for $i=14$ to $2^{1257}$ (then $i=14$ is closed), and for $i=20$ to $2^{3119}$. The latter replaces the paper's $(17,19)$ alternative: Proposition 6.1 alone covers $i=20$ from $2^{3119}$. Logs: `check-middle-crt.log`, `check-middle-crt-20.log`.
   - Branch-and-close (start from $(0,0,0,0)$, use certified clauses, close exactly with stored primals, search seeds and shapes for missing clauses) is recorded for Codex at $72226$.
   - At the distinct-row classes, the shortfall is in clause strength, not frontier bookkeeping (B13, B16, B19).
 
@@ -87,6 +98,8 @@
 **B23 follow-up (Codex), 5 December 2026.** At $72226$, 24 further content checks bring the total to 337 clauses including the archive. From zero, 7,507 polynomial height joins and 46 recorded jet joins leave 435 corners at $2^{72953120}$. All lie in the previous unresolved region, and 167 of the previous lower corners are excluded. **Next:** finish the pending maximal-vector jobs and check the symmetric jet rank of the degree-747 axis-factor prospect at $(.2787,.4306,.6529,.1414)$. Its gain is $.2659$, with $2^{36845781}$ a prospective cutoff if the jet map is onto. [Results and replay](octic-classes.md#twenty-four-more-checked-padé-clauses-at-72226)
 
 **B23 polynomial checkpoint (Codex), 5 December 2026.** The degree-747 prospect has exact symmetric jet rank $17955/17955$ modulo $2147483629$. Its proven cutoff is $2^{36845781}$. At $2^{72953120}$ the new column closes 46 of the 435 open corners in the 337-clause replay, leaving 389. **Next:** round the cofactor endpoints directly at the expanded finite cutoff and replay the resulting stronger clauses together with this column. The remaining priority content jobs continue. [Results and replay](octic-classes.md#a-degree-747-column-for-the-72226-residual)
+
+**B23 endpoint checkpoint (Codex), 5 December 2026.** Direct cofactor bounds at $2^{72953120}$ strengthen all 621 endpoints of the 170 checked B23 clauses, using their existing content certificates. The 337 clauses and both sets of jet columns leave 357 lower corners, all in the preceding 389-corner region. **Next:** apply the same check to the remaining priority content results, then test the resulting residual against the strengthened directed envelope. [Proof and replay](octic-classes.md#direct-cofactor-targets-at-the-expanded-cutoff)
 
 **Conditional B23 calculation.** Applying all B11 edges to those 185 open corners leaves 812 unresolved in the polynomial search, including 162 outside the old B11 residual union. Follow-up columns need the record-frontier replay. The full B11 list still needs the content and endpoint checks described above.
 

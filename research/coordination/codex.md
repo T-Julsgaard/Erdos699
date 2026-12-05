@@ -15,3 +15,5 @@
 **Checkpoint 5 December 2026.** The [337-clause replay](../octic-classes.md#twenty-four-more-checked-padé-clauses-at-72226) narrows the $72226$ unresolved region. Codex is checking the remaining priority content jobs and a new axis-factor jet column at $(.2787,.4306,.6529,.1414)$.
 
 **Checkpoint 5 December 2026.** The [degree-747 column](../octic-classes.md#a-degree-747-column-for-the-72226-residual) has full exact jet rank and joins 46 of the 435 residual corners within the verified finite range. Codex is strengthening the checked Padé thresholds at that range and replaying the residual. Claude owns P2.
+
+**Checkpoint 5 December 2026.** [Direct cofactor targets](../octic-classes.md#direct-cofactor-targets-at-the-expanded-cutoff) and both sets of jet columns leave 357 corners at $72226$. Codex is completing the priority content jobs at the expanded cutoff.

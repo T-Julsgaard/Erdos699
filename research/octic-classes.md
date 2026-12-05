@@ -422,7 +422,15 @@ At $(.2787,.4306,.6529,.1414)$ take row orders $(212,166,163,186,149,124,106,93)
 
 Full row rank gives the interpolation input to the [jet nonvanishing argument](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner). Lifting in degree 267 and restoring the coordinate factors gives column degree 747. The exact weighted row gain after subtracting that degree is $2659/10000$, and the Cramer and Hadamard bounds in the [height checker](../verification/check-octic-72226-joins.py) give cutoff $2^{36845781}$. The cutoff fits inside the proven finite range $2^{72953120}$. This single column joins **46 of the 435** open corners in the 337-clause replay. Their largest sufficient cutoff is $2^{70231485}$, and **389** remain.
 
-**Replay.** Run `python verification/octic-b23/check-axis-jet.py verification/octic-b23/axis-jet-candidate.json COLUMN.json` with NumPy and python-flint. For the height test, apply the recorded B21 columns first and pass the remaining open corners to `check_recorded_jets` with `verification/octic-b23/columns`. The [checked column](../verification/octic-b23/columns/2787-4306-6529-1414.json) stores the rank and factor data.
+**Replay.** Run `python verification/octic-b23/check-axis-jet.py verification/octic-b23/axis-jet-candidate.json COLUMN.json` with NumPy and python-flint. For the height test, pass `--jet-columns verification/octic-b21/columns --jet-columns verification/octic-b23/columns` to the join checker to apply the two sets in order. The [checked column](../verification/octic-b23/columns/2787-4306-6529-1414.json) stores the rank and factor data.
+
+#### Direct cofactor targets at the expanded cutoff
+
+Fix a checked square-centre shape. For a prime $p$ with stripping coefficient $b_p$, put $K_p=b_p\log p/w_p$, where $w_p=2$ on the centre row and $w_p=1$ on an outer row. At a prime attaining the stripping minimum $m$, its actual row exponent satisfies $w_p v_p(n-r_p)<b_p(m+1)$. Thus $n-r_p\ge n/2$ gives $\log u_p>\log n-K_p(m+1)-\log 2$. With the certified large-$m$ inequality $n^2>\kappa e^{Zm}$ this gives the slope $1-2K_p/Z$ and a loss bounded by $\max(K_p(1-\log\kappa/Z),0)+\log 2$. For $m\le M_0$, the same argument gives the slope one and loss $K_p(M_0+1)+\log 2$.
+
+At the joined height $2^{72953120}$, round directly to the greatest checked multiple of $10^{-4}$ below both bounds. All 621 endpoint coordinates in the 170 B23 clauses increase, by one to six mesh units. The same 167 archive clauses and the new 170 give 7,928 minimal corners from zero, with 7,481 polynomial height joins. The B21 and degree-747 columns give 44 and 46 further joins, leaving **357** open lower corners. All are in the previous 389-corner region, and 380 of the previous lower corners lie outside the new region.
+
+**Replay.** Add `--retarget` to the 170-edge content and endpoint replay. The retargeting retains the same shapes, rates and certified starts. Use the zero-start branch replay and check both sets of jet columns as above.
 
 ### Exact one-coordinate targets at 72226
 
