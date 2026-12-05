@@ -8,7 +8,9 @@ n = r_p (mod A), n = r_q (mod B) with 0 <= r_p, r_q < i, B <= A <= n, and n <= 1
 The script enumerates all such (p, q, A, B, r_p - r_q) and all solutions n in [LOW, 2^TOP] of the CRT class that pass
 the size condition (checked in floating point with a slack of 10^-9 relative, so no true candidate is dropped).
 Every candidate is then tested exactly: it is excluded if Corollary S holds with the exact U_i(n), i.e.
-[2(n-1)]^i > i^i U_i(n)^4, or if there is a prime in (n-i, n] (python-flint's proven primality test). Survivors are
+[2(n-1)]^i > i^i U_i(n)^4; else if the exact-discriminant criterion eq. disccrit fails with the exact U_i(n), i.e.
+K_i U^{2i-2} prod_{r<i-1} (n-2r)^{2(i-r-1)} < 4^{binom(i,2)} prod_{r<i} (n-r)^{2i-r-2} (compared in arb balls, undecided
+counts as not excluded); else if there is a prime in (n-i, n] (python-flint's proven primality test). Survivors are
 printed and must be settled separately.
 Usage: python verification/p2/check-middle-crt.py I TOP [LOW]   (LOW defaults to 10^7)
 """
@@ -16,7 +18,9 @@ import math
 import sys
 import time
 
-from flint import fmpz
+from flint import arb, ctx, fmpz
+
+ctx.prec = 512
 
 i, TOP = int(sys.argv[1]), int(sys.argv[2])
 LOW = int(sys.argv[3]) if len(sys.argv) > 3 else 10 ** 7
@@ -44,6 +48,16 @@ def size_ok(n, lab):  # i log(2(n-1)) <= i log i + 2 s log(AB), with slack
 
 
 tuples = candidates = 0
+stage = [0, 0]  # candidates failing Corollary S; of those, not excluded by eq. disccrit
+LOGK = sum((v * arb(v).log() for v in range(1, i + 1)), arb(0))
+
+
+def disc_excludes(n, u):
+    left = LOGK + (2 * i - 2) * arb(u).log() + sum((2 * (i - r - 1) * arb(n - 2 * r).log() for r in range(i - 1)), arb(0))
+    right = math.comb(i, 2) * arb(4).log() + sum(((2 * i - r - 2) * arb(n - r).log() for r in range(i)), arb(0))
+    return bool(right > left)
+
+
 survivors = set()
 tested = set()
 # least log(AB) for which some n >= LOW passes the size condition
@@ -74,10 +88,16 @@ for p in PR:
                                     candidates += 1
                                     u = U(n)
                                     if not (2 * (n - 1)) ** i > i ** i * u ** 4:
-                                        if not any(fmpz(m).is_prime() for m in range(n - i + 1, n + 1)):
-                                            survivors.add(n)
+                                        stage[0] += 1
+                                        if not disc_excludes(n, u):
+                                            stage[1] += 1
+                                            if not any(fmpz(m).is_prime() for m in range(n - i + 1, n + 1)):
+                                                survivors.add(n)
                                 n += AB
                 B *= q
             A *= p
+    print(f"  pair ({p}, *) done: {tuples} solutions, {candidates} candidates, {stage} past Cor. S / disccrit, "
+          f"{time.time() - t0:.0f}s", flush=True)
 print(f"i={i}, n in [{LOW}, 2^{TOP}]: {tuples} CRT solutions, {candidates} distinct candidates tested, "
+      f"{stage[0]} fail Corollary S, {stage[1]} of them also pass disccrit and need the prime window, "
       f"survivors {sorted(survivors)[:20]} ({len(survivors)}), {time.time() - t0:.0f}s")
