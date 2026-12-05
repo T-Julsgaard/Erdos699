@@ -28,13 +28,12 @@ import hashlib
 import json
 import sys
 from fractions import Fraction as Q
-from math import comb, factorial, floor, prod
 from pathlib import Path
 
 import numpy as np
 from flint import arb, ctx
 
-PRIMES = (2, 3, 5, 7)
+from octic_squarecentre import PRIMES, content_premise, endpoint, factor
 CENTRE = {5, 7}
 DIGESTS = {
     "weighted89_eight_squarecenter_certified_frontier.json": None,
@@ -118,41 +117,7 @@ print(f"Frontier: the 948 record corners branched on the 1363 edges (in file ord
 ctx.prec = 384
 
 
-def A(x):
-    x = Q(x)
-    return arb(x.numerator) / x.denominator
-
-
-def beta_block(a, b, c, r):
-    return sum(Q(comb(c, j) * factorial(a) * factorial(b + j), factorial(a + b + j + 1))
-               * (1 - r) ** (c - j) * r ** j for j in range(c + 1))
-
-
-def factor(n):
-    out = {}
-    for p in PRIMES:
-        while n % p == 0:
-            out[p] = out.get(p, 0) + 1
-            n //= p
-    assert n == 1
-    return out
-
-
-def content_rate(c, d, e):
-    S = c + e
-    v = (e, c - d, d)
-    total = Q(0)
-    for t in range(1, 30 * S + 1):
-        fl = [x * t // S for x in v]
-        if sum(fl) != t - 2 or any(x * t % S == 0 for x in v):
-            continue
-        term = Q(S, t) - max(Q(x, f + 1) for x, f in zip(v, fl))
-        if term > 0:
-            total += term
-    return total
-
-
-height_log = 1_000_000 * A(2).log()
+height_log = 1_000_000 * arb(2).log()
 rate_cache = {}
 least = {"omega": None, "large": None, "small_m": None, "margin": None}
 
@@ -170,62 +135,29 @@ for edge in edges:
     c, d, e = edge["shape"]
     assert c > d > 0 and e > 0
     G = Q(edge["G"])
-    if (c, d, e) not in rate_cache:
-        rate_cache[(c, d, e)] = content_rate(c, d, e)
-    assert G == Q(floor(rate_cache[(c, d, e)] * 1000), 1000) * Q(49, 50)
+    shape = (c, d, e)
+    if shape not in rate_cache:
+        rate_cache[shape] = content_premise(*shape)
+    assert G == rate_cache[shape]
     M = edge["M0"]
     assert M >= 2000
-    S, h = c + e, c + e - d
-    x, y, z = e, c - d, d
-    eta = Q(P - R, P)
-    entropy = S * A(S).log() - sum(t * A(t).log() for t in (x, y, z))
-
-    def mode(a, b, ratio):
-        r = A(ratio)
-        K = a * (1 + r) + z + b * r
-        m = (K - (K * K - 4 * r * S * a).sqrt()) / (2 * r * S)
-        assert 0 < m < 1
-        return m ** a * (1 - m) ** z * (1 - r * m) ** b
-
-    qb = mode(y, x, 1 - eta)
-    eb = mode(x, y, eta)
-    leading = A(Q(S, x * y * z)).sqrt() * A(Q(1, 12 * S)).exp() / (2 * arb.pi())
-    KB_list, KE_list = [], []
-    for shift in (0, 1):
-        coefficient = A(y if shift == 0 else Q(x * z, S))
-        KB_list.append(coefficient * leading * A(beta_block(y + shift - 1, z - shift, x - shift, 1 - eta)) / qb / P ** shift)
-        KE_list.append(coefficient * leading * A(beta_block(x - shift, z - shift, y + shift - 1, eta)) / eb * A(P) ** (shift - 1))
-    for lst in (KB_list, KE_list):
-        assert lst[0] > lst[1] or lst[0] < lst[1]
-    KB = KB_list[0] if KB_list[0] > KB_list[1] else KB_list[1]
-    KE = KE_list[0] if KE_list[0] > KE_list[1] else KE_list[1]
-    omega = (h - e) * A(P).log() - entropy - qb.log() + A(G)
-    Z = c * A(R).log() + (h - y) * A(P).log() - entropy - eb.log() + A(G)
-    kappa = 1 / (4 * KE)
-    large = M * omega - (20000 * KB).log()
-    small_m = 2 * height_log - (M + 1) * Z
-    assert omega > 0 and Z > 0 and large > 0 and small_m > 0
-    track("omega", omega)
+    bounds = endpoint(P, R, shape, G)
+    large = M * bounds.omega - bounds.log_large_bound
+    small_m = 2 * height_log - (M + 1) * bounds.z
+    assert bounds.omega > 0 and bounds.z > 0 and large > 0 and small_m > 0
+    track("omega", bounds.omega)
     track("large", large)
     track("small_m", small_m)
     for p_text, stored_target in edge["targets"].items():
         p = int(p_text)
-        rate = (h if p in left else c) * (left | right)[p]
+        assert 0 < stored_target < 10000
+        ordinary = 2 * stored_target - 9998 if p in CENTRE else stored_target
         if p in CENTRE:
-            ordinary = 2 * stored_target - 9998
-            assert stored_target >= 1 and -10000 < ordinary < 10000
+            assert -10000 < ordinary < 10000
             assert (10000 + ordinary) // 2 - 1 == stored_target
             slack = Q(10000 + ordinary, 20000) - Q(stored_target, 10000)
             assert slack == Q(1, 10000) and 2 * slack * 1_010_000 > 1
-        else:
-            assert 0 < stored_target < 10000
-            ordinary = stored_target
-        slope = rate * A(p).log()
-        target = A(Q(ordinary, 10000))
-        tau = 1 - 2 * slope / Z
-        loss = slope * (1 - kappa.log() / Z)
-        margin = (tau - target) * height_log - (loss if loss > 0 else A(0)) - A(2).log()
-        small = (1 - target) * height_log - slope * (M + 1) - A(2).log()
+        margin, small = bounds.target_margins(p, ordinary, M, height_log)
         assert margin > 0 and small > 0, (edge, p)
         track("margin", margin)
 

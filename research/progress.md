@@ -1,5 +1,13 @@
 # Current research progress
 
+**B11 done, 5 December 2026: conditional refinement at index eight, class $72226\bmod88200$.**
+
+- An exact Pell enumeration gives eight seeds. Directed endpoint checks give 2,257 edges from three seeds, conditional on their content premises. The 212 maximal target vectors refine 211 of the archived 348 unresolved corners and give 4,728 minimal corners.
+- The retained column pool gives 3,552 exact rational positive gaps. The remaining 1,176 corners include 137 unchanged original corners. At $(.4503,.4003,.6233,.0196)$, the best tested edge falls short by $.0028$ at two and $.0034$ at three.
+- **Next action:** B14. Measure the minimum one-coordinate raises needed for a positive polynomial gap at this residual corner, then screen coefficient seeds against those targets. Claude is working on B12 and B13 in parallel.
+
+[Octic note and replay](octic-classes.md#conditional-refinement-at-72226) · [Residual frontier](../verification/octic-72226/remaining-corners.json)
+
 **B9 done, 5 December 2026: the 67376 frontier is derived, and all its Padé edges pass the endpoint checks.**
 
 - Replayed: the record's 948 corners for rows $(0,2,1,1)$, branched on the 1,363 edges of `i8_edges_67376_all98.json`, give exactly the 19,335 stored corners; 933 edges change the frontier. Every edge passes, at 384 bits, the inequalities that the $20826$ `--pade` check verifies.
@@ -23,8 +31,6 @@
 [Quotient and remainder](cubic-quotients.md#quotient-and-remainder-of-the-column)
 
 **B10, 5 December:** Proposition 8 and (32) follow from the labels on rows one and two, so the relaxed family (29) satisfies them; no range of columns is excluded without new row-zero input. [Cubic note](cubic-quotients.md#quotient-and-remainder-of-the-column)
-
-**Next action:** B11. Generate square-centre edges for class $72226$ from every Størmer seed splitting $\{3,5\}\mid\{2,7\}$, and measure their margins at the 348 bad corners of Chhoda's `i8_screen_new2110`. [Research queue](attack-plan.md#active-queue)
 
 **B8 done, 5 December 2026: every corner of the stored 67376 frontier has an exact certificate.**
 

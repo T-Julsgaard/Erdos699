@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B11. Class 72226 with the 67376 pipeline.** Added on 5 December 2026, at the queue review after B9. Budget: two sessions.
+**B14. Find the missing exponent raises at 72226.** Added on 5 December 2026 after B11. Budget: two sessions.
 
-- **Why.** Only two of the 127 open classes at index eight have the centred pattern for $(n-1)^2-n(n-2)=1$: $67376$, now closed up to reported inputs, and $72226$, with rows $(2,1,1,0)$. That is, $3,5$ are on $n-1$, $7$ is on $n$ and $2$ is on $n-2$. Everything from B5, B8 and B9 transfers: the record frontier (902 corners), the screen's column pool, the LP certificates, the edge checker. Chhoda's run `i8_screen_new2110` used 470 edges and left 348 bad corners, with $e_2\approx.27$–$.28$ and $e_7\approx.14$–$.17$. Those values sit above the pair alternatives that closed $67376$, so new edges are needed. The Størmer seeds splitting $\{3,5\}\mid\{2,7\}$ are $3/2,4/3,5/4,9/8,15/14,16/15,28/27,225/224$, and further ones may follow from Lehmer's table.
-- **First calculation.** Generate edges for every such seed over shapes $c\le120$ and $e\le5c$, with the producer arithmetic that `check-octic-67376-edges.py` verifies. For each of the 348 corners record the best margin $\min_p(a_p-x_p)$, as `i8_r9_producer_g98neg.py` does. Then branch the 902 record corners on the new edges and run the LP screen with the stored column pool.
-- **Done when.** Every corner of the resulting frontier has an exact certificate, or the corners that remain are identified with the margin they lack.
-- **Stop when.** One session of edge generation leaves a positive deficit at every bad corner. Record the deficits.
+- **Why.** The eight consecutive smooth seeds leave 1,176 refined corners. At the hardest unchanged corner, $(.4503,.4003,.6233,.0196)$, the best checked edge misses the thresholds at both two and three. The required polynomial gap after branching may need larger raises still. [B11 replay and residual frontier](octic-classes.md#conditional-refinement-at-72226)
+- **First calculation.** For that corner, increase one prime coordinate at a time and measure the first positive rational gap with the retained column pool. Test the centred coefficient-seed construction $aP-bQ=D_0$ against those targets, with the finite-height terms restored for each candidate.
+- **Done when.** A verified endpoint alternative splits the corner into branches with positive rational gaps, or there is a specific missing row-capacity inequality and a quantitative target for it.
+- **Stop when.** The first coefficient-seed screen gives no usable branch and there is no analytic target beyond the numerical deficit. Record the limiting coordinates and test a different queue item.
 
 ### Next
 
@@ -96,6 +96,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **B6**, 5 December, in one session, through its first checkpoint. Proposition 5: $H^3H_1^2H_2$ with its smooth power gives $6\tau<3-6\mu-5\nu$ at the origin and $5\sigma<3-6\mu-5\nu$ at row one, in both classes. Lines, conics and cubics give nothing more. Exact Bézout certificates show that no polynomial excludes column orders up to $1/20$, $3/50$, $1/40$ and $7/200$ at the sample profiles. Between these and Proposition 5 the branch is open. [Quintic note](quintic-columns.md#column-orders-and-contact-along-the-smooth-rows) · [Replay](../verification/check-quintic-contact.py)
 - **Q2**, 5 December. $R$ gives nothing new at index three. It is another equality case of the monomial barrier (21), and its bound is weaker than (19). [Cubic note](cubic-quotients.md#the-unshifted-monomial-threshold-at-every-degree)
 
+- **B11**, 5 December. Continued the $67376$ pipeline on $72226$. The exact Pell enumeration confirms eight seeds. Directed endpoint checks give 2,257 alternatives conditional on content. Their 212 maximal vectors refine 348 open corners to 4,728; 3,552 have exact rational positive gaps, leaving 1,176, including 137 unchanged original corners. The largest direct target deficit among unchanged original corners is $.0034$. [Result and replay](octic-classes.md#conditional-refinement-at-72226)
+
 ## Changing the queue
 
 The queue should follow the evidence without churning. Any session may change it within these rules.
@@ -110,6 +112,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B11 done.** The residual frontier identifies the missing targets at $72226$. B14 is **Now** to resolve one worst original corner and test coefficient seeds there. Claude owns B12 and B13. [Result](octic-classes.md#conditional-refinement-at-72226) · [Coordination](coordination/README.md)
 - **2 December 2026, full review.** The first-pass order $4\to6\to5\to8\to3$ is complete, and each index has a first deliverable. The new ranking puts A1 at index three **Now**. That is where the latest results are, a new uniform lead appeared during the review, and three is the only case without finiteness. A2 transfers the cubic machinery to four, and V1 checks the claimed closures that the frontier relies on. The four next steps in the previous handoff became A1, Q1, B1 and B2. Added the status table, the stop rules and the rules for changing the queue.
 - **2 December 2026, A1 stopped.** The lead for (24) satisfies $N=2H^2H_1/(G^2Q_1^3M^2)$ exactly, so it is the product of (1) and weaker than (9). The stop rule fired in the first session. A1 parked as P4, A2 promoted to **Now**, and B1 promoted to **Next** as the remaining cubic route. The identity $Tw_1=\lambda B+Gr_0$ also shows that the two threshold families split by the parity of $j$. [Cubic note](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1)
 
