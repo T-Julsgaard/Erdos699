@@ -33,3 +33,5 @@
 **Done 5 December 2026.** B27. [Six exact weight certificates](../octic-classes.md#positive-line-obstructions-in-every-degree-at-six-profiles) rule out every degree of the positive-line-factor and surjective jet construction. Codex owns B28, testing positive conic factors against these weights. Claude owns P2.
 
 **Done 5 December 2026.** B28. [All 5,896 archived conic supports](../octic-classes.md#the-archived-conic-factors-satisfy-the-same-six-bounds) satisfy the six weight bounds. Codex owns B29, an exact enumeration of all nonsingular conic supports through six or more grid points. Claude owns P2.
+
+**Done 6 December 2026.** B29. The [exhaustive line and conic check](../octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles) extends the six weight obstructions to all line and conic factors. Codex owns B30, testing cubic factors by their possible point multiplicities. Claude owns P2.

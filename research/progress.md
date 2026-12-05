@@ -115,6 +115,8 @@
 
 **B28 done (Codex), 5 December 2026.** Exactly reconstructed all 5,896 archived conics, of which 3,953 pass the positivity test. All six weight witnesses satisfy the degree-two bound for every archived support and for any support of size at most five. **Next (B29):** enumerate the five-point systems exactly and compare all recovered nonsingular conics through at least six grid points with the archive. [Result and replay](octic-classes.md#the-archived-conic-factors-satisfy-the-same-six-bounds)
 
+**B29 done (Codex), 6 December 2026.** Exact evaluation of all 376,992 five-point sets recovers the 5,896 six-or-more-point nonsingular conic supports with no difference from the archive. All 294 line supports satisfy the six weight bounds. The all-degree obstruction now allows every line and conic factor in the symmetric jet construction. **Next (B30):** test cubic factors using the line and conic intersection bounds and the fact that an irreducible cubic has at most one double point. [Proof and replay](octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles)
+
 **Conditional B23 calculation.** Applying all B11 edges to those 185 open corners leaves 812 unresolved in the polynomial search, including 162 outside the old B11 residual union. Follow-up columns need the record-frontier replay. The full B11 list still needs the content and endpoint checks described above.
 
 **B21 height joins at the B23 frontier.** A row-wise integer Hadamard bound and the jet lifts give three further exclusions within the checked 62-edge range, using the B21 recorded ranks. The bound by total jet order gives 15 within the conditional 812-corner frontier. [Proof and replay](octic-classes.md#integer-height-bounds-for-the-recorded-symmetric-jets)

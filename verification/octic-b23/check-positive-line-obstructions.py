@@ -1,4 +1,4 @@
-"""Verify point weights ruling out positive-line and symmetric-jet columns."""
+"""Verify point weights ruling out line factors with symmetric jets."""
 
 import json
 from itertools import combinations
@@ -6,14 +6,13 @@ from pathlib import Path
 from runpy import run_path
 
 
-def positive_line_supports(points):
+def line_supports(points):
     supports = set()
     for (x, y), (u, v) in combinations(points, 2):
         a, b = v - y, x - u
-        if a * b >= 0:
-            constant = a * x + b * y
-            support = tuple(i for i, (s, t) in enumerate(points) if a * s + b * t == constant)
-            supports.add(support)
+        constant = a * x + b * y
+        support = tuple(i for i, (s, t) in enumerate(points) if a * s + b * t == constant)
+        supports.add(support)
     return supports
 
 
@@ -52,7 +51,7 @@ def main():
     scale = data["scale"]
     points = joins["POINTS"]
     indices = {point: i for i, point in enumerate(points)}
-    supports = positive_line_supports(points)
+    supports = line_supports(points)
     for certificate in data["certificates"]:
         corner, weights = certificate["corner"], certificate["weights"]
         assert len(weights) == len(points) and all(0 <= weight <= scale for weight in weights)

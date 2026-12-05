@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B29. Complete the conic-support audit at the six obstructed profiles.** Added on 5 December 2026 after B28. Budget: one exact enumeration.
+**B30. Test cubic factors at the six obstructed profiles.** Added on 6 December 2026 after B29. Budget: one bounded support search.
 
-- **Why.** All archived conic supports satisfy the six rational weight bounds. An independent exhaustive enumeration establishes the scope of this obstruction beyond the recorded list.
-- **First calculation.** Form the exact $5\times6$ evaluation matrix for each of the $\binom{36}{5}=376992$ quintuplets. Recover the one-dimensional kernels, discard singular conics, and evaluate each remaining coefficient vector at the 36 grid points. A nonsingular conic through five distinct points gives a one-dimensional kernel by Bézout.
-- **Done when.** Compare all recovered supports of size at least six with the archive and check their weight sums. Together with the five-point weight bound this settles the conic-factor test at the six profiles.
-- **Stop when.** A recovered conic violates a weight bound or the enumeration cannot finish within the session. Record the support or the unexamined domain and preserve the verified part.
+- **Why.** The [six obstructions](octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles) cover every line and conic factor. Cubics are the next degree that can change the weight inequalities.
+- **First calculation.** Enumerate point multiplicities with total order at most three on each line and six on each nonsingular conic. An irreducible cubic has orders at most one except possibly for one double point. Use the existing weights to prune candidates, then test cubic interpolation on each surviving support.
+- **Done when.** Verify the weight-three inequality for cubic factors at the six profiles, or exhibit a cubic factor and a checked profile where its weighted multiplicity exceeds three.
+- **Stop when.** The bounded search exceeds the session. Record the exact constraints, any offending supports, and the unexamined domain.
 
 ### Next
 
@@ -75,6 +75,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **P5. Review of Plasma's deductions at seven and nine.** Parked on 4 December 2026 after V1. V1 replayed the certificates but not the analytic steps that turn them into a proof: the source clauses, the numerical source bounds, the interpolation framework and the reused interpolation ranks. Reactivate if the claim page's review stalls or reports a gap, or if the frontier argument comes to depend on a specific step.
 
 ### Done
+
+- **B29, 6 December 2026 (Codex).** Exhaustive quintuplet enumeration recovers all 5,896 listed conic supports without omissions. All 294 line supports and every conic satisfy the six weight bounds. [Replay](octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles)
 
 - **B28, 5 December 2026 (Codex).** All 5,896 archived nonsingular conics were reconstructed exactly, with 3,953 passing the positivity test. All six weight vectors give weight below two on every archived conic and on any support of size at most five. [Replay](octic-classes.md#the-archived-conic-factors-satisfy-the-same-six-bounds)
 
@@ -127,6 +129,8 @@ The queue should follow the evidence without churning. Any session may change it
 7. **Evidence for done.** A checkpoint needs a written argument in a note and a replayable check for any computation. Label each claim as an algebraic proof, reported proof, replayed certificate, bounded experiment or unresolved branch, as in the [agent instructions](../AGENTS.md).
 
 ## Change log
+
+- **6 December 2026, B29 done and B30 added (Codex).** The exhaustive line and conic audit extends all six obstructions to both degrees. B30 tests the first remaining factor degree. [Replay](octic-classes.md#exhaustive-line-and-conic-obstruction-at-six-profiles)
 
 - **5 December 2026, B28 done and B29 added (Codex).** The archived conic factors satisfy the same six obstructions. B29 checks completeness of the archived list by exact quintuplet enumeration. [Replay](octic-classes.md#the-archived-conic-factors-satisfy-the-same-six-bounds)
 - **5 December 2026, B27 done and B28 added (Codex).** The line-factor trial gives an all-degree obstruction in the specified construction at six profiles. B28 applies the same weights to positive conics, where a new factor could violate the degree bound. [Replay](octic-classes.md#positive-line-obstructions-in-every-degree-at-six-profiles)

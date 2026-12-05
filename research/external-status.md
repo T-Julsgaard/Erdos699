@@ -23,6 +23,10 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 
 ## Sweep log
 
+### 5 December 2026, 23:03 UTC recheck
+
+- Left to Solve still shows the open main reduction and the separate strict variant. The latest visible main activity is the same handback. Erdős Problem a Day still lists the Menauges partial result, the community YAML records nine posts, the rendered Plasma chapter remains dated 19 October, and the indexed Chhoda record remains v1. The direct agent brief, forum, folder history and Zenodo record could not be refreshed. General and GitHub searches found no result that changes a working case. [Main entry][LTS] · [Strict entry][LTSStrict] · [Problem a Day][EPAD] · [Community YAML](https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml) · [Plasma chapter](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699) · [Chhoda's indexed record](https://aixiv.online/abs/2610.01301)
+
 ### 5 December 2026, 19:09 UTC recheck
 
 - The accessible Left to Solve pages show the same open main reduction and the separate strict variant. Erdős Problem a Day still lists Menauges's partial result. The public YAML still records 699 as falsifiable with nine forum posts, Plasma's rendered chapter remains dated 19 October, and the indexed Chhoda record remains v1. The direct agent brief, forum, folder history and Zenodo record could not be refreshed. General and GitHub search surfaced no new result changing a working case. [Main entry][LTS] · [Strict entry][LTSStrict] · [Problem a Day][EPAD] · [Community YAML](https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml) · [Plasma chapter](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699) · [Chhoda's indexed record](https://aixiv.online/abs/2610.01301)

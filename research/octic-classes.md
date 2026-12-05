@@ -502,6 +502,14 @@ Each of the six point weight vectors charges at most $1.660239$ to any archived 
 
 **Replay.** Run `python verification/octic-b23/check-positive-conics.py` with python-flint. It reconstructs the integer coefficients, confirms nonsingularity and the full support, then checks the positivity and weight bounds. An exhaustive support check independent of the recorded conic list is the next calculation.
 
+#### Exhaustive line and conic obstruction at six profiles
+
+Enumerating the 376,992 five-point subsets of the triangular grid gives 154,723 distinct nonsingular conics through at least five grid points. The 5,896 supports of size at least six match the existing list exactly. A nonsingular conic through five distinct grid points spans the kernel of their evaluation matrix. A second independent quadratic through those points would share a component with the conic by Bézout, and hence be proportional. This proves completeness of the enumeration, including conics originally defined over an extension field.
+
+All 294 line supports through at least two points satisfy the weight-one bound for each of the six vectors. The nonsingular conic supports satisfy the weight-two bound, using the five heaviest points for supports of size at most five. A singular conic factors into lines over an algebraic closure, and the same bound follows by adding the line bounds with multiplicity. Therefore the all-degree obstruction applies to arbitrary line and conic factors combined with a surjective symmetric residual jet map at these six profiles. Each profile still requires an exclusion.
+
+**Replay.** Run `python verification/octic-b23/check-positive-conics.py --exhaustive` with NumPy and python-flint, then `python verification/octic-b23/check-positive-line-obstructions.py`.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
