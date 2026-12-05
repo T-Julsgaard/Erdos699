@@ -23,6 +23,11 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 
 ## Sweep log
 
+### 5 December 2026, 12:56 UTC recheck
+
+- Left to Solve's main entry still lists the simultaneous-carry step, the cubic step and the $i\ge4$ step as open. Its R2.H1 is now marked Lean-checked on 5 December, credited to drdedge. It covers $i=1,2$, already known by divisor transfer. The strict entry's cached parent still shows H2 open, whereas the earlier live brief recorded its proof. The live briefs and direct strict H2 page could not be refreshed during this check. [Main entry][LTS] · [R2.H1 result](https://lefttosolve.com/p/Erdos699.erdos_699.R2.H1) · [Strict entry][LTSStrict]
+- Erdős Problem a Day still lists only Menauges's partial submission. The community YAML lists the original as falsifiable and records nine forum posts, matching the latest available forum snapshot. The direct forum refresh was unavailable. Plasma's rendered 699 chapter is still dated 19 October and has the same pending claim. Chhoda remains v1 in the indexed record. The GitHub folder-history and Zenodo latest-version endpoints could not be refreshed directly. General and GitHub searches found no later claim affecting any working index. [Problem a Day][EPAD] · [Community YAML](https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml) · [Forum snapshot](https://www.erdosproblems.com/forum/thread/699?embed=1) · [Plasma chapter](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699) · [Chhoda's indexed record](https://aixiv.online/abs/2610.01301) · [aiXiv result list](https://aixiv.online/problems/erdos-699)
+
 ### 5 December 2026, 03:00 UTC brief recheck
 
 - Left to Solve's live briefs retain the original problem's open carry step and the strict variant's proved H2. The latest handback is still from 4 December. The Problem a Day listing, forum, community database, Plasma chapter and Chhoda's Zenodo version show no change. General searches found no newer result affecting a working case, and the balanced sextic calculation remains local. [Main brief][LTSNotes] · [Strict entry][LTSStrict] · [Problem a Day][EPAD] · [Forum][Forum] · [Database][DBTable] · [Plasma history][PlasmaHistory] · [Chhoda][Chhoda]

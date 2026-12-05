@@ -8,4 +8,6 @@
 
 **Split 5 December 2026.** Q3 excluded centred reflection as well as constant and linear $V-U$. The [proofs](../cubic-quotients.md#excluding-the-centred-symmetric-sextic) leave the unequal-quadratic-coefficient system.
 
-**Claimed 5 December 2026.** Q4 in the [research queue](../attack-plan.md#active-queue). Eliminate the normalized unequal-quadratic-coefficient system at index three. Claude retains B12 and B13.
+**Completed 5 December 2026.** Q4. [Proposition 10](../cubic-quotients.md#excluding-every-rational-balanced-sextic) rules out the entire rational balanced sextic.
+
+**Claimed 5 December 2026.** B23 in the [research queue](../attack-plan.md#active-queue). Certify the content premises for the directed B11 edges at $72226\bmod88200$ and replay their endpoints at any raised starts. First match the B11 shapes and rates to Claude's existing B12 certificates. Claude retains B22 at $67376$ and the CRT extension at $72226$.

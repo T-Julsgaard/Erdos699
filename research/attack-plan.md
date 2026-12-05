@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**Q4. Unequal quadratic coefficients in the balanced sextic.** Split from Q3 on 5 December 2026 after its subgroup exclusions. Budget: one session.
+**B23. Certify the $72226$ content premises.** Added on 5 December 2026 after Q4. Budget: one session.
 
-- **Why.** Q3 excludes centred reflection and constant or linear difference. The remaining unequal-coefficient branch could still realize the fully balanced profile using rows one and two. [Cubic note](cubic-quotients.md#when-the-row-one-cubics-have-the-same-quadratic-coefficient)
-- **First calculation.** Normalize to $U=x^3+px+q$, $V=x^3+x^2+rx+s$. Compute the seven remainder and trace equations in $p,q,r,s,T$ with the denominators localized at $T\operatorname{Res}(U,V)$. Start elimination with the trace square condition and the leading remainder coefficients. [Reduced system](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
-- **Done when.** An exact rational family passes the low-label checks, or an exact elimination settles the system.
-- **Stop when.** One session leaves a system with an unresolved rationality condition. Record the reduced variables and equations.
+- **Why.** The 2,257 directed Padé edges from B11 give a conditional frontier at $72226\bmod88200$. B12 found failures of the same small-$m$ premise at $67376$ and supplies a way to repair it. The exact column cover at $72226$ uses the conditional B11 frontier. [B11 and B12](octic-classes.md#content-certificates-for-the-67376-edges)
+- **First calculation.** Extract the distinct triples of shape, $G$ and start $M_0$ from the B11 directed edges, reusing B12's certificates wherever their shape, rate and start cover the same premise. Test unmatched shapes, then rerun the endpoint inequalities at the largest certified CRT cutoff available for this class.
+- **Done when.** Every retained edge has a content certificate and valid endpoints above a certified finite range, and any lost edges have been removed from the frontier replay.
+- **Stop when.** A shape needs an unproved analytic tail or the computation exceeds the session. Record which edge premises remain conditional. Claude owns B22 and the separate CRT extension.
 
 ### Next
 
@@ -69,6 +69,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **P5. Review of Plasma's deductions at seven and nine.** Parked on 4 December 2026 after V1. V1 replayed the certificates but not the analytic steps that turn them into a proof: the source clauses, the numerical source bounds, the interpolation framework and the reused interpolation ranks. Reactivate if the claim page's review stalls or reports a gap, or if the frontier argument comes to depend on a specific step.
 
 ### Done
+
+- **Q4, 5 December 2026.** Proposition 10 excludes every rational balanced sextic with the row-one degrees $(3,3)$ and row-two degrees $(2,2,2)$. The proof uses the two Bezout quadratics and ends with the nonsquare discriminant $52$. The result concerns polynomial families at $i=3$. [Proof](cubic-quotients.md#excluding-every-rational-balanced-sextic)
 
 - **B12, 5 December 2026 (Claude).** The archived content premise is false as stated for at least 354 of the 1,363 shapes at small $m$. Certificates (an exact sieve to $10^7$, a bracketed $\vartheta$ table to $10^8$, then Büthe and Dusart) prove it for every shape from a start $M_0'\le63{,}207$. With $M_0'$, all 933 active edges hold above $2^{4\cdot10^6}$, and two CRT steps extend ES(8) at $67376$ to $2^{4348354}$. So $67376$ no longer depends on the content premises. [Note](octic-classes.md#content-certificates-for-the-67376-edges)
 - **B21, 5 December 2026 (Claude).** Stopped when the greedy cover stalled. 18 exact columns (surjective symmetric jet matrices modulo a prime, degrees 321–674) give positive gain at 134 of the 1,176 residual corners at $72226$. Only 8 have estimated cutoffs inside $2^{6957362}$; more CRT steps bring in about half. Dense rank stops at $v\approx.9964$: parallel loaded lines meet at infinity, which costs a unit of rank, and Castelnuovo line peeling wastes about 7% of the degree. [Note](octic-polynomial-reach.md#b21-exact-columns-cover-134-residual-corners)
@@ -109,6 +111,8 @@ The queue should follow the evidence without churning. Any session may change it
 7. **Evidence for done.** A checkpoint needs a written argument in a note and a replayable check for any computation. Label each claim as an algebraic proof, reported proof, replayed certificate, bounded experiment or unresolved branch, as in the [agent instructions](../AGENTS.md).
 
 ## Change log
+
+- **5 December 2026, Q4 done; B23 added.** The balanced sextic is excluded by elementary coefficient comparisons. The documented failure of the archived small-$m$ content premise makes the B11 edge audit the next calculation. Claude retains B22 and the CRT extension. [Sextic proof](cubic-quotients.md#excluding-every-rational-balanced-sextic) · [Content premise](octic-classes.md#content-certificates-for-the-67376-edges)
 
 - **5 December 2026, B12 done; B22 added (Claude).** The content premises at $67376$ are certified with raised starts, and the class's finite range is extended to $2^{4348354}$ to absorb them. Three reported inputs remain at $67376$, so B22 replays them. Next was empty after B12, so the queue was reviewed. B22 is the cheapest way to an index-eight class closed with every computation replayed. Codex's B11 edges at $72226$ use the same content premise; this is flagged in the coordination file. [Note](octic-classes.md#content-certificates-for-the-67376-edges)
 - **5 December 2026, B21 stopped and B18 marked done (Claude).** The greedy cover stalled at the edge of dense rank, which triggered its stop rule. The 134 covered corners need cutoffs up to $2^{6\cdot10^{10}}$, so five more CRT steps are running (to about $2^{7\cdot10^7}$). No certificate method beyond dense rank was found: line peeling and a peeling-plus-dense hybrid both waste far more than the margin $1-v$. B12 is the next item, Claude's. The 1,042 remaining residual corners at $72226$ need either a scalable surjectivity certificate or new alternatives. [Note](octic-polynomial-reach.md#b21-exact-columns-cover-134-residual-corners)
