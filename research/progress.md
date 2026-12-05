@@ -1,8 +1,15 @@
 # Current research progress
 
-**B2 session one, 5 December:** at index three, put $e=bd=H_1/(Q_1B^2)$ and $r=H/(Q_1A)$. Identity (30) puts every column with a fixed pair $(e,r)$ on a genus-one quartic $W^2=\lambda P(B)$, so each pair leaves effectively finitely many columns, at every $h$ and $u$ (Proposition 6). The degenerate pairs leave only $B=1$. A search over $e,r\le60$ and $B\le2\cdot10^5$ finds no dyadic row. Bounded $e$ alone is not finite at the level of (30), because of a Pell sequence with $B$ even. [Bounded pairs](cubic-quotients.md#bounded-bd-and-bounded-hq_1a) · [Replay](../verification/check-cubic-bounded-bd.mjs)
+**B2 stopped, 5 December 2026: the cubic sector of bounded $bd$ is parked as P6.**
 
-**Next action:** B2 session two. For bounded $e$ and growing $r$, use the conic $Z^2=e^2B^2+\lambda^2Y^2+\lambda e$ with $n-2=2B(Z+eB)/\lambda$, and impose $n=2^hu$, $3u^3<2^h$ and $B$ odd. [Research queue](attack-plan.md#active-queue)
+- Proposition 6, proved: for each fixed pair $(e,r)=(bd,H/(Q_1A))$, the columns lie on a genus-one quartic, so there are effectively finitely many at every $h$ and $u$.
+- Identity (31), proved: with $\alpha=\lambda(j-1)/B-eB$ and $\delta=\lambda(k-1)/B-eB$, $\alpha\delta=e(eB^2+\lambda)$ and $\lambda\alpha/(2e)<r\le2\lambda\alpha/e$ for the smaller factor. So bounded $r$ means bounded $\alpha$, which Proposition 6 covers.
+- Unresolved branch: bounded $e$ with an intermediate divisor $\alpha\to\infty$, that is, the surface $B(eB+\alpha)^2+\lambda(eB+2\alpha)=\lambda\alpha2^hu$. It is neither a curve nor a Thue–Mahler equation. A heuristic count gives $N^{-1/4+o(1)}$ expected columns near $N$.
+- Bounded experiments: no dyadic row in the point search of (30) with $e,r\le60$ and $B\le2\cdot10^5$, and no candidate on 7,031 dyadic rows with $h\le52$, $u\le499$ and $e\le10^5$.
+
+[Bounded pairs](cubic-quotients.md#bounded-bd-and-bounded-hq_1a) · [Replay](../verification/check-cubic-bounded-bd.mjs) · [Dyadic search](../verification/check-cubic-bounded-bd-dyadic.py)
+
+**Next action:** B3 at index three. Apply the reciprocity test (26) with the allocation product $m$ as a parameter, and find which residue conditions on $m$ and the exponent gap it excludes without fixing $m$. [Research queue](attack-plan.md#active-queue)
 
 **B6, 5 December: at index five, contact along the smooth rows gives only the smooth power already in $H^3H_1^2H_2$.**
 
@@ -43,6 +50,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The [octic frontier replay](../verification/check-eight-frontier.py) checks 948 archived scalar witnesses, the $7/6$ endpoint, and the rank of the selected-overlap jet matrix. The [octic column checker](../verification/check-octic-columns.mjs) checks the explicit carry bounds and 4,739,532 exponent pairs through $h=10^{1000}$. No candidate satisfies the four-cofactor box there. [Replay instructions](octic-classes.md#reproduction-and-bounded-exact-rows)
 - The [cubic checker](../verification/check-cubic-quotients.mjs) also proves the threshold identities (27) and (28) by grid evaluation.
 - The [two-adic quartic checker](../verification/check-quartic-two-adic.mjs) checks the identities for $Q$, the divisibility $2^{6t+2}g_o^3Q_1^3Q_2^2E\mid HQ$ on 2,000 constructed class-48 columns, and the barrier certificate in exact arithmetic. [Proposition and barrier](quartic-two-adic.md) [Identities](cubic-quotients.md#the-first-order-expansion-of-24-repeats-the-product-of-1)
+- The [bounded-bd dyadic search](../verification/check-cubic-bounded-bd-dyadic.py) tests 7,031 dyadic rows for columns with $bd\le10^5$ and finds none. [Divisor form](cubic-quotients.md#bounded-bd-and-bounded-hq_1a)
 - The [bounded-pair checker](../verification/check-cubic-bounded-bd.mjs) verifies (30), its discriminant and the degenerate cases, and replays the point search for $e,r\le40$. [Bounded pairs](cubic-quotients.md#bounded-bd-and-bounded-hq_1a)
 - The [quintic contact checker](../verification/check-quintic-contact.py) verifies the four barrier certificates exactly, recomputing every multiplicity, contact order and irreducible factor. [Contact](quintic-columns.md#column-orders-and-contact-along-the-smooth-rows)
 - The [middle-family checker](../verification/check-cubic-middle-family.mjs) proves the factorizations and Bézout identity of the cubic family (29), tests every low label on 11,111 members directly, and finds no dyadic member through $h\le4000$. [Family](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)

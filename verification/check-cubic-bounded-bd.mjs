@@ -3,6 +3,8 @@
 // For a cubic column put e = H_1/(Q_1 B^2) = bd, r = H/(Q_1 A), Y = D/(2B). Then
 //   (30)  lam (e B^2 + lam)^2 - e r (2 e B^3 + 2 lam B + r) = lam r^2 Y^2,   n - 2 = 2B(eB^2 + lam)/r,
 // and Z = lam(eB^2 + lam)/r - eB satisfies Z^2 = e^2 B^2 + lam^2 Y^2 + lam e.
+// With alpha = lam (j-1)/B - eB and delta = lam (k-1)/B - eB (session two):
+//   alpha delta = e(eB^2 + lam),  alpha + delta + 2eB = 2 lam A,  r = 2 lam alpha delta / (e(alpha + delta + 2eB)).
 //
 // Sections:
 //   1. the identities, exactly, as rational functions of (n, j, B, lam) at 4,000 grid points
@@ -35,9 +37,12 @@ for (const lam of [1, 2, 3, 5]) for (let n = 7; n < 27; n++) for (let j = 2; j <
   assert(q(2).mul(b).mul(S).div(r).eq(N.sub(q(2))), 'n-2');
   const Z = L.mul(S).div(r).sub(e.mul(b));
   assert(Z.mul(Z).eq(e.mul(e).mul(b).mul(b).add(L.mul(L).mul(Y).mul(Y)).add(L.mul(e))), 'conic');
+  const al = L.mul(J.sub(q(1))).div(b).sub(e.mul(b)), de = L.mul(K.sub(q(1))).div(b).sub(e.mul(b)), s2 = al.add(de).add(q(2).mul(e).mul(b));
+  assert(al.mul(de).eq(e.mul(S)), 'alpha delta'); assert(s2.eq(q(2).mul(L).mul(A)), 'alpha + delta');
+  if (e.p !== 0n && s2.p !== 0n) assert(r.eq(q(2).mul(L).mul(al).mul(de).div(e.mul(s2))), 'r from alpha, delta');
   cnt++;
 }
-console.log(`1. (30), n - 2 = 2B(eB^2+lam)/r and the conic hold at ${cnt} rational points`);
+console.log(`1. (30), n - 2 = 2B(eB^2+lam)/r, the conic and the (alpha, delta) identities hold at ${cnt} rational points`);
 
 // ---------- 2. discriminant ----------
 // discriminant of a quartic a4 x^4 + a3 x^3 + a2 x^2 + a1 x + a0 (standard formula)

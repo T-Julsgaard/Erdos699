@@ -365,6 +365,39 @@ So the columns are integral points on a fixed conic surface for each $e$. Row ze
 
 **Replay.** `node verification/check-cubic-bounded-bd.mjs` takes 5 seconds. It checks (30), the formula for $n-2$ and the conic at 4,000 rational points, and the discriminant formula at 400 integer triples. It checks the three degenerate factorizations, and runs the point search with $e,r\le40$ and $B\le5\cdot10^4$. The wider search above is the same code run with arguments `60 200000`. [Checker](../verification/check-cubic-bounded-bd.mjs)
 
+**Session two: the divisor form.** *Status: algebraic identities, a heuristic count and a bounded search. Queue item B2, second session, 5 December 2026. The branch remains open, and B2 is parked under its stop rule.* Put $a'=(j-1)/B$ and $d'=(k-1)/B$, which are integers, and
+
+$$
+\alpha=\lambda a'-eB,\qquad \delta=\lambda d'-eB.
+$$
+
+Then $(j-1)(k-1)=Q_1B^2e$ and $j+k=n=2AB+2$ give
+
+$$
+\alpha\delta=e(eB^2+\lambda),\qquad \alpha+\delta+2eB=2\lambda A,\qquad r=\frac{2\lambda\alpha\delta}{e(\alpha+\delta+2eB)}.
+\tag{31}
+$$
+
+Both $\alpha$ and $\delta$ are positive. Order them so that $\alpha\le\delta$. Then $\delta>\sqrt{e(eB^2+\lambda)}>eB$, so $\alpha+\delta+2eB<4\delta$, and
+
+$$
+\frac{\lambda\alpha}{2e}<r\le\frac{2\lambda\alpha}{e}.
+$$
+
+So $r$ is bounded exactly when the smaller factor $\alpha$ is. For bounded $e$ that case is Proposition 6. What is left of the bounded-$bd$ sector is the case of an intermediate divisor: $\alpha\to\infty$ while $\alpha\le\sqrt{e(eB^2+\lambda)}$ divides $e(eB^2+\lambda)$. Eliminating $\delta$ and $A$ with $n=2^hu$ gives, for each fixed $e$,
+
+$$
+B(eB+\alpha)^2+\lambda(eB+2\alpha)=\lambda\alpha\,2^hu.
+$$
+
+This is one exponential equation on a surface in $(B,\alpha)$. It is not homogeneous in $(B,\alpha)$, so it is not a Thue–Mahler equation. No curve inside the surface is forced by rows one and two, because every divisor $\alpha$ of $e(eB^2+\lambda)$ gives a relaxed column. So neither checkpoint of B2 is reached: no explicit $X$ and no named Thue–Mahler equations.
+
+A heuristic count supports finiteness but proves nothing. For a row near $N$, (31) gives $n\approx eB^3/\alpha$ with $\alpha\lesssim eB$, so $N^{1/3}\lesssim B\lesssim N^{1/2}$. There are about $N^{1/2+o(1)}$ pairs $(B,\alpha)$ with $n$ near $N$, while dyadic rows with $3u^3<2^h$ have density about $N^{-3/4}$. The expected number of columns near $N$ is therefore $N^{-1/4+o(1)}$, which sums over dyadic scales.
+
+**Dyadic search.** All dyadic rows $n=2^hu$ with $16\le h\le52$, odd $u\le499$ and $3u^3<2^h$ were tested, 7,031 rows. For each unitary divisor $B\ge23$ of $M$ and each allowed $\lambda$, the script takes every $e\le10^5$ with $e\equiv-\lambda B^{-2}\bmod A$, which is forced by $rA=eB^2+\lambda$. It then tests whether $A^2-eQ_1=Y^2$ is a square. There were 38,399 divisor candidates and no square. The branches $B=7,15$ are excluded at all heights below. *Bounded experiment; necessary conditions only.*
+
+**Replay.** `py verification/check-cubic-bounded-bd-dyadic.py` takes about 30 seconds with sympy. `node verification/check-cubic-bounded-bd.mjs` now also checks (31) at its 4,000 rational points. [Dyadic search](../verification/check-cubic-bounded-bd-dyadic.py)
+
 ## Small groups by exact periodic tests
 
 The outer-group equations in the earlier [bounded-group theorem](https://raw.githubusercontent.com/plasma-ai/erdos/main/wiki/research/erdos_699/remaining/details/cubic_residue_groups.md) take the following form. Put $C=C_0,x=k$, or $C=C_2,x=j$. Then
