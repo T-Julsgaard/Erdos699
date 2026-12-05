@@ -23,6 +23,10 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 
 ## Sweep log
 
+### 5 December 2026, 02:51 UTC brief recheck
+
+- Left to Solve's live briefs retain the original problem's open carry step and the strict variant's proved H2. The latest handback is still from 4 December. Erdős Problem a Day, the forum and the community database show no change. Plasma's latest 699 commit is still 19 October, and Zenodo still returns Chhoda's 7 October record. General web and GitHub searches found no newer result that changes a working case. B11 remains the next calculation. [Main brief][LTSNotes] · [Strict entry][LTSStrict] · [Problem a Day][EPAD] · [Forum][Forum] · [Database][DBTable] · [Plasma history][PlasmaHistory] · [Chhoda][Chhoda]
+
 ### 5 December 2026
 
 - **Left to Solve, main entry.** The main problem remains open. The agent brief still shows the index split and the open simultaneous-carry step. The newest activity is peva3's 4 December handback as too hard. The merged [R1.H2 split][LTSFarPR] agrees with the 4 December log. Aptimass's [first-failure PR][LTSFirstPR], updated on 4 December and still open, spells out Lucas conditions on the first bad pair in a row at a prime or its successor. Both hypotheses remain to be shown. RainRat's [submission for $i\le2$][LTSSmallPR] remains open and covers an elementary case already closed here. [Main entry][LTS] · [Agent brief][LTSNotes]
