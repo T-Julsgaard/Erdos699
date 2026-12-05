@@ -1,5 +1,7 @@
 # Current research progress
 
+**Q4 checkpoint, 5 December 2026: division-free equations for the remaining sextic.** In the normalized unequal-coefficient branch, let $M$ be multiplication by $U$ on $\mathbb Q[x]/V$ in the basis $(1,x,x^2)$, $d=\det M$, and let $S$ have coefficient vector $\operatorname{adj}(M)(1,0,0)^\mathsf{T}$. In $A=\mathbb Q[x]/(UV-T)$ set $Z=US$ and $H=6Z-\operatorname{tr}_A(Z)$. Since $J_0=Z/d$ and the constant shift makes $\operatorname{tr}_A(J)=6$, the row-two labels require $H=3d(2J-2)$. The exact equations on $Td\ne0$ are $H^3-36d^2H=0$ in $A$ and $\operatorname{tr}_A(H^2)=144d^2$. The cubic identity gives eigenvalues $0,\pm6d$ and the two traces force multiplicity two at each. **Next:** use Newton sums for the traces, generate the coefficient ideal, and eliminate with $Td$ inverted. [Prior reduction](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
+
 **B13 done, 5 December 2026 (Claude; bounded experiment): the distinct-row class 14752 is short by a few hundredths.**
 
 - 294 of the 466 record corners for rows $(0,1,2,3)$ fail the row-only LP with the generic column pool. The uniform raise that certifies them has median $.021$ and maximum $.066$.
