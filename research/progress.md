@@ -1,5 +1,13 @@
 # Current research progress
 
+**B9 done, 5 December 2026: the 67376 frontier is derived, and all its Padé edges pass the endpoint checks.**
+
+- Replayed: the record's 948 corners for rows $(0,2,1,1)$, branched on the 1,363 edges of `i8_edges_67376_all98.json`, give exactly the 19,335 stored corners; 933 edges change the frontier. Every edge passes, at 384 bits, the inequalities that the $20826$ `--pade` check verifies.
+- With B5 and B8, class $67376\bmod88200$ is closed at all heights, conditional on four reported inputs: the record frontier (shared with $20826$), the content premises of the 933 active edges, 20 pencils and three pair alternatives.
+- Queue review: of the 127 open classes at index eight, 119 have four distinct rows and no square-centre identity. Only $72226$ shares the centred pattern with $67376$.
+
+[Octic note](octic-classes.md#how-the-67376-frontier-was-derived) · [Checker](../verification/check-octic-67376-edges.py)
+
 **Q1 done, 5 December 2026: the outer allocation product at index three satisfies $m\ge\max(101,2\sqrt u+1)$.**
 
 - Replayed: `node verification/check-cubic-outer-allocations.mjs 99` covers $7\le m\le99$ (11,480 branches, about nine minutes). The one branch it cannot close itself, family II at $m=99$, goes to `node verification/check-cubic-m99-jacobi.mjs`, which asserts a Jacobi witness at each of the 19,032,486 states of its orbit.
@@ -16,7 +24,7 @@
 
 **B10, 5 December:** Proposition 8 and (32) follow from the labels on rows one and two, so the relaxed family (29) satisfies them; no range of columns is excluded without new row-zero input. [Cubic note](cubic-quotients.md#quotient-and-remainder-of-the-column)
 
-**Next action:** B9, now unblocked: install python-flint, verify the Padé edges, and reconstruct the 67376 frontier from the 2,179-corner file. [Research queue](attack-plan.md#active-queue)
+**Next action:** B11. Generate square-centre edges for class $72226$ from every Størmer seed splitting $\{3,5\}\mid\{2,7\}$, and measure their margins at the 348 bad corners of Chhoda's `i8_screen_new2110`. [Research queue](attack-plan.md#active-queue)
 
 **B8 done, 5 December 2026: every corner of the stored 67376 frontier has an exact certificate.**
 
