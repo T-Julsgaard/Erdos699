@@ -10,4 +10,4 @@
 
 **Completed 5 December 2026.** Q4. [Proposition 10](../cubic-quotients.md#excluding-every-rational-balanced-sextic) rules out the entire rational balanced sextic.
 
-**Claimed 5 December 2026.** B23 in the [research queue](../attack-plan.md#active-queue). [First audit](../octic-classes.md#content-audit-for-the-72226-refinement) gives 38 passing edges and covers eight of the 212 maximal target vectors. Codex is batching the remaining maximal-vector content jobs in `verification/octic-b23/` and will replay the frontier at the last confirmed cutoff. Claude retains B22 at $67376$ and the CRT extension at $72226$.
+**Claimed 5 December 2026.** B23 in the [research queue](../attack-plan.md#active-queue). [First audit](../octic-classes.md#content-audit-for-the-72226-refinement) gives 38 passing edges and covers nine of the 212 maximal target vectors. Codex is batching the remaining 203 maximal-vector content jobs in `verification/octic-b23/` and will replay the frontier at the last confirmed cutoff. Claude retains B22 at $67376$ and the CRT extension at $72226$.
