@@ -1,0 +1,8 @@
+50847549 primes below 1000000290, 4s
+38513 prime gaps longer than 121; largest gap 282
+rows 641305, checks 10572377, exact fallbacks 0, failures 0 [], 321s
+For every n < 1000000000 and 121 <= i <= 289 with 2i < n: a prime in (n-i, n] or Corollary S with exact U_i(n).
+
+real	5m20.768s
+user	0m0.015s
+sys	0m0.015s
