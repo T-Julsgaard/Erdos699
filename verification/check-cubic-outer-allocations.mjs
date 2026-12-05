@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { gcd, inverse, jacobi, mod, orderOfTwo, powerMod } from "./exact-modular.mjs";
 
-const maximumFactorProduct = 97;
+const maximumFactorProduct = Number(process.argv[2] || 97); // 99 adds the orbit-checked branch below
 const primeLimit = 100_000;
 const maximumPeriod = 100_000_000_000;
 const maximumResidues = 40_000;
@@ -143,6 +143,7 @@ function checkJacobiCycle(constant, period) {
   const seen = new Set();
   for (let residue = powerMod(2, twoOrder, exponentPeriod); !seen.has(residue);
     residue = 2 * residue % exponentPeriod) {
+    if (seen.size >= 15000000) return false; // too long a cycle for this check; see check-cubic-m99-jacobi.mjs
     seen.add(residue);
     const works = witnesses.some((divisor) => {
       const exponent = Number(BigInt(residue) * BigInt(divisor) % bigPeriod);
@@ -243,7 +244,11 @@ const primeData = primePeriods();
 let initialBranches = 0;
 let periodicExclusions = 0;
 let jacobiExclusions = 0;
+let orbitExclusions = 0;
 let largestSmallRow = 0;
+// Family II at m = 99 leaves d = 1 mod 23094720000; its Jacobi orbit of 19,032,486 states is checked separately by
+// check-cubic-m99-jacobi.mjs, which needs the containing period to be a multiple of 2^9 * 45106875 and the seed d = 1.
+const orbitChecked = { key: "99,49,197,-1,1,99", seed: 1, period: 23094720000 };
 const open = [];
 const familyCounts = { I: 0, II: 0, III: 0 };
 for (let m = 7; m <= maximumFactorProduct; m += 2) {
@@ -267,12 +272,25 @@ for (let m = 7; m <= maximumFactorProduct; m += 2) {
       assert.ok(family && Math.min(...state.residues) === family.d, `Jacobi branch outside families I-III at m=${branch.m}`);
       familyCounts[family.name]++;
       largestSmallRow = Math.max(largestSmallRow, smallRow);
-    } else open.push({ branch, period: state.period, residues: state.residues.slice(0, 20) });
+    } else {
+      const key = [branch.m, branch.v, branch.t, branch.sign, branch.a, branch.b].join(",");
+      const seed = Math.min(...state.residues);
+      const common = state.residues.reduce((g, d) => gcd(g, d - seed), state.period);
+      if (key === orbitChecked.key && seed === orbitChecked.seed && common % orbitChecked.period === 0) {
+        assert.equal(algebraicFamily(branch).name, "II");
+        familyCounts.II++;
+        orbitExclusions++;
+        largestSmallRow = Math.max(largestSmallRow, 2 * (branch.v * 2) ** 2);
+      } else open.push({ branch, period: state.period, residues: state.residues.slice(0, 20) });
+    }
   }
 }
 assert.deepEqual(open, []);
-assert.equal(initialBranches, periodicExclusions + jacobiExclusions);
+assert.equal(initialBranches, periodicExclusions + jacobiExclusions + orbitExclusions);
 console.log(`Outer allocations m=7..${maximumFactorProduct}: ${initialBranches} branches after the initial congruences`);
-console.log(`${periodicExclusions} excluded by periodic square tests, ${jacobiExclusions} reduced to rows n <= ${largestSmallRow} by Jacobi cycles`);
-assert.deepEqual(familyCounts, { I: 46, II: 46, III: 4 });
-console.log(`The square tests retain exactly the algebraic families: I ${familyCounts.I}, II ${familyCounts.II}, III ${familyCounts.III} (m = 7, 15, 31, 63)`);
+console.log(`${periodicExclusions} excluded by periodic square tests, ${jacobiExclusions} reduced to rows n <= ${largestSmallRow} by Jacobi cycles` +
+  (orbitExclusions ? `, ${orbitExclusions} by the separate orbit check (node verification/check-cubic-m99-jacobi.mjs)` : ""));
+const oddProducts = (maximumFactorProduct - 7) / 2 + 1;
+const powerOfTwoMinusOne = [7, 15, 31, 63, 127].filter((m) => m <= maximumFactorProduct).length;
+assert.deepEqual(familyCounts, { I: oddProducts, II: oddProducts, III: powerOfTwoMinusOne });
+console.log(`The square tests retain exactly the algebraic families: I ${familyCounts.I}, II ${familyCounts.II}, III ${familyCounts.III}`);

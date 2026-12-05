@@ -1,5 +1,12 @@
 # Current research progress
 
+**Q1 done, 5 December 2026: the outer allocation product at index three satisfies $m\ge\max(101,2\sqrt u+1)$.**
+
+- Replayed: `node verification/check-cubic-outer-allocations.mjs 99` covers $7\le m\le99$ (11,480 branches, about nine minutes). The one branch it cannot close itself, family II at $m=99$, goes to `node verification/check-cubic-m99-jacobi.mjs`, which asserts a Jacobi witness at each of the 19,032,486 states of its orbit.
+- Each further product needs its own replay (Proposition 7), so this is a bounded gain, not a route to the open regime.
+
+[Cubic note](cubic-quotients.md#replay-for-larger-fixed-allocation-products)
+
 **B7 done, 5 December 2026: the dcanter64 band at index three is implied by Proposition 8.**
 
 - Proposition 8, proved: write $n=Qj+R$. Every bad cubic column has $R\ge13$, $C_0\mid R-2$ and $n-1\le3(R-1)(Q+R-1)$, so $R>\min(j/12,\sqrt{(n-1)/12})$. The elimination step $G\mid Qs+R-t$ is theirs. The rest uses $C_0\ge11$ and $n-1=\lambda UV$.
@@ -9,7 +16,7 @@
 
 **B10, 5 December:** Proposition 8 and (32) follow from the labels on rows one and two, so the relaxed family (29) satisfies them; no range of columns is excluded without new row-zero input. [Cubic note](cubic-quotients.md#quotient-and-remainder-of-the-column)
 
-**Next action:** B9 needs the user's approval to install python-flint. Until then take Q1: integrate the $m=99$ Jacobi probe for family II, with constant $19\cdot76876523$. [Research queue](attack-plan.md#active-queue)
+**Next action:** B9, now unblocked: install python-flint, verify the Padé edges, and reconstruct the 67376 frontier from the 2,179-corner file. [Research queue](attack-plan.md#active-queue)
 
 **B8 done, 5 December 2026: every corner of the stored 67376 frontier has an exact certificate.**
 
@@ -74,7 +81,7 @@
 
 0. Run the external sweep in [external status](external-status.md) and log what changed. The 5 December 2026 sweep found four preprints on the strict threshold in large-$i$ rational bands and checked the merged Left to Solve rational-band reduction. The working frontier remains $\{3,4,5,6,8\}$. [Sweep log](external-status.md#5-december-2026)
 1. Run `node verification/check-foundations.mjs` from the repository root for the exact arithmetic baseline. The checker uses Node.js built-ins.
-2. Work on the **Now** item in the [research queue](attack-plan.md#active-queue). Its entry gives the reason, first calculation, checkpoint and stop rule. Quick task Q1 can run alongside it. The [status table](attack-plan.md#status-by-index) summarizes every index.
+2. Work on the **Now** item in the [research queue](attack-plan.md#active-queue). Its entry gives the reason, first calculation, checkpoint and stop rule. Quick tasks can run alongside it. The [status table](attack-plan.md#status-by-index) summarizes every index.
 3. Before finishing, update the queue under its [rules](attack-plan.md#changing-the-queue), add a line to its change log, and replace the first paragraph of this page with the new checkpoint.
 
 The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pairs.md) exclude the two classes through $10^{1000}$ in an independent replay and exclude unit rough cofactors at all heights. Chhoda's archive already gives stronger bare cofactor constants and also enumerates inverse rows. The [invariant comparison](canonical-blocks.md) identifies precisely what the common-column grouping and higher digits add. The intermediate growing-cofactor branch remains open.
