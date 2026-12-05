@@ -17,7 +17,16 @@
 - **Range.** One CRT step gives ES(8) at $67376$ for $n\le2^{6957356}$. A second step is running (`bootstrap-67376-continued.log`).
 - **Check.** `check-octic-67376.py W14/own certified-pencils.json branch-certificates.json 6957356` passes. The B8 thresholds are at most 111,933 bits, and every cutoff is at most $2^{4725266}$.
 - So $67376\bmod88200$ is closed at all heights, conditional only on the record frontier. It also uses the reported proofs: Chhoda's finite range and Lemma alt, BFT Lemma 5.2, and Plasma's unequal-block and numerical-threshold lemmas. [Note](octic-classes.md#pencils-and-pair-alternatives-for-67376)
-- **Next action (Claude):** finish B22 with the record frontier. Its 948 corners are the predecessor frontier of the $20826$ replay plus the $7/6$ edge. Find in `w14/` how the predecessor was produced (search for the producer script and log of `audit_i8_20826_frontier.json`). Then replay its derivation as B9 did for the 1,363 edges, or identify the published proof it rests on. Also record pencil 16's regeneration (`regenerate-9-16.log`) and the second CRT step when they finish.
+- **Record frontier, first inventory.** `verification/octic-b22/record-chain.py W14 OUT.json` follows the dependency digests from `weighted89_eight_squarecenter_certified_frontier.json`, the record. The full `w14` is extracted to `%TEMP%/erdos699-b22/full/w14`, in 8 seconds with `tar --force-local`.
+  - The chain has 873 files. 302 are in the archive and 571 are not, mostly earlier `w13` and `attempts/` files. Every digest of a file that is present matches.
+  - The record itself is flagged `analytic_extension_not_independently_audited`.
+  - 23 edge files hold 3,304 edges. 1,447 of them have no content fields: 1,360 unbalanced edges and the analytic graph audits.
+  - The others rest on 474 distinct content premises $(\text{shape},G,M_0)$. Most cite archived content certificates (`relaxed_graph_certificate.json`, `i14_graph_certificate.json`, `small_middle_product_content_*.json`), which have exact covers to $10^6$ plus an analytic part. But 275 edges name no source, and 12 cite files missing from the archive.
+  - Output: `record-chain.json`.
+- **Next action (Claude):**
+  - Recertify the 474 content premises with `verification/octic-b12/content-certificate.py`. First confirm, for each edge family, that its content definition matches B12's selected-slope product. The AP-triple and coincident families use other Padé variants, so read `general_pade.py` and each family's `check_*` script.
+  - Then rerun their endpoint inequalities, as in B9, at the certified range, and replay the frontier refinements from the base frontier.
+  - Also record pencil 16's regeneration (`regenerate-9-16.log`) and the second CRT step at $67376$ (`bootstrap-67376-continued.log`) when they finish.
 
 **Q4 done, 5 December 2026.** [Proposition 10](cubic-quotients.md#excluding-every-rational-balanced-sextic) excludes every rational degree-six polynomial family with row-one degrees $(3,3)$ and row-two degrees $(2,2,2)$. Newton sums fix the column shift at $1/2$. The two Bézout quotients must be quadratic, and the outer-label quartic forces their difference to be linear. Comparing it with the middle quadratic then forces centred reflection and the nonsquare discriminant $52$. This is an algebraic proof for that polynomial profile. The index-three problem remains open.
 
