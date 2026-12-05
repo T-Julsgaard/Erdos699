@@ -73,8 +73,11 @@ for p in PR:
             while B <= A:
                 lab = la + math.log(B)
                 if lab >= labmin:
-                    nmax = min(NTOP, int(math.exp(min(700.0, (i * li + 2 * s * lab) / i * (1 + SLACK)) - math.log(2))) + 2) \
-                        if (i * li + 2 * s * lab) / i < 700 else NTOP
+                    lnmax = (i * li + 2 * s * lab) / i * (1 + SLACK) - math.log(2)  # log of the size bound on n
+                    if lnmax < 700:
+                        nmax = min(NTOP, int(math.exp(lnmax)) + 2)
+                    else:  # exp would overflow: round the bound up to a power of two (at most 4 times too large)
+                        nmax = min(NTOP, 1 << (int(lnmax / math.log(2)) + 2))
                     inv = pow(A, -1, B)
                     AB = A * B
                     for delta in range(-(i - 1), i):          # delta = r_q - r_p
