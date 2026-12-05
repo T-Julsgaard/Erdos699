@@ -1,8 +1,10 @@
-"""Refine the 348 unresolved 72226 corners and screen the retained columns.
+"""Refine the archived 72226 corners and screen the retained columns.
 
 The edge input comes from check-octic-72226-envelope.py --edges. Positive LP
 solutions are checked in rational arithmetic and use the recorded nonvanishing
-metadata. The report does not verify the Padé content or polynomial premises.
+metadata. With --record-frontier the replay starts at the 902 record corners,
+before the 470 exploratory edges used to obtain the 348 unresolved corners.
+The report does not verify the Padé content or polynomial premises.
 """
 
 import argparse
@@ -136,11 +138,19 @@ if __name__ == "__main__":
     parser.add_argument("edges", type=Path, help="JSON from check-octic-72226-envelope.py --edges")
     parser.add_argument("--output", type=Path, help="write certificates and unresolved corners as JSON")
     parser.add_argument("--limit", type=int, help="stop after this many LP checks")
+    parser.add_argument("--record-frontier", action="store_true", help="start from the 902 record corners")
     args = parser.parse_args()
     data = json.loads((args.archive / "own/i8_screen_new2110.json").read_bytes())
     screen_data, = data["results"]
     assert tuple(screen_data["rows"]) == ROWS and len(screen_data["bad"]) == 348
-    refined = refine(screen_data["bad"], json.loads(args.edges.read_bytes())["edges"])
+    corners = screen_data["bad"]
+    if args.record_frontier:
+        record = json.loads((args.archive / "weighted89_eight_squarecenter_certified_frontier.json").read_bytes())
+        assert record["denominator"] == SCALE and tuple(record["primes"]) == PRIMES
+        row, = (row for row in record["by_rows"] if tuple(row["rows"]) == ROWS)
+        corners = row["frontier"]
+        assert len(corners) == 902
+    refined = refine(corners, json.loads(args.edges.read_bytes())["edges"])
     output = solve(refined, data, args.limit)
     if args.output is not None:
         args.output.write_text(json.dumps(output) + "\n", encoding="utf-8")

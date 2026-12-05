@@ -147,6 +147,24 @@ With these 38 edges alone, the branch replay gives 1,266 minimal corners. There 
 
 **Replay.** Run `python verification/octic-b12/content-certificate.py verification/octic-b23/pilot-shapes.json PILOT.json 2000000 1000` for the first shape. For the eight maximal vectors use `python verification/octic-b12/content-certificate.py verification/octic-b23/priority-pilot.json PRIORITY_PILOT.json 100000000 1000 TABLE.npz`, with the B12 table extending to $1.2\cdot10^{10}$. Use the B11 replay above to regenerate `EDGES.json`. Run `python verification/check-octic-72226-content.py EDGES.json verification/octic-b12/content-67376.json PILOT.json PRIORITY_PILOT.json --priority PRIORITY.json --pending PENDING.json --retained RETAINED.json` to check the retained endpoints above $2^{6957362}$ and select the remaining priority shapes. The retained edge file can be used as input to the branch replay.
 
+#### The record frontier and the polynomial height joins
+
+The archive's 348 unresolved corners already use 470 exploratory Padé edges from `i8_edges_2110.json`. To avoid relying on those edges, start instead from the 902 corners for rows $(2,1,1,0)$ in the archived record frontier. This matches all 902 entries in `i8_frontier_base2110.json`. The record frontier itself remains an input.
+
+Let $S_t$ be the selected primes on row $t$, and let $C_t=\prod_{p\notin S_t,\,p\in\{2,3,5,7\}}p^{v_p(t-r_p)}$. The class fixes these other-row valuations, since the four prime-power moduli exceed every difference between two of the eight rows. Let $R_t$ be the part of $n-t$ supported on primes at least eleven. Write $c_t=\max(0,1-|S_t|+\sum_{p\in S_t}e_p)$ at a lower corner. The inherited normalization is $u_p\ge(n/200)^{e_p}$. On an occupied row,
+
+$$
+R_t=\frac{\prod_{p\in S_t}u_p}{C_t(n-t)^{|S_t|-1}} \ \ge\ \frac{n^{c_t}}{C_t\,200^{\sum_{p\in S_t}e_p}}.
+$$
+
+If the expression inside the maximum defining $c_t$ is negative, the same bound follows from $R_t\ge1$. On an unoccupied row, $R_t=(n-t)/C_t\ge n/(2C_t)$ for $n\ge16$. Thus a log loss of $\lceil\log_2 C_t\rceil+{\bf1}_{S_t=\varnothing}+8\sum_{p\in S_t}e_p$ suffices for every row.
+
+For a bad column, every prime power dividing an $R_t$ supplies a low label, since its prime divides $\binom n8$ and Kummer's test for $\binom nj$ has no carries at that prime. A polynomial with row minimum order $\mu_t$ then gives divisibility by $R_t^{\mu_t}$ across the rows, using their disjoint prime supports. For a rationally weighted product of columns, clear the weight denominators first. Its logarithmic loss is bounded by the weighted row losses plus the weighted coefficient bounds. Dividing by the unnormalized positive gap gives a sufficient bit cutoff, which must also exceed the largest nonvanishing cutoff among its columns. Explicit columns in this replay factor into coordinate shifts by $0,\ldots,7$, so their vanishing orders and nonvanishing at $9\le j\le n-j$ are checked directly. The recorded coefficient bounds and nonvanishing thresholds for the pencils remain hypotheses.
+
+The first 24 further content jobs pass their endpoints at $2^{6957362}$, giving **62 retained edges**. Starting from the 902 record corners, these give 1,800 minimal corners. There are **1,615 exact positive gaps** and **185 open corners** in this replay. All 1,615 height joins pass, with largest sufficient cutoff $2^{349709}$ under the archived pencil bounds. This replay bypasses the 470 exploratory edges. The record frontier and pencil bounds still require independent verification for a complete certificate.
+
+**Replay.** Run `python verification/octic-b12/content-certificate.py verification/octic-b23/record-pilot-shapes.json RECORD_PILOT.json 100000000 1000 TABLE.npz` and include `RECORD_PILOT.json` with the earlier content results in the endpoint replay. Then run `python verification/check-octic-72226-branches.py W14 RETAINED.json --record-frontier --output FRONTIER.json` and `python verification/check-octic-72226-joins.py W14 FRONTIER.json`.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
