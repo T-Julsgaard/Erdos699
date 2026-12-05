@@ -1,3 +1,10 @@
-primes >= 17 dividing binom(2200,17): [19, 23, 43, 61, 73, 137, 157, 199, 313, 439, 547, 733, 1093, 1097]
-bad j: []
-No bad triple (2200,17,j).
+(2200,17): primes >= 17 dividing binom(n,i): [19, 23, 43, 61, 73, 137, 157, 199, 313, 439, 547, 733, 1093, 1097]; bad j: []
+(126,11): primes >= 11 dividing binom(n,i): [11, 13, 17, 29, 31, 41, 59, 61]; bad j: []
+(126,12): primes >= 12 dividing binom(n,i): [13, 17, 23, 29, 31, 41, 59, 61]; bad j: []
+(126,13): primes >= 13 dividing binom(n,i): [17, 19, 23, 29, 31, 41, 59, 61]; bad j: []
+(330,11): primes >= 11 dividing binom(n,i): [13, 17, 19, 23, 41, 47, 107, 109, 163]; bad j: []
+(330,12): primes >= 12 dividing binom(n,i): [13, 17, 19, 23, 29, 41, 47, 107, 109, 163]; bad j: []
+(330,13): primes >= 13 dividing binom(n,i): [17, 19, 23, 29, 41, 47, 53, 107, 109, 163]; bad j: []
+(630,11): primes >= 11 dividing binom(n,i): [13, 17, 19, 23, 31, 37, 89, 157, 311, 313]; bad j: []
+(2200,14): primes >= 14 dividing binom(n,i): [17, 43, 61, 73, 137, 157, 199, 313, 439, 547, 733, 1097]; bad j: []
+No bad triple for the listed rows.

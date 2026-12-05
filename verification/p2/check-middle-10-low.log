@@ -1,0 +1,8 @@
+664580 primes below 10000026, 0s
+350207 prime gaps longer than 10; largest gap 154
+rows 4662436, checks 39404924, exact fallbacks 8, failures 8 [(126, 11), (126, 12), (126, 13), (330, 11), (330, 12), (330, 13), (630, 11), (2200, 14)], 390s
+Traceback (most recent call last):
+  File "C:\Users\T_J\Documents\GitHub\Research\Erdos699\verification\p2\check-middle-121-low.py", line 92, in <module>
+    assert not failures
+           ^^^^^^^^^^^^
+AssertionError
