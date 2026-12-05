@@ -34,6 +34,33 @@ The lower bound for $B$ follows from $A=M/B$ in the first condition, since $2(n-
 
 In particular there is no bad pair with $g\ge n^{1/5}$ and $W_1\ge B/3$. Under these hypotheses (2) gives $g^6W_0^3<3\lambda^4 n/8$, hence $n<(243/8)^5<30{,}000{,}000$. The bounded replay below covers that range under the known cubic reduction. One sufficient condition for $W_1\ge B/3$ is $N\equiv1\bmod p^e$ at every active component of the middle group. The factor three allows for its possibly inactive component. This excludes a specified mix of a large actual column gcd and deep low quotient digits. It leaves branches with small $g$ or small $W_1$.
 
+### Quotient and remainder of the column
+
+*Status: algebraic proof. Queue item B7, 5 December 2026. The elimination step is the one used in the dcanter64 repository for its band $T\le16$.* Write $n=Qj+R$ with $Q=\lfloor n/j\rfloor\ge2$ and $0\le R<j$. If a group $G$ divides $n-t$ and $j-s$, then it divides $(n-t)-Q(j-s)=Qs+R-t$. Applied to the low-label groups of the cubic model, this gives
+
+$$
+\frac u\eta\mid R,\qquad U\mid R-1,\quad V\mid Q+R-1,\qquad C_0\mid R-2,\quad B\mid Q+R-2,\quad C_2\mid 2Q+R-2,
+\tag{32}
+$$
+
+where $Q_1=UV$ with $U\mid j$ and $V\mid j-1$.
+
+**Proposition 8.** Every bad cubic column has $R\ge13$, $C_0\mid R-2$, and
+
+$$
+n-1\le3(R-1)(Q+R-1).
+$$
+
+Consequently $R>\min\bigl(j/12,\sqrt{(n-1)/12}\bigr)$: the remainder of $n$ modulo the column is never small.
+
+*Proof.* $C_0\ge11$ at every height ([all-height exclusion](#all-height-exclusion-of-the-three-small-branches)). So $R=1$ is impossible, because $C_0\mid-1$. If $R\ne2$, then $C_0\le|R-2|$ forces $R\ge13$. If $R\ne1$, then $U$ and $V$ are coprime divisors of the nonzero numbers $R-1$ and $Q+R-1$, and $n-1=\lambda UV$ with $\lambda\le3$. This gives the displayed bound. For $R=0$ it reads $n-1\le3(Q-1)<3n/j$, and for $R=2$, where $U=1$, it reads $n-1\le3(Q+1)$. Both contradict $j\ge4$. For the consequence, $n-1<3R\,n/j+3R^2$. If $R\le j/12$ and $R\le\sqrt{(n-1)/12}$, the right side is at most $n/4+(n-1)/4<n-1$. $\square$
+
+*Consequences.*
+
+1. The dcanter64 band $T=R+2(Q-1)\le16$ has $Q\le9$ and $R\le14$. Proposition 8 then gives $n\le3\cdot13\cdot15+1=586$, far below the dyadic reduction $h\ge61$. So their band claim at three is implied here. Their stronger statement, with no dyadic input, is a finite check that was not replayed.
+2. Each fixed pair $(Q,R)$ with $R\ne1$ leaves only rows with $n\le3|R-1|(Q+R-1)+1$. Any family of columns with bounded quotient and remainder is therefore excluded at large heights.
+3. The bound is a size condition on row one alone. It does not yet interact with (19)–(22), which bound the two-adic column orders. Combining them is a possible next step, recorded in the queue.
+
 ## Lifts on the row at $n-1$
 
 For each active $p^e\Vert n-1$, put $N=(n-1)/p^e$ and $f_p=v_p(N-1)$. Write $j=p^e a+r$ and $k=p^e b+1-r$, where $r\in\{0,1\}$. Then $a+b=N$, with no carries in base $p$. If $f_p>0$, the low $f_p$ digits of $N$ represent one. Thus one of $a,b$ is zero modulo $p^{f_p}$, and the other is one modulo $p^{f_p}$. When $r=0$, a lift in $a$ increases the order of $H$, while a lift in $b$ increases the order of $H_1$. When $r=1$, the assignments reverse. Each active component contributes its full $p^e$ to both products before the lift. The range of $j,k$ gives $a,b>0$, so $N>1$.

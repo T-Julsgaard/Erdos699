@@ -1,5 +1,14 @@
 # Current research progress
 
+**B7 done, 5 December 2026: the dcanter64 band at index three is implied by Proposition 8.**
+
+- Proposition 8, proved: write $n=Qj+R$. Every bad cubic column has $R\ge13$, $C_0\mid R-2$ and $n-1\le3(R-1)(Q+R-1)$, so $R>\min(j/12,\sqrt{(n-1)/12})$. The elimination step $G\mid Qs+R-t$ is theirs. The rest uses $C_0\ge11$ and $n-1=\lambda UV$.
+- Their band $T=R+2(Q-1)\le16$ then has $n\le586$, far below $2^{61}$. Their other claims at three were already implied. The repository has no commit after 31 October.
+
+[Quotient and remainder](cubic-quotients.md#quotient-and-remainder-of-the-column)
+
+**Next action:** B9 needs the user's approval to install python-flint. Until then take B10: combine Proposition 8 and the divisibilities (32) with the two-adic bounds (19)–(22). [Research queue](attack-plan.md#active-queue)
+
 **B8 done, 5 December 2026: every corner of the stored 67376 frontier has an exact certificate.**
 
 - Replayed: the screen's 19,277 stored primal solutions give exact positive gaps, the least being $3.59\cdot10^{-5}$. With constants computed as for $20826$, every certificate applies above at most 135,112 bits. The 20 pencils used have nonvanishing cutoffs at most $2^{297923}$. All of this is below Chhoda's bound $2^{1698583}$.
@@ -7,8 +16,6 @@
 - Not reproduced: refining the 120 base corners by the archive's 473 edges gives 14,408 corners, of which 12,296 lie above no stored corner. So the frontier's derivation uses inputs that these files do not record.
 
 [Octic note](octic-classes.md#every-corner-of-the-67376-frontier-has-an-exact-certificate) · [Replay](../verification/check-octic-67376.py)
-
-**Next action:** B7. Classify the index-three claims in the dcanter64 repository against the cubic note. B9, the frontier reconstruction, needs python-flint, so ask the user before installing it. [Research queue](attack-plan.md#active-queue)
 
 **B5 done, 5 December 2026: the 58 open corners at $67376\bmod88200$ close under the pair alternatives.**
 
