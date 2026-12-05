@@ -111,6 +111,23 @@ There is a separate boundary test when row six is allowed total exponent $57/100
 
 Every line has incidence at most one, and every irreducible conic has incidence at most two. The checker verifies lines by pairs of positive-weight points. An irreducible conic is smooth. With at most four positive-weight points its incidence is bounded by $4\cdot68/200<2$. Otherwise five positive-weight points, no three collinear, determine it. The checker enumerates all $9378$ such five-tuples, uses integer minors, and finds maximum incidence exactly two. This proves that products of lines and conics cannot improve the limiting uniform $T$ exponent $57/100$ at the hard profile using only the seven row totals. Higher-degree factors and extra arithmetic conditions lie outside this boundary test.
 
+## The inverse configurations as S-unit equations
+
+*Status: a standard reduction and a dimension count. Queue item B4, first session, 5 December 2026. The branch is open.* Under the hypotheses of (1), $n-2$ carries the full power $P_2\ge8$, so $n\equiv2\pmod8$ and $Q_0=u_5/2$ is odd. Write $P_2=2^a$, $P_3=3^b$ and $P_5=5^c$. The three rows are $n=2\cdot5^cQ_0$, $n-1=3^bu_3$ and $n-2=2^au_2$. Eliminating $n$ gives
+
+$$
+5^cQ_0-2^{a-1}u_2=1,\qquad 2\cdot5^cQ_0-3^bu_3=1.
+\tag{5}
+$$
+
+1. *Fixed cofactors.* For a fixed triple $(Q_0,u_2,u_3)$, (5) is a pair of $S$-unit equations with $S=\{2,3,5\}$. Baker's method bounds $a,b,c$ effectively, so rows with bounded cofactors are effectively finite. This is the analogue at six of Proposition 6 at three.
+2. *Growing cofactors.* The first equation of (5) gives $\Lambda=c\log5-(a-1)\log2+\log(Q_0/u_2)$ with $0<\Lambda<2/(n-2)$. Matveev's bound for three logarithms over $\mathbb Q$ gives $\log\Lambda>-K(1+\log B)\log\max(Q_0,u_2)$, where $B=\max(a,c)$ and $K=1.4\cdot30^6\cdot3^{4.5}\log2\log5<1.6\cdot10^{11}$. So a row is effectively excluded once $\max(Q_0,u_2)<n^{1/(K(1+\log\log_2n))}$, up to a constant. In the hard box $\max(Q_0,u_2)$ is about $h^{.31}$. The bound then fails by the factor $.31K(1+\log\log_2 n)$. The $3$-adic form from the second equation has the same defect. This is the obstruction already recorded at index five: the third logarithm has height proportional to $\log h$.
+3. *Dimension.* Since $Q_0<P_2/2$ in the hard box, the exponent pair $(a,c)$ determines $Q_0$ as the least inverse of $5^c$ modulo $2^{a-1}$, and hence the row. The configurations therefore form a two-parameter family indexed by $(a,c)$, with one further exponential condition $3^b\mid n-1$. Bounds (2)–(4) restrict the column through overlaps and passing mass. They are inequalities, so they impose no equation on $(a,c)$ and force no one-parameter subfamily.
+
+A heuristic count supports finiteness but proves nothing. At height near $h$ there are $O((\log h)^2)$ pairs. The inverse lies below $h^{2/5}$ with probability about $h^{2/5}/2^{a-1}$, which is at most about $h^{-1/5}$ in the box and about $h^{-.29}$ at the hard profile, and $3^b\ge h^{3/5}$ divides $n-1$ with probability about $h^{-3/5}$. The sum over dyadic heights converges.
+
+So the first route to B4, the rows alone, meets the index-five obstruction. The remaining route is a column restriction beyond the size model. In the pattern $(2,1,0)$, rows zero through two carry the cubic column model of index three: $Q_0\mid j,k$, $u_3\mid H,H_1$, and the row-two groups split as $C_0,B,C_2$, with $H-H_1=3^bu_3$. In the cubic case the corresponding difference is $\lambda Q_1$ with $\lambda\le3$. Here it carries the growing power $3^b$.
+
 ## Replay and exact row enumeration
 
 Run `node verification/check-six-seven-bridge.mjs` for the multiplicities, constants and point weights. To replay the rational leaf and source margins, give the checker the directory containing the pinned files `erdos_699_index_7_effective.json`, `erdos_699_index_7_relaxed_sources.json`, and `erdos_699_index_7_polynomial_bounds.json`. Retrieve the first two through Git LFS at revision `6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d`. The third is a regular file. The checker verifies their SHA-256 digests. This verifies one rational leaf and its pointwise source comparison. The full seven replay is still outstanding.

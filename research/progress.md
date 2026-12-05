@@ -8,7 +8,9 @@
 
 [Algebraic families](cubic-quotients.md#algebraic-families-that-every-square-test-retains) · [Replay](../verification/check-cubic-outer-allocations.mjs)
 
-**Next action:** B4 at index six. Write the growing inverse configurations at $(2,1,0)$ as integral points of fixed varieties, using (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six), and see whether they have dimension at most one. [Research queue](attack-plan.md#active-queue)
+**B4 session one, 5 December:** at index six, in the pattern $(2,1,0)$, the rows are the $S$-unit pair $5^cQ_0-2^{a-1}u_2=1$, $2\cdot5^cQ_0-3^bu_3=1$. Bounded cofactors are effectively finite. At the hard box, cofactors near $h^{.31}$ make Matveev's bound fail by a factor of about $.31K\log\log h$ with $K<1.6\cdot10^{11}$, the index-five obstruction. The configurations form a two-parameter family in $(a,c)$, and (2)–(4) add only inequalities. [S-unit form](six-seven-bridge.md#the-inverse-configurations-as-s-unit-equations)
+
+**Next action:** B4 session two. Rows zero through two carry the cubic column model, with $H-H_1=3^bu_3$. Write the analogue of (30) and test whether the hard box bounds any of its parameters. [Research queue](attack-plan.md#active-queue)
 
 **B2 stopped, 5 December 2026: the cubic sector of bounded $bd$ is parked as P6.**
 
