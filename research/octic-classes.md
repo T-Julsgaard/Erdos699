@@ -416,6 +416,14 @@ Each of the 435 lower corners is coordinatewise at or above one of the previous 
 
 **Replay.** Certify [the 24 additional shapes](../verification/octic-b23/expanded-pilot-shapes.json) with `content-certificate.py` at `100000000 1000 TABLE.npz` and include the result in the preceding endpoint replay. The 337 clauses then feed the same zero-start branch, regenerated-pencil and recorded-jet checks.
 
+#### A degree-747 column for the $72226$ residual
+
+At $(.2787,.4306,.6529,.1414)$ take row orders $(212,166,163,186,149,124,106,93)$ and remove the coordinate factors $((X-s)(Y-s))^{a_s}$ with $(a_0,a_1,a_2,a_3)=(87,69,53,31)$. The residual symmetric jet map in degree 266 has **rank 17,955 modulo $2147483629$**, with 17,955 conditions and 17,956 monomials. Each row of the matrix extracts a Taylor coefficient at a point of the degree-seven triangular grid. Reflection identifies jets at interchanged points, and at a diagonal point it identifies the coefficients of the two interchanged derivative orders.
+
+Full row rank gives the interpolation input to the [jet nonvanishing argument](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner). Lifting in degree 267 and restoring the coordinate factors gives column degree 747. The exact weighted row gain after subtracting that degree is $2659/10000$, and the Cramer and Hadamard bounds in the [height checker](../verification/check-octic-72226-joins.py) give cutoff $2^{36845781}$. The cutoff fits inside the proven finite range $2^{72953120}$. This single column joins **46 of the 435** open corners in the 337-clause replay. Their largest sufficient cutoff is $2^{70231485}$, and **389** remain.
+
+**Replay.** Run `python verification/octic-b23/check-axis-jet.py verification/octic-b23/axis-jet-candidate.json COLUMN.json` with NumPy and python-flint. For the height test, apply the recorded B21 columns first and pass the remaining open corners to `check_recorded_jets` with `verification/octic-b23/columns`. The [checked column](../verification/octic-b23/columns/2787-4306-6529-1414.json) stores the rank and factor data.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
