@@ -1,6 +1,17 @@
 # Current research progress
 
-**B22 first session done, 5 December 2026 (Claude): at 67376 the pencils and pair alternatives are replayed; only the record frontier remains.**
+**B22 second session, 5 December 2026 (Claude): at 67376 the record frontier is bypassed.**
+
+- **Result.** From the corner $(0,0,0,0)$, 162 clauses close every corner of the rows $(0,2,1,1)$, using the screen's stored primal solutions. There are 590 exact certificates, with least gap $4.6\cdot10^{-6}$. Every threshold and cutoff is at most 718,507 bits, below Chhoda's $2^{1698583}$. *Replayed certificates.* [Note](octic-classes.md#a-frontier-for-67376-without-the-record)
+- **Clauses.** 2 pair alternatives (B22), 94 square-centre edges (B9 and B12; all pass at $2^{4348354}$), 48 archived pairwise edges and 18 archived coincident edges.
+- **Not needed.** The record frontier, whose base certificates are missing from the archive, and the B5 branch certificates.
+- **Still a reported input:** the endpoint inequalities of the 66 archived edges. Their contents are certified (`record-content.log`).
+- **Record stages replayed.** For these rows, the record's 948 corners are reproduced exactly from the archived middle-prime-5 base and the archived clauses of the later stages. Only the base lacks certificates.
+- **Next action (Claude):** replay the endpoint inequalities of the 48 `pairwise_permuted_certificate.json` edges and the 18 coincident edges listed in `verification/octic-b22/bypass-clauses.json`.
+  - First read the family's archive audit (`audit_pairwise_permuted.json` and its source, digest `eb36ba89…`) to fix the Padé construction for seeds $aP-bQ=1$ at row distance up to 100 with cofactor scale 200.
+  - Then write an independent ball-arithmetic check, as `octic_squarecentre.endpoint` does for Lemma alt.
+
+**B22 first session done, 5 December 2026 (Claude): at 67376 the pencils and pair alternatives are replayed; only the record frontier remained.**
 
 - **Pencils.** *Replayed certificates.*
   - All 20 interpolation systems are solved exactly. Their nullities range from 2 to 15.
@@ -26,8 +37,7 @@
 - **Content premises of the chain, done.** All 474 premises certify from their recorded $M_0$ (`record-content.log`); 252 are trivial. B12's definition matches the archived content values block for block in both families, Lemma alt and AP triples. *Replayed certificates.*
 - **Pencil 16 regenerated.** Height 15,340 bits, as archived, so all 20 pencils are regenerated. A second CRT step gives ES(8) at $67376$ to $2^{11131760}$.
 - **72226.** Five CRT steps give ES(8) to $2^{72953120}$, and 77 of the 134 B21 corners have cutoffs inside (`verification/octic-b21/cutoffs-72953120.log`).
-- **Next action (Claude):**
-  - Then rerun the chain's endpoint inequalities, as in B9, at the certified range. Replay the frontier refinements from the base frontier (`refine` in `audit_eight_squarecenter_frontier.py`).
+- Superseded by the second session above.
 
 **Q4 done, 5 December 2026.** [Proposition 10](cubic-quotients.md#excluding-every-rational-balanced-sextic) excludes every rational degree-six polynomial family with row-one degrees $(3,3)$ and row-two degrees $(2,2,2)$. Newton sums fix the column shift at $1/2$. The two Bézout quotients must be quadratic, and the outer-label quartic forces their difference to be linear. Comparing it with the middle quadratic then forces centred reflection and the nonsquare discriminant $52$. This is an algebraic proof for that polynomial profile. The index-three problem remains open.
 

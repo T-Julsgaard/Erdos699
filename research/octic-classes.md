@@ -213,6 +213,38 @@ So the content premises of the record chain are replayed certificates. The endpo
 - `python verification/octic-b20/crt-bootstrap.py 67376 4348354 10 1 OUT.json` takes about ten minutes.
 - `python verification/check-octic-67376.py W14/own verification/octic-b22/certified-pencils.json verification/octic-b22/branch-certificates.json 6957356` takes about 15 seconds.
 
+### A frontier for 67376 without the record
+
+*Status: replayed certificates, conditional on the endpoint inequalities of 66 archived edges. Queue item B22, 5 December 2026.*
+
+**What the record rests on.** For the rows $(0,2,1,1)$, the 948 record corners come from a middle-prime-5 base frontier, then the archived pairwise clauses and 51 AP-triple, 66 coincident, 6 product and 49 square-centre-product clauses. Each clause has the form "$u_p>n^{a_p}$ for some listed $p$", where $u_p$ is the cofactor of $p$ on its row. Replaying these stages from the archived files reproduces 582, 665, 806 and 948 corners, exactly as stored. The base has no certificate in the archive: `pairwise_fresh_certificate.json`, `edge37_certificate.json` and four `weighted_product_pade_*` files are missing.
+
+**A shorter route.** `bypass-frontier.py` starts from the single corner $(0,0,0,0)$. It branches on clauses with checked inputs and closes a corner as soon as one of the screen's 583 stored primal solutions has a positive exact gap there. A closed corner is not branched further. Only clauses that change the open set are kept. 162 clauses close every corner:
+
+| Clauses | Number | Inputs |
+| --- | --- | --- |
+| Pair alternatives for $(2,3)$ | 2 | B22, explicit thresholds |
+| `pairwise_permuted_certificate.json` | 48 | archived pairwise Padé edges |
+| `additional_coincident_prime_triples_certificate.json` | 13 | archived coincident edges, 5 and 7 on one row |
+| `coefficient_coincident_prime_triples_certificate.json` | 4 | same |
+| `coefficient_coincident_full_certificate.json` | 1 | same |
+| `own/i8_edges_67376_all98.json` | 94 | square-centre edges, B9 and B12 |
+
+The 590 closing certificates are checked by `check-octic-67376.py`'s exact routine with the certified pencils of B22. Their least gap is $4.6\cdot10^{-6}$, the largest height threshold is 718,507 bits and the largest nonvanishing cutoff is $2^{386751}$. All lie below Chhoda's range $2^{1698583}$. The pencil of degree 155 is not used.
+
+So the record frontier, its 19,335-corner refinement and the B5 branch certificates are not needed at $67376$. *Replayed certificates for the branching and the gaps.*
+
+**What remains.** The square-centre edges were checked in B9, with contents in B12. All 94 pass at $2^{4348354}$ with their certified starts (`edges-status-4348354.json`). The content premises of the 66 archived edges are among the 474 certified from their recorded $M_0$ (`record-content.log`). The endpoint inequalities of those 66 edges are not yet replayed. They use two Padé variants: pairwise edges with seeds $aP-bQ=1$, and the coincident variant. Their archive audits report PASS but are flagged `independently_audited: False`.
+
+The search tried other options first:
+
+- Pair alternatives and square-centre edges alone leave 89,422 open corners.
+- Adding the pairwise edges leaves 3,538, all with $e_5+e_7<1$. The full LP gives gap $0$ at every sampled one of these.
+- The coincident edges, which put 5 and 7 on one row, are therefore needed.
+- The AP-triple, product and square-centre-product families are not.
+
+**Replay.** `python verification/octic-b22/bypass-frontier.py W14 11131760` replays the stored clause list `bypass-clauses.json` in about 15 seconds. With `--search` it rebuilds the list from all candidates. It first runs `check-octic-67376.py` in B22 mode and writes `bypass-frontier.json`.
+
 ### Conditional refinement at 72226
 
 For $n\equiv72226\pmod{88200}$ the prime positions are $(2,1,1,0)$. Lehmer's first-four Pell solution test for the primes $2,3,5,7$ gives exactly eight consecutive smooth seeds with nonempty supports on opposite sides of the split $\{3,5\}\mid\{2,7\}$. The checker enumerates them with integer arithmetic. [Lehmer, Theorem 1](https://doi.org/10.1215/ijm/1256067456)
