@@ -1,0 +1,13 @@
+673 distinct vectors, 31 minimal, least sum 913/1000
+i=17: mu=17, d=198, plain exponent -11, with saving 4.521, tail from 2^153, 204621 nodes, 18s
+i=23: mu=23, d=360, plain exponent -15, with saving 5.999, tail from 2^246, 278887 nodes, 55s
+i=26: mu=26, d=459, plain exponent -17, with saving 6.738, tail from 2^296, 228605 nodes, 95s
+i=27: mu=28, d=513, plain exponent -9, with saving 16.564, tail from 2^137, 61733 nodes, 102s
+i=28: mu=27, d=513, plain exponent 0, with saving 24.651, tail from 2^94, 21647 nodes, 104s
+i=29: mu=29, d=570, plain exponent 10, with saving 36.477, tail from 2^72, 14339 nodes, 105s
+i=30: mu=31, d=630, plain exponent -10, with saving 18.303, tail from 2^160, 79273 nodes, 114s
+i=31: mu=30, d=630, plain exponent 0, with saving 27.390, tail from 2^109, 42015 nodes, 118s
+i=32: mu=32, d=693, plain exponent -21, with saving 8.216, tail from 2^403, 439621 nodes, 205s
+i=33: mu=34, d=759, plain exponent -11, with saving 20.042, tail from 2^183, 96063 nodes, 212s
+i=34: mu=33, d=759, plain exponent 0, with saving 30.129, tail from 2^124, 40111 nodes, 214s
+All i in [17, 23, 26, 27, 28, 29, 30, 31, 32, 33, 34] excluded for n >= 10000000: 1506915 nodes in all, 214s
