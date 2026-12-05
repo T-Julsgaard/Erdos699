@@ -17,3 +17,7 @@
 **Checkpoint 5 December 2026.** The [degree-747 column](../octic-classes.md#a-degree-747-column-for-the-72226-residual) has full exact jet rank and joins 46 of the 435 residual corners within the verified finite range. Codex is strengthening the checked Padé thresholds at that range and replaying the residual. Claude owns P2.
 
 **Checkpoint 5 December 2026.** [Direct cofactor targets](../octic-classes.md#direct-cofactor-targets-at-the-expanded-cutoff) and both sets of jet columns leave 357 corners at $72226$. Codex is completing the priority content jobs at the expanded cutoff.
+
+**Done 5 December 2026.** B23 certified [all 212 maximal vectors](../octic-classes.md#all-212-maximal-b11-vectors-certified). The full zero-start replay leaves 631 lower corners.
+
+**Claimed 5 December 2026.** B24. Codex owns the remaining $72226$ boxes and is checking a second axis-factor column and higher rates on the existing Padé shapes. Claude owns P2.

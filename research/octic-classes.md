@@ -432,6 +432,14 @@ At the joined height $2^{72953120}$, round directly to the greatest checked mult
 
 **Replay.** Add `--retarget` to the 170-edge content and endpoint replay. The retargeting retains the same shapes, rates and certified starts. Use the zero-start branch replay and check both sets of jet columns as above.
 
+#### All 212 maximal B11 vectors certified
+
+The final 71 priority content jobs bring the total to 241 checked B23 clauses, including representatives of **all 212 maximal target vectors** from the original B11 search. Of the 241, 105 start at the original $M_0$ and 136 use a raised start. Every retained endpoint passes at $2^{72953120}$. The 2,016 omitted B11 edges have target vectors covered by these maximal vectors.
+
+With direct cofactor rounding and 167 archive clauses, the zero-start replay gives 12,652 minimal corners. There are 11,921 checked height joins using the regenerated polynomial pool, with largest sufficient cutoff $2^{14304558}$. The B21 and degree-747 columns join 55 and 45 further corners. **631 lower corners remain at $72226$.** Each is in the preceding unresolved region. In the 218-edge checkpoint immediately before the final two batches, 476 lower corners remained. Of those, 101 lie outside the final region. Subdividing the surviving boxes accounts for the higher count.
+
+**Replay.** Certify [the final 71 shapes](../verification/octic-b23/final-priority-shapes.json) with `content-certificate.py` at `100000000 1000 TABLE.npz` and include the result with the preceding 170-edge inputs. Pass `--height-bits 72953120 --retarget --priority PRIORITY.json` to the endpoint checker. The priority file is empty. Follow with the same zero-start branch replay and the two successive jet checks. This closes the B23 content audit. The unresolved boxes still require further arithmetic alternatives or polynomial certificates.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
