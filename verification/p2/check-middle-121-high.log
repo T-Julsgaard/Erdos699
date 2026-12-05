@@ -1,0 +1,11 @@
+i=121: tail from 2^522, 3765 nodes, 1s
+i=141: tail from 2^128, 623 nodes, 3s
+i=161: tail from 2^59, 141 nodes, 4s
+i=181: tail from 2^52, 109 nodes, 4s
+i=201: tail from 2^60, 141 nodes, 5s
+i=221: tail from 2^35, 15 nodes, 6s
+i=241: tail from 2^39, 39 nodes, 6s
+i=261: tail from 2^35, 17 nodes, 6s
+i=281: tail from 2^35, 17 nodes, 6s
+i=289: tail from 2^36, 21 nodes, 6s
+All 121 <= i <= 289 excluded for n >= 1000000000: 26837 bisection nodes in all, 6s
