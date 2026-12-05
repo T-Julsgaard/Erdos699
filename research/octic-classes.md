@@ -440,6 +440,22 @@ With direct cofactor rounding and 167 archive clauses, the zero-start replay giv
 
 **Replay.** Certify [the final 71 shapes](../verification/octic-b23/final-priority-shapes.json) with `content-certificate.py` at `100000000 1000 TABLE.npz` and include the result with the preceding 170-edge inputs. Pass `--height-bits 72953120 --retarget --priority PRIORITY.json` to the endpoint checker. The priority file is empty. Follow with the same zero-start branch replay and the two successive jet checks. This closes the B23 content audit. The unresolved boxes still require further arithmetic alternatives or polynomial certificates.
 
+#### Smaller jet heights in a Newton basis
+
+Let $B_a(T)=\prod_{i<a}(T-s_i)$ with $s_i$ repeating $(0,7,2,5)$. Use the symmetrized products of $B_a(X)B_b(Y)$ as the jet basis. The basis change is integer unit triangular by total degree, so the existing symmetric jet ranks also apply in this basis. Every shifted factor has absolute value at most $n$ at the physical point $(j,n-j)$.
+
+At a grid point $(x,y)$, the sum of absolute Taylor coefficients of $B_a(X)B_b(Y)$ is at most
+\[
+ \prod_{i<a}(1+|x-s_i|)\prod_{i<b}(1+|y-s_i|).
+\]
+For a symmetrized product add the bound with $a,b$ interchanged if $a\ne b$. Sum over the point representatives with positive orders to bound each jet column's Euclidean norm. The product of the largest $r$ column bounds, over the columns in degree $D+1$, bounds all required $r\times r$ minors. Here $r$ is the measured rank in degree $D$. The checker uses the sum of the corresponding integer upper bit bounds.
+
+Multiplication by $X+Y$ has total coefficient weight at most $16$ on a symmetrized basis element, by $TB_a=B_{a+1}+s_aB_a$. Apply Cramer's rule to the corresponding linear combination of jet columns. The numerator minors and the lifted term together cost at most five further bits. The remaining monomial-count and row-loss allowances are those in the ordinary height checker.
+
+This gives 67 B21 joins and 52 degree-747 joins in the 408-clause replay. Thus **612 lower corners remain**, with 19 further joins from the height estimate alone. The degree-747 column's cutoff at its defining corner improves from $2^{36845781}$ to $2^{21900644}$.
+
+**Replay.** Add `--newton-jet-height` to the two successive jet checks for the 408-clause replay.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.

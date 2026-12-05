@@ -135,7 +135,28 @@ def replayed_column_bounds(columns, directory):
     return bounds
 
 
-def jet_column_bounds(column):
+def newton_minor_bits(points, degree, rank):
+    # B_a(X) = product_{i<a} (X-anchors[i mod 4]). Sum the absolute Taylor
+    # coefficients at each point before applying the column Hadamard bound.
+    anchors = (0, 7, 2, 5)
+    products = []
+    for x in range(8):
+        values = [1]
+        for i in range(degree):
+            values.append(values[-1] * (abs(x - anchors[i % len(anchors)]) + 1))
+        products.append(values)
+    column_bits = []
+    for total in range(degree + 1):
+        for a in range(total // 2 + 1):
+            b = total - a
+            norm = sum(products[x][a] * products[y][b] for x, y in points)
+            if a != b:
+                norm += sum(products[x][b] * products[y][a] for x, y in points)
+            column_bits.append((norm - 1).bit_length())
+    return sum(sorted(column_bits, reverse=True)[:rank])
+
+
+def jet_column_bounds(column, newton_height=False):
     """Bound the lifted family from a recorded surjective symmetric jet map."""
     assert column["surjective"] and column["rank"] == column["symmetric_conditions"]
     lines = {
@@ -156,11 +177,14 @@ def jet_column_bounds(column):
 
     counted = 0
     row_bits = 0
+    used_points = []
     for x, y in POINTS:
         if x > y:
             continue
         order = max(0, multiplicities[x + y] - factors.get((0, x), 0) - factors.get((1, y), 0))
         assert order <= degree + 1
+        if order:
+            used_points.append((x, y))
         point_size = max(x, y)
         for k in range(order):
             jets = k + 1 if x < y else k // 2 + 1
@@ -175,7 +199,13 @@ def jet_column_bounds(column):
     # of at most three determinants and the original shifted coefficient.
     determinant = row_bits + rank * (((rank - 1).bit_length() + 1) // 2)
     monomials = (degree + 1) * (degree + 2) // 2
-    return determinant + 3 + (monomials - 1).bit_length()
+    coefficient_bits = determinant + 3
+    if newton_height:
+        # Multiplication by X+Y uses XB_a = B_{a+1} + anchor_a B_a.
+        # Five bits cover the coefficients of this recurrence and subtraction
+        # of the Cramer numerator. Each shifted factor is bounded by n.
+        coefficient_bits = min(coefficient_bits, newton_minor_bits(used_points, degree, rank) + 5)
+    return coefficient_bits + (monomials - 1).bit_length()
 
 
 def row_constant(mu, corner, losses):
@@ -184,9 +214,9 @@ def row_constant(mu, corner, losses):
     return fixed + 8 * sum(mu[r] * Fraction(e, SCALE) for r, e in zip(ROWS, corner))
 
 
-def check_recorded_jets(directory, corners, losses, height):
+def check_recorded_jets(directory, corners, losses, height, newton_height=False):
     columns = [json.loads(path.read_bytes()) for path in sorted(directory.glob("*.json"))]
-    data = [(c["row_multiplicities"], c["column_degree"], jet_column_bounds(c)) for c in columns]
+    data = [(c["row_multiplicities"], c["column_degree"], jet_column_bounds(c, newton_height)) for c in columns]
     thresholds = {}
     for entry in corners:
         corner = entry["corner"]
@@ -211,6 +241,7 @@ def main():
     parser.add_argument("--height-bits", type=int, default=6957362)
     parser.add_argument("--jet-columns", type=Path, action="append", default=[],
                         help="check the open corners using recorded jet columns, in the order given")
+    parser.add_argument("--newton-jet-height", action="store_true", help="use the additional Newton-basis height bound")
     parser.add_argument("--certified-pencils", type=Path, help="use only replayed B22 pencils and verified explicit factors")
     args = parser.parse_args()
 
@@ -250,7 +281,7 @@ def main():
     print(f"At 2^{args.height_bits}: {joined} height joins, maximum cutoff 2^{maximum}.")
     open_corners = frontier["open_corners"]
     for directory in args.jet_columns:
-        jet_cutoffs = check_recorded_jets(directory, open_corners, losses, args.height_bits)
+        jet_cutoffs = check_recorded_jets(directory, open_corners, losses, args.height_bits, args.newton_jet_height)
         open_corners = [entry for entry in open_corners
                         if jet_cutoffs.get(tuple(entry["corner"]), args.height_bits + 1) > args.height_bits]
 

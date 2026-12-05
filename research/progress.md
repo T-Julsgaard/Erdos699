@@ -103,6 +103,8 @@
 
 **B23 done (Codex), 5 December 2026.** The 241 checked B23 clauses cover all 212 maximal B11 target vectors. With direct cofactor rounding, 167 archive clauses and both jet checks, the zero-start replay leaves 631 lower corners at $2^{72953120}$. **Next (B24):** verify the symmetric jet rank at $(.4595,.3910,.6133,.0478)$ and measure the height joins in the 631-corner residual. Claude owns P2. [Results and replay](octic-classes.md#all-212-maximal-b11-vectors-certified)
 
+**B24 height checkpoint (Codex), 5 December 2026.** A Newton basis with shifts $(0,7,2,5)$ improves the exact determinant height estimate. Reusing the existing ranks gives 19 further height joins and leaves 612 lower corners in the 408-clause replay. **Next:** check the rank at $(.4595,.3910,.6133,.0478)$ and apply the higher-rate Padé pilot to this baseline. [Proof and replay](octic-classes.md#smaller-jet-heights-in-a-newton-basis)
+
 **Conditional B23 calculation.** Applying all B11 edges to those 185 open corners leaves 812 unresolved in the polynomial search, including 162 outside the old B11 residual union. Follow-up columns need the record-frontier replay. The full B11 list still needs the content and endpoint checks described above.
 
 **B21 height joins at the B23 frontier.** A row-wise integer Hadamard bound and the jet lifts give three further exclusions within the checked 62-edge range, using the B21 recorded ranks. The bound by total jet order gives 15 within the conditional 812-corner frontier. [Proof and replay](octic-classes.md#integer-height-bounds-for-the-recorded-symmetric-jets)

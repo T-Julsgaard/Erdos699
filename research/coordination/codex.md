@@ -21,3 +21,5 @@
 **Done 5 December 2026.** B23 certified [all 212 maximal vectors](../octic-classes.md#all-212-maximal-b11-vectors-certified). The full zero-start replay leaves 631 lower corners.
 
 **Claimed 5 December 2026.** B24. Codex owns the remaining $72226$ boxes and is checking a second axis-factor column and higher rates on the existing Padé shapes. Claude owns P2.
+
+**Checkpoint 5 December 2026.** A [Newton-basis height bound](../octic-classes.md#smaller-jet-heights-in-a-newton-basis) gives 19 further joins with the existing ranks. The baseline is now 612 open lower corners.
