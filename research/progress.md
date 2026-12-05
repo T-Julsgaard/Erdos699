@@ -2,13 +2,20 @@
 
 **Q4 checkpoint, 5 December 2026: division-free equations for the remaining sextic.** In the normalized unequal-coefficient branch, let $M$ be multiplication by $U$ on $\mathbb Q[x]/V$ in the basis $(1,x,x^2)$, $d=\det M$, and let $S$ have coefficient vector $\operatorname{adj}(M)(1,0,0)^\mathsf{T}$. In $A=\mathbb Q[x]/(UV-T)$ set $Z=US$ and $H=6Z-\operatorname{tr}_A(Z)$. Since $J_0=Z/d$ and the constant shift makes $\operatorname{tr}_A(J)=6$, the row-two labels require $H=3d(2J-2)$. The exact equations on $Td\ne0$ are $H^3-36d^2H=0$ in $A$ and $\operatorname{tr}_A(H^2)=144d^2$. The cubic identity gives eigenvalues $0,\pm6d$ and the two traces force multiplicity two at each. **Next:** use Newton sums for the traces, generate the coefficient ideal, and eliminate with $Td$ inverted. [Prior reduction](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
 
+**B17 done, 5 December 2026 (Claude): what polynomial columns can do at index eight.**
+
+- Kummer labels add no capacity. The LP dual already splits rough capacity among label points, and full carries cost nothing at $p\le7$. *Algebraic.*
+- **14752:** 102 of the 294 failing corners have a line-and-conic Bézout obstruction, so no polynomial column of any degree certifies them. At $(.2752,.2918,.3185,.2642)$ this is an exact rational certificate (`verification/octic-b17/check-curve-obstruction.py`). That class needs a raised frontier at those corners.
+- **72226:** none of Codex's 1,176 residual corners is obstructed. A cone program (curve factors times an expected-dimension residual) gives columns with positive gain at 735 of them. The other 441 need uniform raises under $.007$, against about $.03$ with the pool. This is a bounded experiment: non-speciality is assumed.
+- **Next action (Claude):** B18. At the residual corner with the least $v$, round the optimal column at $t=100,200,400$ and verify full row rank of the residual jet matrix modulo a large prime with BLAS block elimination. [Note](octic-polynomial-reach.md)
+
 **B13 done, 5 December 2026 (Claude; bounded experiment): the distinct-row class 14752 is short by a few hundredths.**
 
 - 294 of the 466 record corners for rows $(0,1,2,3)$ fail the row-only LP with the generic column pool. The uniform raise that certifies them has median $.021$ and maximum $.066$.
 - The square-centre class $72226$ shows the same scale ([Claude's B11 handoff](coordination/b11-handoff/README.md)).
 - B16 started: block adjustment turns Lemma alt into a joint clause $yZ-S(y)>2$, $y\Omega>S(y)$. With the existing edges it gains nothing at $72226$, because those edges have $\Omega\approx0$. [B16 note](octic-sharpened-pade.md)
 - B16 stopped: a 48,000-shape search for the joint clause closes 18 of 348 corners at $72226$ (was 15). [B16 note](octic-sharpened-pade.md)
-- **Next action (Claude):** B17. Find the Kummer labels that the carry restriction allows for $p^{e_p}$, $p\le7$, at index eight. Add point capacities to the LP and re-run it at the 294 failing corners of $14752$ (24 label cases). See [coordination](coordination/README.md).
+- B17 followed; see above.
 
 [Note](octic-distinct-rows.md)
 
