@@ -4,8 +4,10 @@ The edge input comes from check-octic-72226-envelope.py --edges. Positive LP
 solutions are checked in rational arithmetic and use the recorded nonvanishing
 metadata. With --record-frontier the replay starts at the 902 record corners,
 before the 470 exploratory edges used to obtain the 348 unresolved corners.
-With --open-corners-from it refines only the open corners from a previous
-replay. The report does not verify the Padé content or polynomial premises.
+With --inherited-frontier it starts at the 674 corners before the earlier 52
+square-centre edges. With --open-corners-from it refines only the open corners
+from a previous replay. The report does not verify the Padé content or
+polynomial premises.
 """
 
 import argparse
@@ -141,18 +143,21 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, help="stop after this many LP checks")
     start = parser.add_mutually_exclusive_group()
     start.add_argument("--record-frontier", action="store_true", help="start from the 902 record corners")
+    start.add_argument("--inherited-frontier", action="store_true", help="start from the 674 corners before the record")
     start.add_argument("--open-corners-from", type=Path, help="start from the open corners in a previous output")
     args = parser.parse_args()
     data = json.loads((args.archive / "own/i8_screen_new2110.json").read_bytes())
     screen_data, = data["results"]
     assert tuple(screen_data["rows"]) == ROWS and len(screen_data["bad"]) == 348
     corners = screen_data["bad"]
-    if args.record_frontier:
-        record = json.loads((args.archive / "weighted89_eight_squarecenter_certified_frontier.json").read_bytes())
+    if args.record_frontier or args.inherited_frontier:
+        filename = ("weighted89_eight_postquad_frontier.json" if args.inherited_frontier else
+                    "weighted89_eight_squarecenter_certified_frontier.json")
+        record = json.loads((args.archive / filename).read_bytes())
         assert record["denominator"] == SCALE and tuple(record["primes"]) == PRIMES
         row, = (row for row in record["by_rows"] if tuple(row["rows"]) == ROWS)
         corners = row["frontier"]
-        assert len(corners) == 902
+        assert len(corners) == (674 if args.inherited_frontier else 902)
     elif args.open_corners_from:
         snapshot = json.loads(args.open_corners_from.read_bytes())
         corners = [entry["corner"] for entry in snapshot["open_corners"]]

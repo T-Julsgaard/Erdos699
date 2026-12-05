@@ -13,7 +13,7 @@ import json
 from functools import cache
 from fractions import Fraction
 from itertools import combinations_with_replacement
-from math import floor, prod
+from math import comb, floor, prod
 from pathlib import Path
 
 
@@ -127,11 +127,15 @@ def jet_column_bounds(column):
         if x > y:
             continue
         order = max(0, multiplicities[x + y] - factors.get((0, x), 0) - factors.get((1, y), 0))
-        jets = order * (order + 1) // 2 if x < y else (order + 1)**2 // 4
-        counted += jets
-        # A symmetric monomial has at most two terms. Each jet entry is
-        # bounded by twice (max(x,y)+1)^degree, using the binomial theorem.
-        row_bits += jets * (1 + ((max(x, y) + 1)**degree - 1).bit_length())
+        assert order <= degree + 1
+        point_size = max(x, y)
+        for k in range(order):
+            jets = k + 1 if x < y else k // 2 + 1
+            counted += jets
+            # Vandermonde bounds the product of the two binomial factors
+            # by comb(degree, k). At the origin only coefficient terms survive.
+            term_bound = comb(degree, k) * point_size**(degree - k) if point_size else 1
+            row_bits += jets * (1 + (term_bound - 1).bit_length())
     assert counted == rank
     # A square minor has rank many entries per row. Cramer's rule lifts a
     # basis under multiplication by X+Y. Three extra bits absorb the sums
