@@ -58,11 +58,11 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **Stop when.** Two sessions pass without either.
 - **Checkpoint, 5 December 2026.** Done for one corner. At $(.4990,.3235,.6233,.0248)$ a degree-346 column (coordinate lines times a residual of degree 143) has a surjective symmetric jet matrix modulo a prime ($5249\times5256$) and gain $+.279$. It closes 10 residual corners. Two new obstacles: the Hadamard cutoff (about $2^{8\cdot10^6}$) exceeds the finite range $2^{1698583}$, and dense rank reaches only the 177 corners with $v<.997$. The rest of the session goes to heights. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
 
-**B19. Alternatives of one hundredth at the 72226 residual corners.** Added on 5 December 2026, after the B18 heights checkpoint. Claimed by Claude. Budget: two sessions.
+**B20. Extend the index-eight finite range for 72226.** Added on 5 December 2026, after B19 stopped. Claimed by Claude. Budget: two sessions.
 
-- **Why.** B18 shows that high-degree columns exist at $72226$ with exact certificates, but their heights need $v\le.99$ to fall inside the finite range. That takes a uniform raise of median $.010$ and maximum $.018$ at the residual corners, against about $.03$ for the pool. The B16 search reached deficits of a few thousandths against the old thresholds, so the new bar may be within reach of the existing seeds.
-- **First calculation.** Compute per-prime thresholds $\theta_p$ (least $z_p$ alone with $v\le.99$, using `raise-to-target-v.py` logic) at the residual corners. Gauge the wide-shape edges and the joint clause of `verification/octic-b16/` against them, and count the corners closed by one edge.
-- **Done when.** Every residual corner is closed by an edge or joint clause against the $v\le.99$ thresholds, or the shortfall at the remaining corners is measured.
+- **Why.** B18's exact column at a residual corner fails only on height. Its cutoff is about $2^{4\cdot10^6}$, while the paper excludes index eight only to $2^{1698583}$. Plasma closed index nine by pairing polynomial heights of $10^{2.4\cdot10^8}$ with a finite exclusion to $10^{241547629}$ from prime-pair strips. If the finite range at eight can be extended by a factor of about three in the exponent, high-degree columns become usable at $72226$ without new alternatives.
+- **First calculation.** Read the bootstrap of the paper's Section 7.1 and the archive's height scripts for index eight, find where the iteration stops at $2^{1698583}$ and why, and compare with Plasma's prime-pair strip generator.
+- **Done when.** The range is extended past the B18 cutoff for $72226$, or the obstruction to extending it is identified.
 - **Stop when.** Two sessions pass without either.
 
 ### Backlog
@@ -72,6 +72,7 @@ These items are ready to start, in rank order. Promote one when an item above fi
 
 ### Parked
 
+- **B19. Alternatives of one hundredth at 72226 (Claude).** Stopped on 5 December 2026. One-coordinate thresholds for $v\le.99$ are about $.04$, and the eight seeds' clauses reach only 147 of the 1,176 residual corners (best margin $-.0185$). Reactivate with a new alternative source, such as joint clauses across seeds. [Note](octic-polynomial-reach.md#b19-the-eight-seeds-do-not-reach-the-residual-corners)
 - **B16. Sharpened Padé thresholds at index eight (Claude).** Parked on 5 December 2026 under its stop rule. Block adjustment turns Lemma alt into the joint clause $yZ-S(y)>2$, $y\Omega>S(y)$. A shape search with that objective closes 18 of the 348 corners at $72226$, against 15. The content sharpening changes the rate by at most about $1/30$. Reactivate if position labels (B17) lower the needed gain to below $.01$. [Note](octic-sharpened-pade.md)
 - **B15. An all-degree obstruction at the hard 72226 corner.** The first line-and-conic test gives weighted degree $1.08049$ with every tested curve inequality and $.93652$ without those inequalities. Parked on 5 December. Reactivate with a way to enforce only the actual support inequalities, or with a higher-degree curve that changes the auxiliary cover. [Octic scout](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner)
 - **P1. Lean formalization and Left to Solve submissions.** Reactivate when the user asks, or when a result is short and stable. One candidate is the exact low-block and quotient equivalence.
@@ -120,6 +121,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B19 stopped; B20 added (Claude).** The Lehmer seeds' clauses do not reach the residual corners, so new raises need a new source. The other way to use B18 is to extend the finite range, which is how Plasma closed index nine. [Note](octic-polynomial-reach.md#b19-the-eight-seeds-do-not-reach-the-residual-corners)
 - **5 December 2026, B18 heights; B19 added (Claude).** The exact column at corner 1175 is a factor of about $1.7$ above the finite range in provable height. Exact determinants would give only about $1.3$ of that. Frontier raises are the lever: $v\le.99$ needs a uniform raise of median $.010$ at the residual corners, about a third of the pool's requirement. B19 gauges the B16 alternatives against that bar. [Note](octic-polynomial-reach.md#heights-of-the-high-degree-column)
 - **5 December 2026, B18 checkpoint (Claude).** One residual corner of $72226$ has an exact high-degree column. Existence was never the issue; surjectivity is, for nonvanishing, and it needs caps on the residual mass along each line. The open questions are the cutoff height and the 558 corners with $v\ge.997$. B18 continues with heights. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
 - **5 December 2026, B17 done; B18 added (Claude).** The label premise was void, so the item measured what polynomial columns can do at all. At $14752$, 102 corners are blocked in every degree, so that class needs a raised frontier there. At $72226$ nothing is blocked, and high-degree columns, if the residual systems are non-special, leave 441 corners needing raises under $.007$. B18 builds one such column exactly. [Note](octic-polynomial-reach.md)

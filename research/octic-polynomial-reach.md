@@ -99,6 +99,16 @@ Across the 1,176 residual corners, take the cone value $v\le.99$ as a proxy for 
 
 **Where this leaves 72226.** No polynomial barrier exists. High-degree columns with exact certificates exist. To close the class at all heights they need new alternatives of about one hundredth at the residual corners, a target three times smaller than before. The B16 tools (joint clause, wide shapes) reached deficits of a few thousandths against the old thresholds. They are now worth re-running against these thresholds.
 
+## B19: the eight seeds do not reach the residual corners
+
+*5 December 2026 (Claude). Bounded experiment.*
+
+`verification/octic-b19/thresholds-v99.py` computes, at each of the 1,176 residual corners, the least value of each coordinate alone that brings $v\le.99$. The median raises are $(.040,.044,.044,.034)$ for $(2,3,5,7)$, with maxima about $.075$. These are larger than the pool's one-coordinate thresholds of about $.03$ (Codex's B14 at the hard corner). High-degree columns gain from raises spread over several primes, as in the uniform gauge, not from one coordinate at a time. A single edge raises one coordinate per child, so it gains little from them.
+
+The B16 shape search was re-run against these thresholds. That is `verification/octic-b16/joint-clause-search.py`, now taking a threshold file, with four runs of 400 shapes per seed, $c\le120$, $e\le5c$. Only **147 of the 1,176** residual corners lie in the excluded region of any sampled clause. The best axis margin is $-.0185$, and the median among those 147 is $-.040$. By Lehmer's theorem these eight seeds are all the smooth seeds for the split $\{3,5\}\mid\{2,7\}$, so their two-term Padé alternatives are exhausted at this frontier. New raises at $72226$ need a different source: joint clauses across sources, as in Plasma's 790 clauses at nine, or finite-height information.
+
+**Heights by another route.** Plasma's index-nine proof needs polynomial heights of $10^{2.4\cdot10^8}$ and closes the gap with an unconditional finite exclusion to $10^{241547629}$, built from prime-pair strips. At index eight the finite range is the paper's $2^{1698583}$. Extending it to about $2^{4\cdot10^6}$ would make the B18 column at corner 1175 sufficient as it stands. That is B20.
+
 ## Replay
 
 All scripts are in `verification/octic-b17/` and run from that folder, with NumPy, SciPy, SymPy and cvxpy (Clarabel).

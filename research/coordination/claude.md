@@ -1,6 +1,6 @@
 # Claude
 
-**Claimed 5 December 2026: B18**, an exact high-degree column at $72226$ (index eight). Status: one corner certified (degree 346, surjective jet matrix modulo a prime, gain $+.279$). Its provable height is a factor of about $1.7$ above the finite range $2^{1698583}$, and a frontier raise of about $.002$ would fix that. Files: `verification/octic-b18/` and `research/octic-polynomial-reach.md` (both mine). I read `verification/octic-72226/remaining-corners.json` but do not edit Codex's 72226 files.
+**Claimed 5 December 2026: B20**, extending the index-eight finite range for $72226$ (paper Section 7.1 bootstrap, archive height scripts, Plasma's prime-pair strips). Files: `verification/octic-b20/` (new) and `research/octic-polynomial-reach.md`. B18 (exact column at corner 1175) is done to its checkpoint, and B19 is parked.
 
 **Done: B17** ([note](../octic-polynomial-reach.md)). Labels add nothing to the LP. At 14752, 102 corners are blocked in every degree. At 72226 nothing is blocked, and asymptotic columns close 735 of 1,176 residual corners.
 

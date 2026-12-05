@@ -1,9 +1,16 @@
+"""B16/B19 shape search. Usage (from verification/octic-b16): python joint-clause-search.py SEED NSAMPLES CMAX EMULT [THETA.json] [OUT.json]
+For each random shape (c<=CMAX, e<=EMULT*c) of the eight 72226 seeds, the block-adjusted joint clause of
+joint-clause-gauge.py is tested at every corner; the margin is the least, over the clause primes, of its exit along
+that coordinate minus the threshold theta_p. Corners with margin >= 0 are closed by one clause."""
 import json, sys, random
 import numpy as np
-src = open('b16gauge.py').read().split("th = json.load")[0]
+src = open('joint-clause-gauge.py').read().split("th = json.load")[0]
 exec(src)
 RS, NS, CMAX, EM = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-th = json.load(open('C:/Users/T_J/Documents/GitHub/Research/Erdos699/research/coordination/b11-handoff/theta.json'))['corners']
+TH = sys.argv[5] if len(sys.argv) > 5 else '../../research/coordination/b11-handoff/theta.json'
+th = json.load(open(TH))
+th = th['corners'] if isinstance(th, dict) else th
+th = [r for r in th if all(x is not None for x in r['theta'].values())]
 rnd = random.Random(RS)
 best = np.full(len(th), -10 ** 9); bestedge = [None] * len(th)
 for P, Q in seeds():
@@ -29,5 +36,5 @@ for P, Q in seeds():
                     worst = min(worst, hi - tht[p])
             if worst > best[i]: best[i] = worst; bestedge[i] = (P, Q, c, d, e, round(om, 4), round(Z, 3))
     print(P, Q, 'corners with margin >= 0:', int((best >= 0).sum()), 'median best', int(np.median(best)), flush=True)
-json.dump(dict(best=best.tolist(), edges=bestedge), open(f'b16s_{RS}.json', 'w'))
+json.dump(dict(best=best.tolist(), edges=bestedge), open(sys.argv[6] if len(sys.argv) > 6 else f'b16s_{RS}.json', 'w'))
 print('done', flush=True)
