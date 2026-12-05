@@ -1,0 +1,4 @@
+664582 primes below 10000121, 0s
+86141 prime gaps longer than 29; largest gap 154
+rows 982566, checks 8399756, exact fallbacks 0, failures 0 [], 235s
+For every n < 10000000 and i in 29,35-120 with 2i < n: a prime in (n-i, n] or Corollary S with exact U_i(n).
