@@ -128,6 +128,15 @@ A heuristic count supports finiteness but proves nothing. At height near $h$ the
 
 So the first route to B4, the rows alone, meets the index-five obstruction. The remaining route is a column restriction beyond the size model. In the pattern $(2,1,0)$, rows zero through two carry the cubic column model of index three: $Q_0\mid j,k$, $u_3\mid H,H_1$, and the row-two groups split as $C_0,B,C_2$, with $H-H_1=3^bu_3$. In the cubic case the corresponding difference is $\lambda Q_1$ with $\lambda\le3$. Here it carries the growing power $3^b$.
 
+**Session two: the cubic column identities.** *Status: algebraic identities and a size count. B4 is parked under its stop rule.* Put $A=C_0C_2$ and $G=Q_0^2A$. The labels give $G\mid H$ and $u_3B^2\mid H_1$. Here $Q_0^2\mid H$ because $Q_0\mid j,k$, and $u_3$ divides both $H$ and $H_1$. Write $H=u_3Gr$ and $H_1=u_3B^2e$. Then
+
+$$
+Gr-B^2e=3^b,\qquad n-2=2^aAB,\qquad n=2\cdot5^cQ_0,\qquad D^2=n^2-4u_3Gr.
+\tag{6}
+$$
+
+At index three the right side of the first equation is $\lambda\le3$, and bounded $(e,r)$ gave the genus-one quartics of Proposition 6. Here the size model makes both parameters large. The product behind (2) gives $(jk)^{10}\ge F(j,k)\ge c\,h^{12}(u_5^8u_3^7u_2^6)$, so at the hard profile $H=jk\ge c\,h^{1.886}$ and $j\ge c\,h^{.886}$. Hence $r\ge c\,h^{.596}$ and $e\ge c\,h^{.906}$, using $A,B\le u_2$. No parameter of (6) is bounded. Every sector of bounded quotients is empty at large heights, and (6) keeps three independent $S$-units. So neither route of B4 gives a curve or a Thue–Mahler equation.
+
 ## Replay and exact row enumeration
 
 Run `node verification/check-six-seven-bridge.mjs` for the multiplicities, constants and point weights. To replay the rational leaf and source margins, give the checker the directory containing the pinned files `erdos_699_index_7_effective.json`, `erdos_699_index_7_relaxed_sources.json`, and `erdos_699_index_7_polynomial_bounds.json`. Retrieve the first two through Git LFS at revision `6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d`. The third is a regular file. The checker verifies their SHA-256 digests. This verifies one rational leaf and its pointwise source comparison. The full seven replay is still outstanding.

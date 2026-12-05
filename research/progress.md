@@ -8,9 +8,15 @@
 
 [Algebraic families](cubic-quotients.md#algebraic-families-that-every-square-test-retains) · [Replay](../verification/check-cubic-outer-allocations.mjs)
 
-**B4 session one, 5 December:** at index six, in the pattern $(2,1,0)$, the rows are the $S$-unit pair $5^cQ_0-2^{a-1}u_2=1$, $2\cdot5^cQ_0-3^bu_3=1$. Bounded cofactors are effectively finite. At the hard box, cofactors near $h^{.31}$ make Matveev's bound fail by a factor of about $.31K\log\log h$ with $K<1.6\cdot10^{11}$, the index-five obstruction. The configurations form a two-parameter family in $(a,c)$, and (2)–(4) add only inequalities. [S-unit form](six-seven-bridge.md#the-inverse-configurations-as-s-unit-equations)
+**B4 stopped, 5 December 2026: index six is parked as P7.**
 
-**Next action:** B4 session two. Rows zero through two carry the cubic column model, with $H-H_1=3^bu_3$. Write the analogue of (30) and test whether the hard box bounds any of its parameters. [Research queue](attack-plan.md#active-queue)
+- In the pattern $(2,1,0)$ the rows are the $S$-unit pair $5^cQ_0-2^{a-1}u_2=1$, $2\cdot5^cQ_0-3^bu_3=1$. Bounded cofactors are effectively finite (standard reduction).
+- At the hard box, cofactors near $h^{.31}$ make Matveev's bound fail by a factor of about $.31K\log\log h$, with $K<1.6\cdot10^{11}$. This is the index-five obstruction. The configurations form a two-parameter family in $(a,c)$.
+- The cubic column identities (6) carry $3^b$ where index three had $\lambda\le3$. The size product forces $H\ge c\,h^{1.886}$, so their parameters satisfy $r\ge c\,h^{.596}$ and $e\ge c\,h^{.906}$, and none is bounded.
+
+[S-unit form and column identities](six-seven-bridge.md#the-inverse-configurations-as-s-unit-equations)
+
+**Next action:** B5 at index eight. At each of the 32 open corners at $67376\bmod88200$, choose the exponents of $\prod_sH_s^{a_s}$ by linear programming to maximize the gain that replaces (1) of the octic note, and record which corners get a positive gain. [Research queue](attack-plan.md#active-queue)
 
 **B2 stopped, 5 December 2026: the cubic sector of bounded $bd$ is parked as P6.**
 
