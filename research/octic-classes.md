@@ -189,7 +189,9 @@ The next 12 content jobs bring the checked list to 110 edges. The replay from th
 
 With 122 checked edges, the same starting frontier gives 3,864 corners, 3,439 positive gaps joined below $2^{6957362}$ under the archived pencil bounds, and three more B21 height joins. The largest polynomial cutoff is $2^{2414195}$, and 422 corners remain open in this subdivision.
 
-**Replay.** Certify the shapes in `verification/octic-b23/inherited-pilot-shapes.json` at the same $10^8$ range and include the results with the earlier batches. The first 12 and first 24 shapes give the 98-edge and 110-edge checkpoints. The full file gives 122 edges. Run `python verification/check-octic-72226-branches.py W14 RETAINED.json --inherited-frontier --output INHERITED.json`, then run the polynomial height checker on `INHERITED.json` with the recorded B21 columns.
+With 134 checked edges, the same starting frontier gives 4,020 corners, 3,644 positive gaps joined below $2^{6957362}$ under the archived pencil bounds, and three more B21 height joins. The largest polynomial cutoff is $2^{1457092}$, and 373 corners remain open in this subdivision.
+
+**Replay.** Certify the shapes in `verification/octic-b23/inherited-pilot-shapes.json` at the same $10^8$ range and include the results with the earlier batches. The first 12, 24 and 36 shapes give the 98-edge, 110-edge and 122-edge checkpoints. The full file gives 134 edges. Run `python verification/check-octic-72226-branches.py W14 RETAINED.json --inherited-frontier --output INHERITED.json`, then run the polynomial height checker on `INHERITED.json` with the recorded B21 columns.
 
 To resume an interrupted content run, use `python verification/octic-b23/resume-content.py JOBS.json TABLE.npz WORKDIR` with the original priority jobs and directory of completed results. The script reuses completed matching certificates and writes each new completed batch atomically. Pass the resulting certificates to the endpoint checker before replaying the frontier.
 
