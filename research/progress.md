@@ -7,7 +7,9 @@
 
 [Quotient and remainder](cubic-quotients.md#quotient-and-remainder-of-the-column)
 
-**Next action:** B9 needs the user's approval to install python-flint. Until then take B10: combine Proposition 8 and the divisibilities (32) with the two-adic bounds (19)–(22). [Research queue](attack-plan.md#active-queue)
+**B10, 5 December:** Proposition 8 and (32) follow from the labels on rows one and two, so the relaxed family (29) satisfies them; no range of columns is excluded without new row-zero input. [Cubic note](cubic-quotients.md#quotient-and-remainder-of-the-column)
+
+**Next action:** B9 needs the user's approval to install python-flint. Until then take Q1: integrate the $m=99$ Jacobi probe for family II, with constant $19\cdot76876523$. [Research queue](attack-plan.md#active-queue)
 
 **B8 done, 5 December 2026: every corner of the stored 67376 frontier has an exact certificate.**
 

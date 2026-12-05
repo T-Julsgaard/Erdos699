@@ -59,7 +59,7 @@ Consequently $R>\min\bigl(j/12,\sqrt{(n-1)/12}\bigr)$: the remainder of $n$ modu
 
 1. The dcanter64 band $T=R+2(Q-1)\le16$ has $Q\le9$ and $R\le14$. Proposition 8 then gives $n\le3\cdot13\cdot15+1=586$, far below the dyadic reduction $h\ge61$. So their band claim at three is implied here. Their stronger statement, with no dyadic input, is a finite check that was not replayed.
 2. Each fixed pair $(Q,R)$ with $R\ne1$ leaves only rows with $n\le3|R-1|(Q+R-1)+1$. Any family of columns with bounded quotient and remainder is therefore excluded at large heights.
-3. The bound is a size condition on row one alone. It does not yet interact with (19)–(22), which bound the two-adic column orders. Combining them is a possible next step, recorded in the queue.
+3. The divisibilities (32) on rows one and two follow from the low labels alone. So every relaxed column satisfies them, and Proposition 8 cannot exclude a range of columns by itself. The rational family (29) is an example: all 5,555 admissible members with $y\le10^5$ satisfy Proposition 8, with $Q=2$ and $R/j\ge.6459$ (B10, 5 December 2026, a bounded check). The only row-zero content of (32) is $g\mid R$, and (19)–(22) bound $g$ through $B$ and the two-adic orders without involving $R$. A range exclusion therefore needs a row-zero input beyond $g\mid R$, as B1 already indicated.
 
 ## Lifts on the row at $n-1$
 
