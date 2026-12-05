@@ -1,0 +1,3 @@
+sieve to 215000000: 11862268 primes, 1s
+1/1 [29, 13, 14] G=6.621 T=975: certified from m=1950 (recorded M0 1950, 0 failing m), finite blocks 39845, middle min margin 0.7402, tail margin 0.7663
+1 of 1 shapes certified

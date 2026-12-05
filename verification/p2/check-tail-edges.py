@@ -1,10 +1,12 @@
 """P2: the tails n >= 2^(10^6) of the small indices, from the archive's 41 Pade alternatives on the primes up to 13.
 
-Input: verification/p2/tail-edges.json, copied from the archive's w14/i14_graph_certificate.json (seeds, shapes,
-targets, content exponents G and starts M0; nothing computed there is used except Z, for comparison).
+Input: verification/p2/tail-edges.json and tail-edges-46.json, copied from the archive's w14/i14_graph_certificate.json
+(41 alternatives) and w14/relaxed_graph_certificate.json (46): seeds, shapes, targets, content exponents G and starts
+M0. Nothing computed there is used except Z, for comparison.
 
-1. Content premises. tail-content.json (verification/octic-b12/content-certificate.py, log tail-content.log) certifies
-   log D_m >= G m for m >= 2000 at all 41 shapes. The script checks each edge's (shape, G, M0) against it.
+1. Content premises. tail-content.json, tail-content-46.json and tail-content-1950.json (verification/octic-b12/
+   content-certificate.py, logs alongside) certify log D_m >= G m from the recorded M0 at all 84 shapes, with M0 >= 2T
+   (T = 975 for the one shape with M0 = 1950). The script checks each edge's (shape, G, M0) against it.
 2. Endpoint inequalities. The constants Omega, Z, kappa1, kappa, tau_v, L_v of the archive's general unequal-degree
    Pade lemma (w14/unbalanced_pade_audit.tex, reported) are recomputed in ball arithmetic by constants() and
    the helpers of verification/octic-b22/check-archived-edges.py, loaded from that file without running it. Its
@@ -44,12 +46,13 @@ for (P, Q, shape, G) in [(9, 8, (19, 12, 15), F(37, 10)), (8, 7, (13, 9, 6), F(3
     ours, ref = G_["constants"](1, P, 1, Q, shape, G), G_["endpoint"](P, Q, shape, G)
     assert abs(ours["omega"] - ref.omega) < arb(10) ** -50 and abs(ours["Z"] - ref.z) < arb(10) ** -50
 
-data = json.loads((HERE / "tail-edges.json").read_text())
-cert = json.loads((HERE / "tail-content.json").read_text())
+EDGESETS = ["tail-edges.json", "tail-edges-46.json"]       # 41 (i14 graph) and 46 (relaxed graph) alternatives
 premises = set()
-for r in cert["results"]:
-    if r["status"] == "PASS" and r["M0_certified"] <= r["M0"]:
-        premises.add((tuple(r["shape"]), str(r["G"]), int(r["M0"])))
+for name in ["tail-content.json", "tail-content-46.json", "tail-content-1950.json"]:
+    for r in json.loads((HERE / name).read_text())["results"]:
+        # certified from the recorded start, which must be at least 2T for the prime-interval minorant
+        if r["status"] == "PASS" and r["M0_certified"] <= r["M0"] and r["M0"] >= 2 * r["T"]:
+            premises.add((tuple(r["shape"]), str(r["G"]), int(r["M0"])))
 Hn = 10 ** 6 * arb(2).log()
 # Rows in the tail are n - r with r < i <= 25 and n >= 2^(10^6), so log(n / X) < 2^(-999990) for every row X: this
 # replaces the log 2 loss of check_edge (where rows were only known to exceed n/2).
@@ -79,11 +82,11 @@ def endpoint(a, P, b, Q, sides, shape, G, M, targets):
 clauses = []
 least_large = least_margin = None
 zdiff = 0.0
-for e in data["edges"]:
+for e in [x for name in EDGESETS for x in json.loads((HERE / name).read_text())["edges"]]:
     p, q = e["p"], e["q"]
     a, P, b, Q = e["seed"]
     shape, G, M = tuple(e["shape"]), F(e["G"]), int(e["M0"])
-    assert (shape, str(e["G"]), M) in premises and M >= 2000, ("content premise", shape)
+    assert (shape, str(e["G"]), M) in premises, ("content premise", shape)
     pP = p if P % p == 0 else q                      # the seed may be recorded in either orientation
     pQ = q if pP == p else p
     sides = {pP: ("P", factor(P, (pP,))[pP]), pQ: ("Q", factor(Q, (pQ,))[pQ])}
@@ -121,7 +124,7 @@ def graph_min(primes):
 PR = [2, 3, 5, 7, 11, 13, 17, 19, 23]
 lf = {}
 for i in [10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24, 25]:
-    small = [p for p in PR if p < i and p <= 13]
+    small = [p for p in PR if p < i]
     s = sum(1 for p in PR if p < i)
     delta, ncl = graph_min(small)
     kappa = 2 * i // 3

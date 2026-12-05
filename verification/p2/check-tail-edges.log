@@ -1,15 +1,15 @@
-41 edges pass at n >= 2^(10^6): least large-m margin 0.0405, least endpoint margin 0.297; largest |Z - archive Z| = 0
-i=10: primes [2, 3, 5, 7], 16 clauses, graph minimum 0.8029, exponent -1.7739: exponent not positive
-i=11: primes [2, 3, 5, 7], 16 clauses, graph minimum 0.8029, exponent 1.8319: tail closed for n >= 2^(10^6)
-i=12: primes [2, 3, 5, 7, 11], 32 clauses, graph minimum 1.2358, exponent -0.9346: exponent not positive
-i=13: primes [2, 3, 5, 7, 11], 32 clauses, graph minimum 1.2358, exponent 2.8296: tail closed for n >= 2^(10^6)
-i=14: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent -2.5600: exponent not positive
-i=15: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 2.3600: tail closed for n >= 2^(10^6)
-i=16: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 6.9000: tail closed for n >= 2^(10^6)
-i=18: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 2.7400: tail closed for n >= 2^(10^6)
-i=19: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 8.2800: tail closed for n >= 2^(10^6)
-i=20: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent -3.8000: exponent not positive
-i=21: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 3.1200: tail closed for n >= 2^(10^6)
-i=22: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 9.6600: tail closed for n >= 2^(10^6)
-i=24: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 3.5000: tail closed for n >= 2^(10^6)
-i=25: primes [2, 3, 5, 7, 11, 13], 41 clauses, graph minimum 1.4600, exponent 11.0400: tail closed for n >= 2^(10^6)
+87 edges pass at n >= 2^(10^6): least large-m margin 0.0405, least endpoint margin 0.297; largest |Z - archive Z| = 0
+i=10: primes [2, 3, 5, 7], 44 clauses, graph minimum 1.0200, exponent 0.1800: tail closed for n >= 2^(10^6)
+i=11: primes [2, 3, 5, 7], 44 clauses, graph minimum 1.0200, exponent 4.2200: tail closed for n >= 2^(10^6)
+i=12: primes [2, 3, 5, 7, 11], 73 clauses, graph minimum 1.3630, exponent 0.7190: tail closed for n >= 2^(10^6)
+i=13: primes [2, 3, 5, 7, 11], 73 clauses, graph minimum 1.3630, exponent 4.3560: tail closed for n >= 2^(10^6)
+i=14: primes [2, 3, 5, 7, 11, 13], 83 clauses, graph minimum 1.4600, exponent -2.5600: exponent not positive
+i=15: primes [2, 3, 5, 7, 11, 13], 83 clauses, graph minimum 1.4600, exponent 2.3600: tail closed for n >= 2^(10^6)
+i=16: primes [2, 3, 5, 7, 11, 13], 83 clauses, graph minimum 1.4600, exponent 6.9000: tail closed for n >= 2^(10^6)
+i=18: primes [2, 3, 5, 7, 11, 13, 17], 84 clauses, graph minimum 1.5646, exponent 4.7274: tail closed for n >= 2^(10^6)
+i=19: primes [2, 3, 5, 7, 11, 13, 17], 84 clauses, graph minimum 1.5646, exponent 10.1628: tail closed for n >= 2^(10^6)
+i=20: primes [2, 3, 5, 7, 11, 13, 17, 19], 87 clauses, graph minimum 1.8000, exponent 3.0000: tail closed for n >= 2^(10^6)
+i=21: primes [2, 3, 5, 7, 11, 13, 17, 19], 87 clauses, graph minimum 1.8000, exponent 10.6000: tail closed for n >= 2^(10^6)
+i=22: primes [2, 3, 5, 7, 11, 13, 17, 19], 87 clauses, graph minimum 1.8000, exponent 16.8000: tail closed for n >= 2^(10^6)
+i=24: primes [2, 3, 5, 7, 11, 13, 17, 19, 23], 87 clauses, graph minimum 1.8000, exponent 12.0000: tail closed for n >= 2^(10^6)
+i=25: primes [2, 3, 5, 7, 11, 13, 17, 19, 23], 87 clauses, graph minimum 1.8000, exponent 19.2000: tail closed for n >= 2^(10^6)
