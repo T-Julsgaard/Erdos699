@@ -1,0 +1,4 @@
+1. F = L A(u,v), G = L B(u,v): degree <= 111, order >= 16 >= 16 at all 55 points
+2. Res_v(A,B) has degree 144 and no root u <= -1 (R(-1-t) has coefficients of one sign)
+3. max L1 norm of A, B: 2^78 <= H < 2^79
+4. (n-9)^176 4^27 > H (10!)^16 n^175 at n = 2^404 and beyond: no bad triple with i = 10, 2^404 <= n <= 2^(10^6)
