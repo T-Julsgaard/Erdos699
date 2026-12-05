@@ -464,6 +464,14 @@ The 420 verified clauses produce 12,458 minimal corners from zero. The regenerat
 
 **Replay.** Certify [the 12 higher rates](../verification/octic-b23/higher-rate-72226-shapes.json) with `content-certificate.py` at `100000000 1000 TABLE.npz`. Add its output to the full 241-edge endpoint replay with `--retarget`, then use the zero-start branch replay and both jet checks with `--newton-jet-height`.
 
+#### A second exact axis-factor column
+
+At $(.4595,.3910,.6133,.0478)$ use row orders $(154,133,162,171,137,114,98,86)$ and paired coordinate factors with orders $(73,61,49,26)$ at shifts zero through three. The degree-269 symmetric residual jet matrix is square and has **rank $18,360$ modulo $2147483629$**. Lifting by one degree gives degree 688, with weighted gain $3721/10000$ at the defining corner. Its sufficient cutoff there is $2^{27467563}$ using the row height bound or $2^{16170148}$ using the Newton basis.
+
+The new column supplies four additional joins in the 420-clause Newton-height replay. They occur at lower corners $(.4450,.3977,.5896,.0650)$, $(.4557,.3937,.6133,.0478)$, $(.4566,.3926,.6133,.0478)$ and $(.4729,.3905,.6233,.0238)$. The largest sufficient cutoff is $2^{60168963}$. **586 lower corners remain.**
+
+**Replay.** Run `python verification/octic-b23/check-axis-jet.py verification/octic-b23/axis-jet-4595-candidate.json COLUMN.json`. The [checked column](../verification/octic-b23/columns/4595-3910-6133-478.json) is in the B23 column directory used by the height replay. The [cone scout](../verification/octic-b23/scout-axis-cone.py) and [integer scout](../verification/octic-b23/scout-axis-integer.py) use NumPy, SciPy and Clarabel to find candidate row orders using curve-load and trace constraints. The rank check verifies the chosen matrix separately.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.

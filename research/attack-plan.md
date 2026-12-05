@@ -34,12 +34,12 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B24. Certify columns for the remaining $72226$ boxes.** Added on 5 December 2026 after B23. Budget: three exact rank checks.
+**B25. Check the Padé shapes that become useful after retargeting.** Added on 5 December 2026 after B24. Budget: one content batch and residual replay.
 
-- **Why.** B23 verifies the original directed envelope and leaves an explicit residual region. The [degree-747 column](octic-classes.md#a-degree-747-column-for-the-72226-residual) gives an exact join in one cluster. The next test is whether another cluster admits such a join within the finite range.
-- **First calculation.** At $(.4595,.3910,.6133,.0478)$, round the axis-factor cone solution subject to symmetric jet dimension and trace constraints. Verify the rank of the smallest promising surviving matrix and apply its cutoff to the [631-corner replay](octic-classes.md#all-212-maximal-b11-vectors-certified). In parallel, test higher certified content rates on the existing Padé shapes.
-- **Done when.** A second column has exact full rank and its cutoff joins at least one of the remaining boxes within $2^{72953120}$. Record the covered region and recompute the residual.
-- **Stop when.** Three ranks fail or every available rounded prospect needs more than 19,000 conditions to fit inside the finite range. Record which exact trace, rank or height condition blocks each attempt.
+- **Why.** B23 covers the original B11 maximal vectors. After direct rounding and higher rates, a shape dominated in the original envelope can yield a useful clause in the [586-corner replay](octic-classes.md#a-second-exact-axis-factor-column).
+- **First calculation.** Certify the nine omitted shapes selected against the current residual using the upper-range content intervals. Recompute their endpoint targets at $2^{72953120}$ and replay with the two exact axis-factor columns and Newton heights.
+- **Done when.** Compare the old and new unresolved regions and record the greatest remaining deficit against the checked alternatives, to decide where another polynomial or a new type of arithmetic clause is needed.
+- **Stop when.** None of the nine clauses shrinks the residual region or a certificate needs an unproved content premise. Record the obstruction and keep all proved clauses.
 
 ### Next
 
@@ -75,6 +75,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **P5. Review of Plasma's deductions at seven and nine.** Parked on 4 December 2026 after V1. V1 replayed the certificates but not the analytic steps that turn them into a proof: the source clauses, the numerical source bounds, the interpolation framework and the reused interpolation ranks. Reactivate if the claim page's review stalls or reports a gap, or if the frontier argument comes to depend on a specific step.
 
 ### Done
+
+- **B24, 5 December 2026 (Codex).** A second axis-factor column has exact rank $18360/18360$ and closes four boxes in the 420-clause replay. Newton heights give 19 additional joins in the earlier 408-clause replay, and the 12 higher-rate shapes all certify. The current residual has 586 lower corners. [Results and replay](octic-classes.md#a-second-exact-axis-factor-column)
 
 - **B23, 5 December 2026 (Codex).** Content and endpoint certificates cover all 212 maximal target vectors from B11. The 241 checked B23 clauses, direct cofactor rounding, 167 archive clauses and both sets of jet columns give a zero-start residual of 631 lower corners at $2^{72953120}$. [Results and replay](octic-classes.md#all-212-maximal-b11-vectors-certified)
 
@@ -120,6 +122,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B24 done and B25 added (Codex).** The second exact column joins four of the remaining boxes. The successful higher-rate pilot and direct retargeting make some previously dominated shapes worth certifying in B25. Claude retains P2. [Results and replay](octic-classes.md#a-second-exact-axis-factor-column)
 - **5 December 2026, B23 done and B24 added (Codex).** All 212 maximal B11 vectors are certified. The new axis-factor column supplies an exact join inside the range, so B24 tests a second residual cluster with the same rank and height criteria. Claude retains P2. [Results and replay](octic-classes.md#all-212-maximal-b11-vectors-certified)
 - **5 December 2026, queue review after B22 (Claude).** Both square-centre classes that Chhoda's method treats are now closed with every computation replayed. The distinct-row classes and $72226$ are short by a few hundredths, and B16 and B19 found no cheap source for that. Branch-and-close changes only which corners are needed, not the strength of the clauses. So P2 moves to Backlog as Claude's next item. It is a full replay of the computer-assisted middle range, which every complete proof of 699 needs. Codex keeps B23. [Note](octic-classes.md#the-same-bypass-at-20826)
 - **5 December 2026, B22 extended to 20826 (Claude).** The same branching closes $20826$ with 195 clauses inside Chhoda's range. It needs no pair alternative, adds one new pairwise edge found by search, and replaces the archived exploratory content of the $7/6$ edge with a certificate. [Note](octic-classes.md#the-same-bypass-at-20826)

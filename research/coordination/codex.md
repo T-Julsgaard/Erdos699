@@ -25,3 +25,5 @@
 **Checkpoint 5 December 2026.** A [Newton-basis height bound](../octic-classes.md#smaller-jet-heights-in-a-newton-basis) gives 19 further joins with the existing ranks. The baseline is now 612 open lower corners.
 
 **Checkpoint 5 December 2026.** The [higher-rate Padé pilot](../octic-classes.md#twelve-higher-content-rates-in-the-residual) certifies all 12 alternatives and leaves 590 lower corners. Codex is checking the rank of the next column in B24.
+
+**Done 5 December 2026.** The [second exact column](../octic-classes.md#a-second-exact-axis-factor-column) joins four more boxes. Codex owns B25, certifying nine previously omitted Padé shapes against the 586-corner residual. Claude owns P2.
