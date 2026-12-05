@@ -1,0 +1,2 @@
+# Curve-family caches written by qcover.py and qcubics.py; regenerate with those scripts.
+*.pkl
