@@ -133,6 +133,30 @@ with $M_p=p^{v_p(n-r_p)}$ and the class constants $C_p$ (for $72226$: $C_2=2^{-3
 
 **Consequence for B18.** The corner-1175 column has column-Hadamard height about $1.18\cdot10^6$ bits. The bounded factors of the non-maximal rows add about $10^4$ more. With gain $.279$ its cutoff is about $\log_2n\approx4.3\cdot10^6$, inside the new range. So this residual corner is closed at all heights. That is conditional on the residual frontier's premises (Codex's content premises and joins) and on a full accounting of the constants, which a checker still has to record. More generally, heights stop being the constraint at index eight: each CRT step is cheap, and the method applies to every class.
 
+## B21: exact columns cover 134 residual corners
+
+*5 December 2026 (Claude). Replayed certificates (rank modulo a prime) on the residual frontier, which is conditional on its premises.*
+
+`verification/octic-b21/greedy-cover.py cone-values-72226.json .997 16000` repeats one step: take the uncovered residual corner of least cone value $v<.997$, find the least $t$ (step 25) whose rounded symmetric column has positive gain and a surjective symmetric jet matrix with at most 16,000 conditions, and mark every residual corner where that column's gain is positive. It tried 68 corners and certified 18 columns, of degrees 321 to 674, which cover **134 of the 1,176 residual corners**. `check-cover.py` rechecks every gain in integers (units of $10^{-4}$) and that each column records full rank modulo $2147483629$.
+
+| Column at corner | $t$ | Degree | Conditions | Corners covered |
+|---:|---:|---:|---:|---:|
+| 4 | 675 | 671 | 14,875 | 34 |
+| 1159 | 500 | 497 | 11,024 | 24 |
+| 385 | 675 | 674 | 15,743 | 18 |
+| 949, 436 | 600, 675 | 598, 674 | 13,799, 15,744 | 8 each |
+| 13 others | 325–625 | 321–620 | 4,486–15,749 | 42 |
+
+**Heights.** A covered corner closes at all heights only when its cutoff, about $(\log_2H+10^4)/\text{gain}$ bits, lies inside the verified range. `cutoffs.py` recomputes each column's column-Hadamard bound $\log_2H$, which ranges from $9.3\cdot10^5$ bits ($t=325$) to $7.6\cdot10^6$ ($t=675$). The gains at the corners a column covers are often tiny. Only 8 of the 134 corners (1153–1159 and 1175) have cutoffs below $2^{6957362}$. The median cutoff is $2^{5.9\cdot10^7}$, and the largest is $2^{6.2\cdot10^{10}}$. Further CRT steps would bring in 16, 25, 39, 55 and 77 corners at $1.1$, $1.8$, $2.9$, $4.6$ and $7.4\cdot10^7$ bits. *Estimate, not a full constant accounting.*
+
+The cover stalls at $v\approx.9964$. Of the remaining 50 corners tried, 46 need more than 16,000 conditions before the gain turns positive, and four (851, 852, 853, 1016) have positive gain but rank deficit 1 or 2 (records in `failed/`).
+
+**Why the deficit.** `left-kernel.py 851 675 0` finds a single dependency, supported on the lines $X=0$ and $Y=3$ and their mirrors. Each of these lines carries residual load exactly $D+1=250$, which the per-curve cap allows. But a symmetric polynomial restricted to $XY(X-3)(Y-3)=0$ has only $n_{\rm sym}(D)-n_{\rm sym}(D-4)=498$ degrees of freedom, against $499$ conditions. The parallel lines $X=0$ and $X=3$ meet at infinity, so the leading coefficients of the two restrictions agree. The rounding saturates many lines at once (at 851: both coordinate pairs, $X=3$, $Y=3$ and the row $X+Y=4$), so the asymptotic curve caps are effectively binding. Leaving two units of slack per line costs about $1.5$ in gain. Recovering that needs $t\approx1100$ and about 40,000 conditions, beyond dense rank.
+
+**Castelnuovo peeling is too wasteful alone.** If a line carries load at most $D+1$, surjectivity in degree $D$ follows from surjectivity of the residual (multiplicities lowered by one on the line) in degree $D-1$. A peeling sequence is an exact certificate with no matrix. But greedy peeling at corner 4 (`line-peeling.py 4 T`) needs slack 19, 36 and 70 at $t=675$, 1350 and 2700, a constant 7% of the degree, against a margin of $1-v\approx.35\%$. Pure line peeling therefore never certifies these columns. A hybrid does not rescue it. `hybrid-peeling.py 4 1350 0,1,2` peels symmetric line pairs, rows and the diagonal with exact symmetric trace counts, taking the least waste first and stopping when the monomial surplus runs out. At $t=1350$ (gain $2.647$), spending one or two units of the gain as degree slack lowers the 60,015 symmetric conditions only to 42,422 or 36,090. Dense rank at that size needs about 15–30 GB and hours per column on this machine (32 GB, flint), for a band of corners with $v$ between $.9964$ and about $.997$.
+
+So dense columns close the corners with $v\lesssim.9964$ and stop there. The other 1,042 residual corners need either a certificate that scales (B22) or new alternatives (the 441 corners with $v=1$).
+
 ## Replay
 
 All scripts are in `verification/octic-b17/` and run from that folder, with NumPy, SciPy, SymPy and cvxpy (Clarabel).
@@ -144,3 +168,5 @@ All scripts are in `verification/octic-b17/` and run from that folder, with NumP
 - `make-obstruction-certificate.py` builds the rational certificate, and `check-curve-obstruction.py curve-obstruction-14752.json` verifies it exactly.
 
 For 14752 the frontier is the `by_rows` entry $(0,1,2,3)$ of `w14/weighted89_eight_postquad_frontier.json`. `frontier-72226-bad.json` holds the 348 screen corners of the B11 handoff. The residual frontier is Codex's `verification/octic-72226/remaining-corners.json`.
+
+B21 scripts run from the repository root: `verification/octic-b21/greedy-cover.py VALUES VMAX CMAX` (resumes from `cover.json`; log in `greedy.log`), `check-cover.py`, `cutoffs.py [RANGE_BITS]` (writes `cutoffs.json`, about 40 minutes), `left-kernel.py CORNER T SLACK`, `line-peeling.py CORNER T` and `hybrid-peeling.py CORNER T SLACKS`. Setting the environment variable `CAPSLACK` in `verification/octic-b18/jet-rank-sym.py` leaves that many units of slack in every curve cap; the default 0 reproduces the recorded columns.

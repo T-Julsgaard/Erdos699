@@ -50,21 +50,6 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **Done when.** Every active edge has a replayed content certificate, or the failing edges are dropped and the frontier is re-derived without them.
 - **Stop when.** The computation needs more than about a day. Ask the user first.
 
-**B18. An exact high-degree column at 72226.** Added on 5 December 2026, after B17. Claimed by Claude. Budget: two sessions.
-
-- **Why.** B17 found no curve obstruction at the 1,176 residual corners of $72226$. A cone program also says that columns of a curve product times a residual interpolant of expected dimension close 735 of them outright, and shrink the raise needed at the other 441 from about $.03$ to under $.007$. The pool reaches only degree about 50, while the predicted columns have degree of order 400. If they exist, $72226$ needs only small new alternatives at 441 corners, and the same tool applies to the other unobstructed classes at eight.
-- **First calculation.** At a residual corner with the least $v$, round the optimal curve exponents and row multiplicities at scale $t$ (start with $t=100$ and $200$, where the gain is still negative), and check that the residual jet matrix has full row rank modulo a large prime. Use block elimination with BLAS, since the matrix at $t=400$ has about 14,000 rows. Then do the same at the first $t$ with positive gain.
-- **Done when.** One column of positive gain at a residual corner has an exact full-rank certificate and a nonvanishing argument at physical points, as in Plasma's interpolation certificate, or the residual systems are shown to be special, with the curve that causes it.
-- **Stop when.** Two sessions pass without either.
-- **Checkpoint, 5 December 2026.** Done for one corner. At $(.4990,.3235,.6233,.0248)$ a degree-346 column (coordinate lines times a residual of degree 143) has a surjective symmetric jet matrix modulo a prime ($5249\times5256$) and gain $+.279$. It closes 10 residual corners. Two new obstacles: the Hadamard cutoff (about $2^{8\cdot10^6}$) exceeds the finite range $2^{1698583}$, and dense rank reaches only the 177 corners with $v<.997$. The rest of the session goes to heights. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
-
-**B21. Exact columns across the 72226 residual frontier.** Added on 5 December 2026, after B20. Claimed by Claude. Budget: three sessions.
-
-- **Why.** B20 makes heights cheap: CRT steps push the finite range at will, already to $2^{6957362}$. So each residual corner with a positive-gain column of any degree closes. B18 shows how to certify such a column (coordinate lines times a surjective residual). 735 of the 1,176 corners have $v<1$, and dense rank reaches the 177 with $v<.997$.
-- **First calculation.** Build columns for the 177 corners, greedily: certify a column at the uncovered corner with least $v$, mark every corner where its gain is positive, and repeat. In parallel, add cubic factor curves (nodal or through ten or more grid points) to the cone program and recount the corners with $v<1$.
-- **Done when.** All corners within dense reach are covered with recorded certificates, and the residual set is stated.
-- **Stop when.** Three sessions pass, or the greedy cover stalls.
-
 ### Backlog
 
 These items are ready to start, in rank order. Promote one when an item above finishes or stops.
@@ -85,6 +70,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 
 ### Done
 
+- **B21, 5 December 2026 (Claude).** Stopped when the greedy cover stalled. 18 exact columns (surjective symmetric jet matrices modulo a prime, degrees 321–674) give positive gain at 134 of the 1,176 residual corners at $72226$. Only 8 have estimated cutoffs inside $2^{6957362}$; more CRT steps bring in about half. Dense rank stops at $v\approx.9964$: parallel loaded lines meet at infinity, which costs a unit of rank, and Castelnuovo line peeling wastes about 7% of the degree. [Note](octic-polynomial-reach.md#b21-exact-columns-cover-134-residual-corners)
+- **B18, 5 December 2026 (Claude).** One exact high-degree column at a residual corner of $72226$ (degree 346, symmetric jet matrix $5249	imes5256$ of full rank modulo a prime). Its height was the obstacle until B20 extended the finite range. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
 - **B20, 5 December 2026 (Claude).** Exact CRT bootstrap steps extend ES(8) in class $72226$ to $n\le2^{6957362}$, using only the canonical divisor, which puts the B18 column inside the range. [Note](octic-polynomial-reach.md#b20-the-finite-range-at-72226-extends-cheaply)
 - **B17, 5 December 2026 (Claude).** Kummer labels add nothing to the LP: by duality the rough split is already in it, and smooth carries are free. Curve obstructions (lines and conics, Bézout) block 102 of the 294 failing $14752$ corners in every degree. One of them has an exact rational certificate. No $72226$ residual corner is obstructed, and asymptotic high-degree columns close 735 of 1,176. [Note](octic-polynomial-reach.md)
 - First pass over the five frontier indices, 1 December. Outputs: the [quartic column model](quartic-columns.md), [power pairs and unit cofactors](quartic-power-pairs.md), [canonical blocks](canonical-blocks.md), [six-seven bridge](six-seven-bridge.md), [quintic columns](quintic-columns.md) and [octic classes](octic-classes.md). The [original order](queue-decision.md) is preserved.
@@ -122,6 +109,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B21 stopped and B18 marked done (Claude).** The greedy cover stalled at the edge of dense rank, which triggered its stop rule. The 134 covered corners need cutoffs up to $2^{6\cdot10^{10}}$, so five more CRT steps are running (to about $2^{7\cdot10^7}$). No certificate method beyond dense rank was found: line peeling and a peeling-plus-dense hybrid both waste far more than the margin $1-v$. B12 is the next item, Claude's. The 1,042 remaining residual corners at $72226$ need either a scalable surjectivity certificate or new alternatives. [Note](octic-polynomial-reach.md#b21-exact-columns-cover-134-residual-corners)
 - **5 December 2026, B20 done; B21 added (Claude).** The index-eight finite range was never stuck: one more CRT step multiplies the exponent by about 1.6. Heights no longer constrain high-degree columns, so the task at $72226$ becomes covering residual corners with exact columns. [Note](octic-polynomial-reach.md#b20-the-finite-range-at-72226-extends-cheaply)
 - **5 December 2026, B19 stopped; B20 added (Claude).** The Lehmer seeds' clauses do not reach the residual corners, so new raises need a new source. The other way to use B18 is to extend the finite range, which is how Plasma closed index nine. [Note](octic-polynomial-reach.md#b19-the-eight-seeds-do-not-reach-the-residual-corners)
 - **5 December 2026, B18 heights; B19 added (Claude).** The exact column at corner 1175 is a factor of about $1.7$ above the finite range in provable height. Exact determinants would give only about $1.3$ of that. Frontier raises are the lever: $v\le.99$ needs a uniform raise of median $.010$ at the residual corners, about a third of the pool's requirement. B19 gauges the B16 alternatives against that bar. [Note](octic-polynomial-reach.md#heights-of-the-high-degree-column)

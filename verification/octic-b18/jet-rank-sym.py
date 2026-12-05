@@ -16,6 +16,7 @@ from math import comb
 HERE = os.path.dirname(os.path.abspath(__file__))
 CK, t, SLACK = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 NORANK = len(sys.argv) > 4 and sys.argv[4] == "norank"
+CAPSLACK = int(os.environ.get("CAPSLACK", "0"))   # default 0 reproduces the B18/B21 columns
 P = 2147483629
 ARGS = sys.argv[:]
 cwd = os.getcwd(); os.chdir(os.path.join(HERE, "..", "octic-b17"))
@@ -38,7 +39,8 @@ def evaluate(mm, aa):
     need = nsym_cond(R); D = 0
     while nsym_mon(D) <= need: D += 1
     load = Inc.T @ R                                     # residual mass on each listed curve
-    D = max(D, int(max(np.ceil((load - 1) / deg))))      # restriction to a curve of degree d imposes <= d*D+1 conditions
+    D = max(D, int(max(np.ceil((load - 1 + CAPSLACK) / deg))))  # restriction to a curve of degree d imposes <= d*D+1 conditions;
+    # CAPSLACK > 0 leaves room for unions of curves (parallel lines meet at infinity, so k loaded lines lose ~k(k-1)/2)
     D += SLACK
     return float(capv @ mm) - int(deg @ aa) - D - 1, R, need, D
 mm = np.floor(m.value * t + 1e-9).astype(int)
@@ -100,4 +102,4 @@ if os.environ.get("OUTJSON"):
                "curve_exponents": {str([PTS[i] for i in curves[l][0]]): int(aa[l]) for l in np.nonzero(aa)[0]},
                "curve_degree": int(deg @ aa), "residual_degree": int(DG), "column_degree": int(deg @ aa) + int(DG) + 1,
                "gain": gain, "symmetric_conditions": int(need), "symmetric_monomials": len(mons), "rank": int(rk),
-               "prime": P, "surjective": bool(int(rk) == int(need))}, open(os.environ["OUTJSON"], "w"))
+               "prime": P, "capslack": CAPSLACK, "surjective": bool(int(rk) == int(need))}, open(os.environ["OUTJSON"], "w"))

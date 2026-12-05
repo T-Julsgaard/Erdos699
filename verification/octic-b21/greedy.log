@@ -4,3 +4,66 @@ corner 1165 v=0.99391: column t=375 degree 371 gain 0.149 conditions 5926 -> cov
 corner 1159 v=0.99450: column t=500 degree 497 gain 0.730 conditions 11024 -> covers 24 new, total 40
 corner 1032 v=0.99531: column t=475 degree 470 gain 0.018 conditions 8368 -> covers 1 new, total 41
 corner 1088 v=0.99542: column t=525 degree 522 gain 0.281 conditions 10705 -> covers 2 new, total 43
+corner 1033 v=0.99556: column t=500 degree 497 gain 0.165 conditions 9407 -> covers 1 new, total 44
+corner 873 v=0.99575: column t=575 degree 571 gain 0.289 conditions 11225 -> covers 3 new, total 47
+corner 1137 v=0.99599: column t=550 degree 547 gain 0.148 conditions 13452 -> covers 7 new, total 54
+corner 949 v=0.99603: column t=600 degree 598 gain 0.288 conditions 13799 -> covers 8 new, total 62
+corner 1117 v=0.99604: column t=575 degree 571 gain 0.203 conditions 13222 -> covers 4 new, total 66
+corner 1130 v=0.99627: column t=575 degree 571 gain 0.102 conditions 14399 -> covers 1 new, total 67
+corner 1129 v=0.99640: column t=600 degree 597 gain 0.106 conditions 15372 -> covers 2 new, total 69
+corner 1016 v=0.99643: no surjective positive-gain column within 16000 conditions
+corner 1076 v=0.99648: column t=600 degree 597 gain 0.038 conditions 14160 -> covers 2 new, total 71
+corner 1111 v=0.99649: column t=625 degree 620 gain 0.109 conditions 15749 -> covers 3 new, total 74
+corner 4 v=0.99649: column t=675 degree 671 gain 0.226 conditions 14875 -> covers 34 new, total 108
+corner 851 v=0.99651: no surjective positive-gain column within 16000 conditions
+corner 852 v=0.99659: no surjective positive-gain column within 16000 conditions
+corner 853 v=0.99664: no surjective positive-gain column within 16000 conditions
+corner 1127 v=0.99675: no surjective positive-gain column within 16000 conditions
+corner 1073 v=0.99675: no surjective positive-gain column within 16000 conditions
+corner 385 v=0.99677: column t=675 degree 674 gain 0.048 conditions 15743 -> covers 18 new, total 126
+corner 1070 v=0.99678: no surjective positive-gain column within 16000 conditions
+corner 854 v=0.99682: no surjective positive-gain column within 16000 conditions
+corner 921 v=0.99682: no surjective positive-gain column within 16000 conditions
+corner 1126 v=0.99683: no surjective positive-gain column within 16000 conditions
+corner 1107 v=0.99683: no surjective positive-gain column within 16000 conditions
+corner 453 v=0.99684: no surjective positive-gain column within 16000 conditions
+corner 1125 v=0.99684: no surjective positive-gain column within 16000 conditions
+corner 1124 v=0.99687: no surjective positive-gain column within 16000 conditions
+corner 554 v=0.99687: no surjective positive-gain column within 16000 conditions
+corner 402 v=0.99687: no surjective positive-gain column within 16000 conditions
+corner 331 v=0.99687: no surjective positive-gain column within 16000 conditions
+corner 588 v=0.99688: no surjective positive-gain column within 16000 conditions
+corner 622 v=0.99688: no surjective positive-gain column within 16000 conditions
+corner 1123 v=0.99689: no surjective positive-gain column within 16000 conditions
+corner 1122 v=0.99689: no surjective positive-gain column within 16000 conditions
+corner 42 v=0.99691: no surjective positive-gain column within 16000 conditions
+corner 660 v=0.99691: no surjective positive-gain column within 16000 conditions
+corner 436 v=0.99691: column t=675 degree 674 gain 0.017 conditions 15744 -> covers 8 new, total 134
+corner 187 v=0.99691: no surjective positive-gain column within 16000 conditions
+corner 3 v=0.99692: no surjective positive-gain column within 16000 conditions
+corner 1121 v=0.99692: no surjective positive-gain column within 16000 conditions
+corner 487 v=0.99693: no surjective positive-gain column within 16000 conditions
+corner 917 v=0.99693: no surjective positive-gain column within 16000 conditions
+corner 254 v=0.99694: no surjective positive-gain column within 16000 conditions
+corner 43 v=0.99694: no surjective positive-gain column within 16000 conditions
+corner 1120 v=0.99695: no surjective positive-gain column within 16000 conditions
+corner 164 v=0.99696: no surjective positive-gain column within 16000 conditions
+corner 470 v=0.99696: no surjective positive-gain column within 16000 conditions
+corner 13 v=0.99697: no surjective positive-gain column within 16000 conditions
+corner 386 v=0.99697: no surjective positive-gain column within 16000 conditions
+corner 571 v=0.99697: no surjective positive-gain column within 16000 conditions
+corner 231 v=0.99697: no surjective positive-gain column within 16000 conditions
+corner 2 v=0.99698: no surjective positive-gain column within 16000 conditions
+corner 89 v=0.99698: no surjective positive-gain column within 16000 conditions
+corner 27 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 521 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 647 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 20 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 604 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 538 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 665 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 1119 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 52 v=0.99699: no surjective positive-gain column within 16000 conditions
+corner 589 v=0.99700: no surjective positive-gain column within 16000 conditions
+corner 623 v=0.99700: no surjective positive-gain column within 16000 conditions
+done; covered 134
