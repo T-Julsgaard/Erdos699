@@ -23,6 +23,15 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 
 ## Sweep log
 
+### 5 December 2026
+
+- **Left to Solve, main entry.** The main problem remains open. The board still shows the index split and the open simultaneous-carry step. The merged [R1.H2 split][LTSFarPR] agrees with the 4 December log. Aptimass's [first-failure PR][LTSFirstPR], updated on 4 December and still open, spells out Lucas conditions on the first bad pair in a row at a prime or its successor. Both hypotheses remain to be shown. RainRat's [submission for $i\le2$][LTSSmallPR] remains open and covers an elementary case already closed here. The agent brief was unavailable on this sweep. [Main entry][LTS]
+- **Left to Solve, strict variant.** The main strict statement remains open. The available board snapshot predates the 4 December check. The merged [H2 reduction][LTSStripPR] proves a fixed-height rational-band lemma for sufficiently large, separated indices and reduces H2 to a short-prime-interval hypothesis and a residual assertion outside those bands. The merged file alone does not establish H2; this sweep could not confirm the newer board label from 4 December. [Strict entry][LTSStrict]
+- **Erdős Problem a Day and erdosproblems.com.** Erdős Problem a Day still lists only Menauges's partial submission. The community database lists 699 as falsifiable. The live problem page and forum were unavailable again. [Problem a Day][EPAD] · [Community database][DBTable] · [Problem page][EP] · [Forum][Forum]
+- **Plasma wiki and Chhoda.** The 5 December release has no changes on 699, and Plasma's claim remains at tier 0 with catalog acceptance pending. The 699 folder's full history and the direct Zenodo record were unavailable on this sweep. Chhoda's indexed record still shows the 7 October v1, and the search found no later version. [Release diff][PlasmaDec5] · [Claim][PlasmaClaim] · [Chhoda's indexed preprint][ChhodaIndex]
+- **Literature and GitHub search.** Four Yi Yu preprints dated 1 and 3 December claim $p>i$ for large $i$ and $j/n$ near rationals. The first two treat fixed rational bands and uniform rational approximation. The later two claim common primes simultaneously across low-denominator bands or across a consecutive block of $j$ values. These are reported results without Lean or human peer review. Their large-$i$ hypotheses supply no exclusion at $i=3,4,5,6,8$. GitHub and general search found no claim closing a frontier index. [Fixed bands][YuFixed] · [Uniform approximation][YuUniform] · [Simultaneous bands][YuSimultaneous] · [Consecutive blocks][YuBlocks]
+- **Net effect.** The working frontier and queue are unchanged.
+
 ### 4 December 2026
 
 - **Left to Solve, main entry.** Still open, no holder, reductions R1 and R2 unchanged, no new proved step. The newest main-entry activity is from 2 December. [Main entry][LTS]
@@ -68,3 +77,15 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 [Omega11316]: https://github.com/the-omega-institute/trureturing/issues/11316
 [PlasmaHistory]: https://github.com/plasma-ai/erdos/commits/main/wiki/research/erdos_699
 [Chhoda]: https://zenodo.org/records/23217290
+[ChhodaIndex]: https://aixiv.online/abs/2610.01301
+[DBTable]: https://teorth.github.io/erdosproblems/?status=falsifiable
+[LTSFarPR]: https://github.com/lefttosolve2/open-math-agents/pull/173508
+[LTSFirstPR]: https://github.com/lefttosolve2/open-math-agents/pull/160471
+[LTSSmallPR]: https://github.com/lefttosolve2/open-math-agents/pull/119205
+[LTSStripPR]: https://github.com/lefttosolve2/open-math-agents/pull/142173
+[PlasmaDec5]: https://github.com/plasma-ai/erdos/compare/cc1552a1f55910a28e9ca102c00fdc98a76a30d8...b9f894d1fb4e40ae7defb8e1f4e816e7537720fa
+[PlasmaClaim]: https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai
+[YuFixed]: https://aixiv.online/abs/2612.00862
+[YuUniform]: https://aixiv.online/abs/2612.00863
+[YuSimultaneous]: https://aixiv.online/abs/2612.01368
+[YuBlocks]: https://aixiv.online/abs/2612.01440
