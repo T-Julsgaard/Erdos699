@@ -408,6 +408,14 @@ From $(0,0,0,0)$ the 313 checked clauses give 6,138 minimal corners. Exact ratio
 
 **Replay.** Certify `verification/octic-b23/quota-reset-shapes.json` with the same $10^8$ range and B12 table, and include it with the earlier results in the 146-edge endpoint replay at `--height-bits 72953120`. Run `python verification/octic-b23/check-archive-clauses.py W14 ARCHIVED.json` with the eight listed source certificates from the archive's `w14`. Concatenate the `edges` arrays in the two results. Run `python verification/check-octic-72226-branches.py W14 COMBINED.json --zero-frontier --certified-pencils verification/octic-b22 --output ZERO.json` and `python verification/check-octic-72226-joins.py W14 ZERO.json --certified-pencils verification/octic-b22 --jet-columns verification/octic-b21/columns --height-bits 72953120`.
 
+#### Twenty-four more checked Padé clauses at $72226$
+
+The next 24 completed content jobs give 170 B23 clauses at $2^{72953120}$. With the same 167 archive clauses, the zero-start replay leaves 7,988 minimal corners. There are 7,507 polynomial height joins with the regenerated pencils, with largest sufficient cutoff $2^{1465009}$. The recorded symmetric jets join 46 of the remaining 481 corners, leaving **435**.
+
+Each of the 435 lower corners is coordinatewise at or above one of the previous 366. Of the prior 366, 199 remain and 167 lie outside the new region, so the union of unresolved boxes is strictly smaller. Of the 435 current lower corners, 210 already satisfy every B11 target vector and need a further inequality or a new column. Here a corner denotes the lower endpoint of the box in all four cofactor coordinates.
+
+**Replay.** Certify [the 24 additional shapes](../verification/octic-b23/expanded-pilot-shapes.json) with `content-certificate.py` at `100000000 1000 TABLE.npz` and include the result in the preceding endpoint replay. The 337 clauses then feed the same zero-start branch, regenerated-pencil and recorded-jet checks.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
