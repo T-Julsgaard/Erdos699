@@ -7,6 +7,7 @@ bound and nonvanishing are the hypotheses recorded in the archive.
 """
 
 import argparse
+import ast
 import hashlib
 import json
 from functools import cache
@@ -101,11 +102,76 @@ def column_bounds(column):
     return 0, 4
 
 
+def jet_column_bounds(column):
+    """Bound the lifted family from a recorded surjective symmetric jet map."""
+    assert column["surjective"] and column["rank"] == column["symmetric_conditions"]
+    lines = {
+        frozenset(point for point in POINTS if point[axis] == shift): (axis, shift)
+        for axis in range(2) for shift in range(8)
+    }
+    factors = {
+        lines[frozenset(ast.literal_eval(points))]: exponent
+        for points, exponent in column["curve_exponents"].items()
+    }
+    assert all(v >= 0 and factors.get((1 - axis, shift)) == v
+               for (axis, shift), v in factors.items())
+    multiplicities = column["row_multiplicities"]
+    degree = column["residual_degree"] + 1
+    rank = column["rank"]
+    assert sum(factors.values()) == column["curve_degree"]
+    assert degree + column["curve_degree"] == column["column_degree"]
+
+    counted = 0
+    row_bits = 0
+    for x, y in POINTS:
+        if x > y:
+            continue
+        order = max(0, multiplicities[x + y] - factors.get((0, x), 0) - factors.get((1, y), 0))
+        jets = order * (order + 1) // 2 if x < y else (order + 1)**2 // 4
+        counted += jets
+        # A symmetric monomial has at most two terms. Each jet entry is
+        # bounded by twice (max(x,y)+1)^degree, using the binomial theorem.
+        row_bits += jets * (1 + ((max(x, y) + 1)**degree - 1).bit_length())
+    assert counted == rank
+    # A square minor has rank many entries per row. Cramer's rule lifts a
+    # basis under multiplication by X+Y. Three extra bits absorb the sums
+    # of at most three determinants and the original shifted coefficient.
+    determinant = row_bits + rank * (((rank - 1).bit_length() + 1) // 2)
+    monomials = (degree + 1) * (degree + 2) // 2
+    return determinant + 3 + (monomials - 1).bit_length()
+
+
+def row_constant(mu, corner, losses):
+    fixed = sum(order * loss for order, loss in zip(mu, losses))
+    # The inherited cofactor frontiers use u_p >= (n/200)^e_p.
+    return fixed + 8 * sum(mu[r] * Fraction(e, SCALE) for r, e in zip(ROWS, corner))
+
+
+def check_recorded_jets(directory, corners, losses, height):
+    columns = [json.loads(path.read_bytes()) for path in sorted(directory.glob("*.json"))]
+    data = [(c["row_multiplicities"], c["column_degree"], jet_column_bounds(c)) for c in columns]
+    positive = joined = 0
+    for entry in corners:
+        corner = entry["corner"]
+        caps = row_capacities(corner)
+        cutoffs = []
+        for mu, degree, bits in data:
+            gap = Fraction(sum(m * c for m, c in zip(mu, caps)), SCALE) - degree
+            if gap > 0:
+                cutoffs.append(floor((bits + row_constant(mu, corner, losses)) / gap) + 1)
+        if cutoffs:
+            positive += 1
+            joined += min(cutoffs) <= height
+    print(f"Recorded jets: {positive} positive gaps among {len(corners)} open corners, "
+          f"{joined} height joins at 2^{height}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("frontier", type=Path)
     parser.add_argument("--height-bits", type=int, default=6957362)
+    parser.add_argument("--jet-columns", type=Path, help="check the open corners using recorded B21 jet columns")
     args = parser.parse_args()
 
     raw = (args.archive / "own/i8_screen_new2110.json").read_bytes()
@@ -117,7 +183,8 @@ def main():
     def bounds(index):
         return column_bounds(columns[index])
 
-    witnesses = json.loads(args.frontier.read_bytes())["certificates"]
+    frontier = json.loads(args.frontier.read_bytes())
+    witnesses = frontier["certificates"]
     thresholds = []
     explicit = 0
     for witness in witnesses:
@@ -130,9 +197,7 @@ def main():
         gap = sum(order * Fraction(cap, SCALE) for order, cap in zip(mu, caps))
         gap -= sum(w * columns[i]["degree"] for i, w in weights)
         assert gap > 0 and gap / sum(mu) == Fraction(witness["gap"])
-        constant = sum(order * loss for order, loss in zip(mu, losses))
-        # The inherited cofactor frontiers use u_p >= (n/200)^e_p.
-        constant += 8 * sum(mu[r] * Fraction(e, SCALE) for r, e in zip(ROWS, witness["corner"]))
+        constant = row_constant(mu, witness["corner"], losses)
         constant += sum(w * bounds(i)[0] for i, w in weights)
         nonzero = max(bounds(i)[1] for i, _ in weights)
         thresholds.append(max(4, nonzero, floor(constant / gap) + 1))
@@ -142,6 +207,8 @@ def main():
     joined = sum(t <= args.height_bits for t in thresholds)
     print(f"Checked {len(witnesses)} positive gaps, including {explicit} with explicit columns only.")
     print(f"At 2^{args.height_bits}: {joined} height joins, maximum cutoff 2^{maximum}.")
+    if args.jet_columns:
+        check_recorded_jets(args.jet_columns, frontier["open_corners"], losses, args.height_bits)
 
 
 if __name__ == "__main__":
