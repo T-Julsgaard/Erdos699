@@ -14,7 +14,11 @@
   - One corner stays open: $(.3365,.1560,.8516,.1209)$. The LP over all columns gives gap $0$ there.
   - `scratchpad/search-pair.py CORNER` searches pairwise seeds and shapes for a clause cutting it. Archive clauses that cut it: an AP triple (2:.3966, 3:.7608, 7:.1530) and edge37 (2,7,.3733,.1203), whose certificate is missing.
   - `check-archived-edges.py W14 --20826` checks the 20826 clause list once it exists.
-- **Next action (Claude):** P2, promoted after the queue review. Inventory Chhoda's certificates for $10\le i\le289$ in the archive: files, checkers and sizes. Then replay the cheapest complete block.
+- **Next action (Claude):** P2, promoted after the queue review.
+  - **Inventory, first pass.** The archive's `w13/` (20 MB, 187 files; extracted with `paper/` to `%TEMP%/erdos699-b22/full`) holds the middle-range material: `middle_range.tex`, `finite_audit*.{tex,json,py}`, `prime_gap_*`, the `bft_*` certificates with their `check_bft_*.py`, `middle_*`, `small_middle_*` and `vdr_tail_certificate.json`. The paper's §7 (`paper/paper699.tex`, lines 579–650) and Table `tab:joins` give the groups.
+  - **Cheapest self-contained block: $121\le i\le289$.** It needs no Padé input: a sieve for $n<10^9$ (10,572,377 row checks by Corollary S with exact $U_i(n)$, or a prime in $(n-i,n]$), then interval bisection with the discriminant criterion from $10^9$ (14,363 nodes, Lemma `lem:interval`). The candidate files are `finite_audit_121_1e9.json` and `prime_gap_121_1e9.json`.
+  - **Next block:** $29$ and $35\le i\le120$, the same with the fat-line criterion from $10^7$.
+  - **First step:** read §§2–3 for Corollary S, `eq:disccrit`, `eq:qbound` and `eq:carry`. Then write an independent checker for $121\le i\le289$ and compare it with the archive's node count.
   - Branch-and-close (start from $(0,0,0,0)$, use certified clauses, close exactly with stored primals, search seeds and shapes for missing clauses) is recorded for Codex at $72226$.
   - At the distinct-row classes, the shortfall is in clause strength, not frontier bookkeeping (B13, B16, B19).
 
