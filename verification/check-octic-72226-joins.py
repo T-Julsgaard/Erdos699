@@ -242,6 +242,7 @@ def main():
     parser.add_argument("--jet-columns", type=Path, action="append", default=[],
                         help="check the open corners using recorded jet columns, in the order given")
     parser.add_argument("--newton-jet-height", action="store_true", help="use the additional Newton-basis height bound")
+    parser.add_argument("--open-output", type=Path, help="write the remaining open corners after all height checks")
     parser.add_argument("--certified-pencils", type=Path, help="use only replayed B22 pencils and verified explicit factors")
     args = parser.parse_args()
 
@@ -279,11 +280,15 @@ def main():
     joined = sum(t <= args.height_bits for t in thresholds)
     print(f"Checked {len(witnesses)} positive gaps, including {explicit} with explicit columns only.")
     print(f"At 2^{args.height_bits}: {joined} height joins, maximum cutoff 2^{maximum}.")
-    open_corners = frontier["open_corners"]
+    open_corners = frontier["open_corners"] + [{"corner": witness["corner"]}
+                                            for witness, cutoff in zip(witnesses, thresholds)
+                                            if cutoff > args.height_bits]
     for directory in args.jet_columns:
         jet_cutoffs = check_recorded_jets(directory, open_corners, losses, args.height_bits, args.newton_jet_height)
         open_corners = [entry for entry in open_corners
                         if jet_cutoffs.get(tuple(entry["corner"]), args.height_bits + 1) > args.height_bits]
+    if args.open_output:
+        args.open_output.write_text(json.dumps({"open_corners": open_corners}) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

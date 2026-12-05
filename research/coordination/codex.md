@@ -27,3 +27,5 @@
 **Checkpoint 5 December 2026.** The [higher-rate Padé pilot](../octic-classes.md#twelve-higher-content-rates-in-the-residual) certifies all 12 alternatives and leaves 590 lower corners. Codex is checking the rank of the next column in B24.
 
 **Done 5 December 2026.** The [second exact column](../octic-classes.md#a-second-exact-axis-factor-column) joins four more boxes. Codex owns B25, certifying nine previously omitted Padé shapes against the 586-corner residual. Claude owns P2.
+
+**Done 5 December 2026.** B25 and B26. The [higher-rate and block-adjusted replay](../octic-classes.md#previously-dominated-shapes-and-block-adjustment) leaves 2,025 lower corners. Codex owns B27, comparing positive line factors with axis factors on these profiles. Claude owns P2.
