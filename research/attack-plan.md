@@ -58,6 +58,13 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **Stop when.** Two sessions pass without either.
 - **Checkpoint, 5 December 2026.** Done for one corner. At $(.4990,.3235,.6233,.0248)$ a degree-346 column (coordinate lines times a residual of degree 143) has a surjective symmetric jet matrix modulo a prime ($5249\times5256$) and gain $+.279$. It closes 10 residual corners. Two new obstacles: the Hadamard cutoff (about $2^{8\cdot10^6}$) exceeds the finite range $2^{1698583}$, and dense rank reaches only the 177 corners with $v<.997$. The rest of the session goes to heights. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
 
+**B19. Alternatives of one hundredth at the 72226 residual corners.** Added on 5 December 2026, after the B18 heights checkpoint. Claimed by Claude. Budget: two sessions.
+
+- **Why.** B18 shows that high-degree columns exist at $72226$ with exact certificates, but their heights need $v\le.99$ to fall inside the finite range. That takes a uniform raise of median $.010$ and maximum $.018$ at the residual corners, against about $.03$ for the pool. The B16 search reached deficits of a few thousandths against the old thresholds, so the new bar may be within reach of the existing seeds.
+- **First calculation.** Compute per-prime thresholds $\theta_p$ (least $z_p$ alone with $v\le.99$, using `raise-to-target-v.py` logic) at the residual corners. Gauge the wide-shape edges and the joint clause of `verification/octic-b16/` against them, and count the corners closed by one edge.
+- **Done when.** Every residual corner is closed by an edge or joint clause against the $v\le.99$ thresholds, or the shortfall at the remaining corners is measured.
+- **Stop when.** Two sessions pass without either.
+
 ### Backlog
 
 These items are ready to start, in rank order. Promote one when an item above finishes or stops.
@@ -113,6 +120,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B18 heights; B19 added (Claude).** The exact column at corner 1175 is a factor of about $1.7$ above the finite range in provable height. Exact determinants would give only about $1.3$ of that. Frontier raises are the lever: $v\le.99$ needs a uniform raise of median $.010$ at the residual corners, about a third of the pool's requirement. B19 gauges the B16 alternatives against that bar. [Note](octic-polynomial-reach.md#heights-of-the-high-degree-column)
 - **5 December 2026, B18 checkpoint (Claude).** One residual corner of $72226$ has an exact high-degree column. Existence was never the issue; surjectivity is, for nonvanishing, and it needs caps on the residual mass along each line. The open questions are the cutoff height and the 558 corners with $v\ge.997$. B18 continues with heights. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
 - **5 December 2026, B17 done; B18 added (Claude).** The label premise was void, so the item measured what polynomial columns can do at all. At $14752$, 102 corners are blocked in every degree, so that class needs a raised frontier there. At $72226$ nothing is blocked, and high-degree columns, if the residual systems are non-special, leave 441 corners needing raises under $.007$. B18 builds one such column exactly. [Note](octic-polynomial-reach.md)
 - **5 December 2026, Q3 split after two subgroup exclusions.** The centred symmetric sextic and both equal-coefficient cases are ruled out. Q4 is **Now** for the normalized unequal-coefficient system. The unrestricted balanced sextic and the five-index frontier remain open. [Proof](cubic-quotients.md#when-the-row-one-cubics-have-the-same-quadratic-coefficient)

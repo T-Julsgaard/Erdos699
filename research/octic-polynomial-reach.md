@@ -81,6 +81,24 @@ The data are in `column-1175-t350.json`. This one column has positive gain at 10
 
 **How far dense linear algebra reaches.** The cone values $v$ of the 735 corners are distributed as follows: 11 are below $.994$, 47 below $.996$, 177 below $.997$, 403 below $.998$ and 564 below $.999$. Positive gain needs $t\approx2.1/(1-v)$. The symmetric matrix grows like $t^2$: about 12,000 rows at $v=.996$ and about 21,000 at $.997$ (minutes and a few GB with flint). At $.998$ it already has about 47,000 rows, which is out of dense reach. So about 177 corners are reachable this way. The others need either new alternatives that raise them (which also raises $1-v$) or structured linear algebra.
 
+### Heights of the high-degree column
+
+`verification/octic-b18/height-scan.py` computes, for each scale $t$ at corner 1175, a provable column-Hadamard bound. It is the sum of the largest $M$ column norms of the jet matrix, which bounds every maximal minor and every adjugate entry. The scan compares that bound with the gain. To stay inside the paper's finite range $n\le2^{1698583}$, the ratio gain$/\log_2H$ must be at least $5.89\cdot10^{-7}$.
+
+| $t$ | Column degree | Gain | Column-Hadamard bound (bits) | Gain$/\log_2H$ |
+|---:|---:|---:|---:|---:|
+| 350 | 346 | .279 | $1.18\cdot10^6$ | $2.4\cdot10^{-7}$ |
+| 450 | 447 | .923 | $2.59\cdot10^6$ | $3.6\cdot10^{-7}$ |
+| 500 | 495 | 1.161 | $3.42\cdot10^6$ | $3.4\cdot10^{-7}$ |
+| 550 | 544 | 1.423 | $4.47\cdot10^6$ | $3.2\cdot10^{-7}$ |
+| 600 | 594 | 2.084 | $5.92\cdot10^6$ | $3.5\cdot10^{-7}$ |
+
+The bound is therefore short by a factor of about $1.7$. At $t=350$, the floating-point $\log_2|\det|$ of a maximal minor is $9.0\cdot10^5$, against the row-Hadamard bound of $1.38\cdot10^6$ (`logdet-vs-hadamard.py`). *Bounded experiment.* So exact heights gain only a further factor of about $1.3$. The effective lever is the frontier. At $t=450$ the gain rises by about $274\delta$ under a uniform raise $\delta$, so a raise of about $.002$ at this corner already brings the column inside the finite range.
+
+Across the 1,176 residual corners, take the cone value $v\le.99$ as a proxy for "a high-degree column fits inside the finite range". At corner 1175 it is conservative: there a raise of about $.002$, which takes $v$ only to about $.991$, already suffices. The uniform raise needed to reach $v\le.99$ has median $.0102$, 90th percentile $.0152$ and maximum $.0180$ (`raise-to-target-v.py`, data in `raise-to-v99-72226.json`). That is about a third of the roughly $.03$ that the column pool needs.
+
+**Where this leaves 72226.** No polynomial barrier exists. High-degree columns with exact certificates exist. To close the class at all heights they need new alternatives of about one hundredth at the residual corners, a target three times smaller than before. The B16 tools (joint clause, wide shapes) reached deficits of a few thousandths against the old thresholds. They are now worth re-running against these thresholds.
+
 ## Replay
 
 All scripts are in `verification/octic-b17/` and run from that folder, with NumPy, SciPy, SymPy and cvxpy (Clarabel).
