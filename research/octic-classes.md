@@ -109,6 +109,23 @@ At the hardest original corner for the tested targets, $(.4503,.4003,.6233,.0196
 
 **Replay.** Use the `w14` directory from [Chhoda's archive](https://zenodo.org/records/23217290), with NumPy, python-flint and SciPy installed. Run `python verification/check-octic-72226-envelope.py PATH --directed --edges EDGES.json`, then `python verification/check-octic-72226-branches.py PATH EDGES.json --output SCREEN.json`. The directed endpoint routines are shared with the $67376$ replay. [Endpoint screen](../verification/check-octic-72226-envelope.py) · [Branch and LP replay](../verification/check-octic-72226-branches.py)
 
+### Exact one-coordinate targets at 72226
+
+At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the selected 43,862 columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
+
+| Prime | First target on the $10^{-4}$ mesh | Increase over the residual corner |
+| --- | ---: | ---: |
+| 2 | $.4853$ | $.0350$ |
+| 3 | $.4382$ | $.0379$ |
+| 5 | $.6612$ | $.0379$ |
+| 7 | $.0490$ | $.0294$ |
+
+For each row, the retained nonnegative polynomial weights give zero gap at its critical gain and positive gap above it. The dual puts nonnegative weights on the 36 points. Its point-weighted cover is at most the degree of every eligible column. In each row, its weight sum is at least the gain at the given profile. Summing these inequalities bounds the gain of every nonnegative polynomial combination by its degree at the critical value and below. This verifies optimality within the selected pool in exact arithmetic and uses the archived column data and the stated nonvanishing metadata.
+
+The strongest checked $28/27$ edge at the original corner falls short of the positive-polynomial targets by $.0378$ at two and $.0413$ at three. The coefficient-seed search for this corner should target the table directly. The table concerns a single disjunction; a chain of successive refinements can use different intermediate targets. [Rational primal and dual data](../verification/octic-72226/one-coordinate-certificates.json)
+
+**Replay.** Run `python verification/check-octic-72226-thresholds.py PATH` with the same `w14` directory. The standard-library checker verifies the exact primal equality, each dual inequality and the archive digest.
+
 ### Position patterns of the open classes
 
 *Status: bounded computation from the published class list. 5 December 2026.* Chhoda leaves 127 classes open at index eight. For each, the row of $p\in\{2,3,5,7\}$ is $n\bmod p^k$ with $p^k=8,9,25,49$, and it lies in $0,\dots,7$. In 119 classes the four primes lie on four different rows. Eight classes have a shared row: $7400$, $23177$, $40376$, $49050$, $65025$, $67376$, $72226$ and $80802$. Only $67376$ and $72226$ have two primes on row one and the other two on rows zero and two, where $(n-1)^2-n(n-2)=1$ applies. The other six admit square identities with a row outside $\{0,1,2\}$ or with a constant larger than one, for example $(n-2)^2-n(n-4)=4$ for $23177$. The square-centre pipeline of this note therefore reaches at most eight classes. The 119 classes with distinct rows need a different alternative (queue item B13). [Pattern script](../verification/check-octic-class-patterns.py)

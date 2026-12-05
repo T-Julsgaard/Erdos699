@@ -1,5 +1,12 @@
 # Current research progress
 
+**B14 first checkpoint, 5 December 2026: exact one-coordinate LP thresholds at the hard $72226$ corner.**
+
+- At $(.4503,.4003,.6233,.0196)$ the least targets on the $10^{-4}$ mesh for positive gap are $(.4853,.4382,.6612,.0490)$, one coordinate at a time. Exact primal and dual comparisons verify the thresholds for all 43,862 eligible columns in the screen.
+- **Next action:** Adapt the archived coefficient-seed generator to the prime split $\{3,5\}\mid\{2,7\}$. Compare each target on its support with these exact thresholds before spending time on the other 1,175 residual corners.
+
+[Exact thresholds and replay](octic-classes.md#exact-one-coordinate-targets-at-72226)
+
 **B11 done, 5 December 2026: conditional refinement at index eight, class $72226\bmod88200$.**
 
 - An exact Pell enumeration gives eight seeds. Directed endpoint checks give 2,257 edges from three seeds, conditional on their content premises. The 212 maximal target vectors refine 211 of the archived 348 unresolved corners and give 4,728 minimal corners.
