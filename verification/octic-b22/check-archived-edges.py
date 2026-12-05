@@ -43,7 +43,9 @@ from flint import arb, ctx
 
 ctx.prec = 384
 W = Path(sys.argv[1])
-HB = int(sys.argv[2]) if len(sys.argv) > 2 else 1_698_583
+ARGS = [a for a in sys.argv[2:] if not a.startswith("--")]
+HB = int(ARGS[0]) if ARGS else 1_698_583
+CLASS20826 = "--20826" in sys.argv
 HERE = Path(__file__).resolve().parent
 D = 100
 
@@ -119,8 +121,12 @@ def constants(a, P, b, Q, shape, G):
     return dict(D0=D0, h=h, c=c, omega=omega, Z=Z, kappa1=kappa1, kappa=kappa)
 
 
-def check_edge(a, P, b, Q, sides, shape, G, M, targets, Hn):
-    """sides: {prime: (side, exponent)}; targets: {prime: target/10000}. Returns the least margins."""
+def check_edge(a, P, b, Q, sides, shape, G, M, targets, Hn, middle=None):
+    """sides: {prime: (side, exponent)}; targets: {prime: target/10000}. Returns the least margins.
+
+    middle: for the AP-triple form (additional_ap_prime_triples.tex), the middle prime q of three rows N-s, N, N+s.
+    Then X, Y are the central square N^2 and the outer product (N-s)(N+s), so X, Y <= n^2 and |X - Y| = s^2 <= 100;
+    the stripping index uses 2 k_q for the middle prime, K_q = b_q log q / 2, and tau_v = 1 - 2 K_v / Z."""
     k = constants(a, P, b, Q, shape, G)
     assert k["omega"] > 0, "Omega"
     large = M * k["omega"] - k["kappa1"].log()
@@ -128,7 +134,10 @@ def check_edge(a, P, b, Q, sides, shape, G, M, targets, Hn):
     margins = []
     for v, (side, ell) in sides.items():
         Kv = (k["h"] if side == "P" else k["c"]) * ell * arb(v).log()
-        tau = 1 - Kv / k["Z"]
+        if middle is not None:
+            if v == middle:
+                Kv = Kv / 2
+        tau = 1 - (2 if middle is not None else 1) * Kv / k["Z"]
         L = Kv * (1 - k["kappa"].log() / k["Z"]) + arb(2).log()
         alpha = A(F(targets[v], 10000))
         m1 = (tau - alpha) * Hn - L.max(arb(0))
@@ -149,8 +158,12 @@ for (P, Q, shape, G) in [(9, 8, (19, 12, 15), F(37, 10)), (36, 35, (15, 11, 11),
 print("Sanity: for unit seeds the constants agree with octic_squarecentre.endpoint (Omega and Z) to 1e-50")
 
 # ---------------- the 66 edges ----------------
-clauses = json.loads((HERE / "bypass-clauses.json").read_text())
+clauses = json.loads((HERE / ("bypass-clauses-20826.json" if CLASS20826 else "bypass-clauses.json")).read_text())
 premises = {(tuple(p["shape"]), str(p["G"]), int(p["M0"])) for p in json.loads((HERE / "record-premises.json").read_text())["shapes"]}
+# B22 content certificates for the 20826 shapes (content-certificate.py, content-20826.log): certified from M0
+for r in json.loads((HERE / "content-20826.json").read_text())["results"]:
+    assert r["status"] == "PASS" and r["M0_certified"] == r["M0"]
+    premises.add((tuple(r["shape"]), str(r["G"]), int(r["M0"])))
 Hn = HB * arb(2).log()
 cache = {}
 least_large, least_margin, count = None, None, 0
@@ -160,13 +173,13 @@ for family, index, targets in clauses:
     if family == "pair" or family.startswith("own/"):
         continue
     if family not in cache:
-        cache[family] = json.loads((W / family).read_text())["edges"]
+        cache[family] = json.loads(((HERE if family.startswith("new-") else W) / family).read_text())["edges"]
     e = cache[family][index]
     shape, G = tuple(e["shape"]), F(e["G"])
     M = int(e.get("content_M0", e["M0"]))
     assert int(e["M0"]) == M and M >= 2000
     assert (shape, str(e["G"]), M) in premises, "content premise certified"
-    if family == "pairwise_permuted_certificate.json":
+    if family in ("pairwise_permuted_certificate.json", "new-edges-20826.json"):
         a, P, b, Q, pp, pq = e["seed"]
         fp, fq = factor(P, (pp,)), factor(Q, (pq,))
         sides = {pp: ("P", fp[pp]), pq: ("Q", fq[pq])}
@@ -180,11 +193,11 @@ for family, index, targets in clauses:
         assert factor(P, tuple(left)) == left and factor(Q, tuple(right)) == right
         sides = {**{p: ("P", x) for p, x in left.items()}, **{p: ("Q", x) for p, x in right.items()}}
         tg = {int(p): int(x) for p, x in e["targets"].items()}
-        single = int(e["singleton_prime"])
+        single = int(e["middle_prime"] if "_ap_" in family else e["singleton_prime"])
         assert set(tg) == set(sides) and (single in left) != (single in right)
-        assert len(left if single in right else right) == 2, "the other side carries the two shared primes"
+        assert len(left if single in right else right) == 2, "the other side carries the two outer or shared primes"
     assert {k: v for k, v in targets} == {(2, 3, 5, 7).index(p): t for p, t in tg.items()}, "clause = edge targets"
-    large, margin, k = check_edge(a, P, b, Q, sides, shape, G, M, tg, Hn)
+    large, margin, k = check_edge(a, P, b, Q, sides, shape, G, M, tg, Hn, middle=single if "_ap_" in family else None)
     count += 1
     least_large = large if least_large is None else min(least_large, large)
     least_margin = margin if least_margin is None else min(least_margin, margin)
@@ -192,5 +205,5 @@ for family, index, targets in clauses:
         z_rec = e["Z"] if "Z" in e else e["constants"]["Z"]
         compared += 1
         diff = max(diff, abs(float(k["Z"].mid()) - float(arb(z_rec.split("+/-")[0].strip(" [")).mid())))
-print(f"{count} archived edges pass at n >= 2^{HB}: least large-m margin {least_large:.3g}, "
+print(f"{count} {'archived and new' if CLASS20826 else 'archived'} edges pass at n >= 2^{HB}: least large-m margin {least_large:.3g}, "
       f"least endpoint margin {least_margin:.3g} (natural log units); largest |Z - recorded Z| over {compared} recorded values = {diff:.2g}")

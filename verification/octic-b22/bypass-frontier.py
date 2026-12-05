@@ -37,8 +37,10 @@ HERE = Path(__file__).resolve().parent
 W = Path(sys.argv[1])
 BOUND = int(sys.argv[2])
 SEARCH = "--search" in sys.argv
+CLASS20826 = "--20826" in sys.argv
 PR = (2, 3, 5, 7)
-ROW = {2: 0, 3: 2, 5: 1, 7: 1}
+ROW = {2: 2, 3: 0, 5: 1, 7: 1} if CLASS20826 else {2: 0, 3: 2, 5: 1, 7: 1}
+SUFFIX = "-20826" if CLASS20826 else ""
 
 # ---------- the certificate checker of check-octic-67376.py, B22 mode ----------
 argv = sys.argv
@@ -52,6 +54,12 @@ print("check-octic-67376.py (B22 mode) passes:", buffer.getvalue().strip().repla
 check, pool, BRANCHES = G["check"], G["pool"], G["BRANCHES"]
 screen, columns, ROWS = G["screen"], G["columns"], G["ROWS"]
 assert ROWS == [0, 2, 1, 1]
+if CLASS20826:
+    # The class 20826 mod 88200 has positions (2,0,1,1): the screen's columns and primals are reused with the rows of
+    # 2 and 3 exchanged. check() reads ROWS from the checker's globals, so the gaps, the smooth valuations of the other
+    # rows and the cofactor term are all recomputed for these positions.
+    G["check"].__globals__["ROWS"] = ROWS = [2, 0, 1, 1]
+    assert G["capacities"].__globals__["ROWS"] == [2, 0, 1, 1]
 assert BRANCHES == [(47, 5399), (199, 5099), (299, 0)]
 
 # float screen of the primal pool, used only to choose which primal to check exactly
@@ -60,6 +68,24 @@ for p in screen["primal_pool"]:
     mu = np.array(p["mu"], float)
     M.append(mu / mu.sum())
     D.append(sum(w * columns[i]["degree"] for i, w in p["weights"] if w > 0) / mu.sum())
+if CLASS20826:
+    # add the 948 primal solutions of the archived 20826 certificate; its 28 columns are screen columns
+    cert = J0 = json.loads((W / "own/i8_cert20826_certificate.json").read_text())
+    index = cert["source_column_indices"]
+    assert all(cert["columns"][k]["degree"] == columns[i]["degree"] and cert["columns"][k]["cover"] == columns[i]["cover"]
+               and cert["columns"][k].get("poly") == columns[i].get("poly") for k, i in enumerate(index))
+    seen = set()
+    for record in cert["new_proved_rows"][0]["tail"]:
+        weights = tuple((index[k], Q(w)) for k, w in record["weights"])
+        if weights in seen:
+            continue
+        seen.add(weights)
+        pool.append(list(weights))
+        mu = np.array([min(sum(float(w) * columns[i]["cover"][k] for i, w in weights) for k in range(36)
+                           if sum(G["POINTS"][k]) == t) for t in range(8)])
+        M.append(mu / mu.sum())
+        D.append(sum(float(w) * columns[i]["degree"] for i, w in weights) / mu.sum())
+    print(f"20826 mode: {len(seen)} distinct primals of the archived 20826 certificate added to the pool")
 M, D = np.array(M), np.array(D)
 
 
@@ -79,7 +105,9 @@ def J(name):
 
 def candidates():
     """All candidate clauses, in the order of the search: (family, index, [(coordinate, target)])."""
-    out = [("pair", 0, [(0, 199), (1, 5399)]), ("pair", 1, [(0, 299), (1, 5099)])]
+    # The two B22 pair alternatives were proved for 2 on row 0 and 3 on row 2 (n = 2^a u, n - 2 = 3^b v), so they are
+    # used only for 67376.
+    out = [] if CLASS20826 else [("pair", 0, [(0, 199), (1, 5399)]), ("pair", 1, [(0, 299), (1, 5099)])]
     for i, e in enumerate(J("pairwise_permuted_certificate.json")["edges"]):
         if e["p"] in PR and e["q"] in PR:
             out.append(("pairwise_permuted_certificate.json", i, [(PR.index(e["p"]), e["ap"]), (PR.index(e["q"]), e["aq"])]))
@@ -91,6 +119,21 @@ def candidates():
                 out.append((name, i, [(PR.index(int(p)), int(a)) for p, a in e["targets"].items()]))
     for i, e in enumerate(J("own/i8_edges_67376_all98.json")["edges"]):
         out.append(("own/i8_edges_67376_all98.json", i, [(PR.index(int(p)), int(a)) for p, a in e["targets"].items()]))
+    if CLASS20826:
+        # the single 7/6 square-centre edge of the 20826 certificate (check-eight-frontier.py --pade; content B22)
+        e = J("own/i8_edges_20826_cert.json")["edges"][0]
+        out.append(("own/i8_edges_20826_cert.json", 0, [(PR.index(int(p)), int(a)) for p, a in e["targets"].items()]))
+        for i, e in enumerate(json.loads((HERE / "new-edges-20826.json").read_text())["edges"]):
+            out.append(("new-edges-20826.json", i, [(PR.index(e["p"]), e["ap"]), (PR.index(e["q"]), e["aq"])]))
+        # AP-triple edges (additional_ap_prime_triples.tex): three distinct rows in arithmetic progression, the
+        # recorded middle prime on the central row
+        for name in ["additional_ap_prime_triples_certificate.json", "additional_ap_fresh_contents_certificate.json",
+                     "additional_ap_content977_endpoints_certificate.json",
+                     "additional_ap_content312328_endpoints_certificate.json"]:
+            for i, e in enumerate(J(name)["edges"]):
+                rows = sorted(ROW[p] for p in e["primes"])
+                if len(set(rows)) == 3 and rows[1] - rows[0] == rows[2] - rows[1] and ROW[e["middle_prime"]] == rows[1]:
+                    out.append((name, i, [(PR.index(int(p)), int(a)) for p, a in e["targets"].items()]))
     return out
 
 
@@ -122,7 +165,7 @@ def close(corners):
     for v, g in zip(corners.tolist(), gaps):
         order = np.argsort(-g)
         done = None
-        for pid in order[:5]:
+        for pid in order[:40]:
             if g[pid] <= 1e-9:
                 break
             try:
@@ -138,7 +181,7 @@ def close(corners):
     return records, np.array(still, dtype=np.int64).reshape(-1, 4)
 
 
-clauses = candidates() if SEARCH else [(f, i, [tuple(x) for x in t]) for f, i, t in json.loads((HERE / "bypass-clauses.json").read_text())]
+clauses = candidates() if SEARCH else [(f, i, [tuple(x) for x in t]) for f, i, t in json.loads((HERE / f"bypass-clauses{SUFFIX}.json").read_text())]
 if not SEARCH:
     by_key = {(f, i): t for f, i, t in candidates()}
     assert all(by_key[(f, i)] == list(t) for f, i, t in clauses), "stored clauses match the archived targets"
@@ -166,7 +209,7 @@ for family, index, cl in clauses:
     open_ = np.concatenate([kept, new]) if len(kept) else new
     if len(open_) == 0:
         break
-assert len(open_) == 0, f"{len(open_)} corners remain open"
+assert len(open_) == 0, f"{len(open_)} corners remain open: {open_[:10].tolist()}"
 assert all(r["threshold_bits"] < BOUND and r["cutoff_bits"] < BOUND for r in closed)
 from collections import Counter
 print(f"From (0,0,0,0), {len(active)} branching clauses close every corner: {len(closed)} closed corners, "
@@ -175,5 +218,5 @@ print(f"From (0,0,0,0), {len(active)} branching clauses close every corner: {len
       f"(bound 2^{BOUND})")
 print("clauses by family:", dict(Counter(f for f, _, _ in active)))
 if SEARCH:
-    (HERE / "bypass-clauses.json").write_text(json.dumps(active) + "\n")
-json.dump({"bound_bits": BOUND, "clauses": active, "closed": closed}, open(HERE / "bypass-frontier.json", "w"))
+    (HERE / f"bypass-clauses{SUFFIX}.json").write_text(json.dumps(active) + "\n")
+json.dump({"bound_bits": BOUND, "clauses": active, "closed": closed}, open(HERE / f"bypass-frontier{SUFFIX}.json", "w"))

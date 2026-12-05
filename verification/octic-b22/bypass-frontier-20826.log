@@ -1,0 +1,3 @@
+20826 mode: 18 distinct primals of the archived 20826 certificate added to the pool
+From (0,0,0,0), 195 branching clauses close every corner: 451 closed corners, least exact gap 0.000119, largest height threshold 42849 bits, largest cutoff 386751 bits (bound 2^11131760)
+clauses by family: {'pairwise_permuted_certificate.json': 50, 'additional_coincident_prime_triples_certificate.json': 6, 'own/i8_edges_67376_all98.json': 136, 'own/i8_edges_20826_cert.json': 1, 'new-edges-20826.json': 1, 'additional_ap_prime_triples_certificate.json': 1}

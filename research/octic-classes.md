@@ -286,6 +286,46 @@ The search tried other options first:
 
 **Replay.** `python verification/octic-b22/check-archived-edges.py W14 [HEIGHT_BITS]` checks the 66 archived edges in under a second (log `check-archived-edges.log`). `python verification/octic-b22/bypass-frontier.py W14 11131760` replays the stored clause list `bypass-clauses.json` in about 15 seconds (log `bypass-frontier.log`). With `--search` it rebuilds the list from all candidates. It first runs `check-octic-67376.py` in B22 mode and writes `bypass-frontier.json`.
 
+### The same bypass at 20826
+
+*Status: replayed certificates throughout; the lemmas used are reported proofs. B22, 5 December 2026.*
+
+The class $20826\bmod88200$ has positions $(2,0,1,1)$: the rows of 2 and 3 are those of $67376$ exchanged. `bypass-frontier.py --20826` therefore reuses the screen's columns and primals with the rows exchanged inside `check()`. The gaps, the smooth valuations of the other rows and the cofactor term are all recomputed for these positions. The pool also includes the 18 distinct primal solutions of the archived 20826 certificate. Its 28 columns are screen columns, with equal degrees, covers and polynomials.
+
+The two B22 pair alternatives were proved for 2 on row 0, so they are not used here. The candidate clauses are:
+
+- the archived pairwise and coincident edges, as at $67376$;
+- the square-centre edges, which hold whichever of $n$ and $n-2$ carries 2 or 3, since both lie in $Y=n(n-2)$;
+- the 20826 edge $7/6$, shape $(88,59,59)$;
+- AP-triple edges whose rows fit;
+- one new pairwise edge found by search: $49-3\cdot16=1$ with shape $(24,14,14)$ and $G=70413/10000$, giving $u_2>n^{.3737}$ or $u_7>n^{.1209}$.
+
+The AP form of the lemma (`additional_ap_prime_triples.tex`) is the same construction applied to the central square and the outer product, $X,Y\le n^2$. It halves the middle prime's rate and uses $\tau_v=1-2K_v/Z$. The checker's AP mode reproduces the recorded $\tau$ of all 112 archived AP edges, and all of them pass at $2^{1010000}$.
+
+**Result.** From $(0,0,0,0)$, 195 clauses close every corner:
+
+| Clauses | Number |
+| --- | --- |
+| `pairwise_permuted_certificate.json` | 50 |
+| `additional_coincident_prime_triples_certificate.json` | 6 |
+| `additional_ap_prime_triples_certificate.json` | 1 |
+| square-centre edges of `own/i8_edges_67376_all98.json` | 136 |
+| the 20826 edge $7/6$ | 1 |
+| the new pairwise edge | 1 |
+
+There are 451 exact closing certificates. The least gap is $1.2\cdot10^{-4}$, the largest height threshold is 42,849 bits, and the largest cutoff is $2^{386751}$.
+
+The edge inputs are all replayed:
+
+- The 58 archived and new edges pass `check-archived-edges.py --20826` at $2^{1698583}$, with least large-$m$ margin $.042$ and least endpoint margin $101$.
+- All 136 square-centre edges pass at $2^{1698583}$ with their B12 starts (`edges-status-1698583.json`).
+- The $7/6$ endpoints are replayed by `check-eight-frontier.py --pade`.
+- The contents of $(88,59,59)$ and $(24,14,14)$ certify from $m=2000$ (`content-20826.log`). Before this, the $(88,59,59)$ content was an archived exploratory computation.
+
+Every bound lies inside Chhoda's range $2^{1698583}$, so no CRT extension is needed. *Consequence:* $20826\bmod88200$ is closed at all heights, with every computation replayed. It rests on the same reported lemmas as $67376$, except Plasma's.
+
+**Replay.** `python verification/octic-b22/bypass-frontier.py W14 11131760 --20826` (log `bypass-frontier-20826.log`). The bound argument only gates the threshold and cutoff checks; all values are below $2^{1698583}$. Also run `python verification/octic-b22/check-archived-edges.py W14 --20826` (log `check-archived-edges-20826.log`) and `python verification/octic-b12/content-certificate.py verification/octic-b22/content-20826-shape.json OUT.json 100000000 1000 TABLE.npz`.
+
 ### Conditional refinement at 72226
 
 For $n\equiv72226\pmod{88200}$ the prime positions are $(2,1,1,0)$. Lehmer's first-four Pell solution test for the primes $2,3,5,7$ gives exactly eight consecutive smooth seeds with nonempty supports on opposite sides of the split $\{3,5\}\mid\{2,7\}$. The checker enumerates them with integer arithmetic. [Lehmer, Theorem 1](https://doi.org/10.1215/ijm/1256067456)

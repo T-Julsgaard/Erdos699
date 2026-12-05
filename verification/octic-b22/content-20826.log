@@ -1,0 +1,8 @@
+sieve to 735000000: 37968959 primes, 3s
+1/2 [88, 59, 59] G=27.550 T=1000: certified from m=2000 (recorded M0 2000, 0 failing m), finite blocks 39820, middle min margin 0.4259, tail margin 0.4739
+2/2 [24, 14, 14] G=7.041 T=1000: certified from m=2000 (recorded M0 2000, 0 failing m), finite blocks 39831, middle min margin 0.1115, tail margin 0.1379
+2 of 2 shapes certified
+
+real	0m11.677s
+user	0m0.015s
+sys	0m0.000s

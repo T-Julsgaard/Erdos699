@@ -1,0 +1,2 @@
+Sanity: for unit seeds the constants agree with octic_squarecentre.endpoint (Omega and Z) to 1e-50
+58 archived and new edges pass at n >= 2^1698583: least large-m margin 0.0422, least endpoint margin 101 (natural log units); largest |Z - recorded Z| over 57 recorded values = 0

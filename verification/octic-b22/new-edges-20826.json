@@ -1,0 +1,2 @@
+{"note": "B22: pairwise edge found by search for the 20826 bypass; endpoints checked by check-archived-edges.py --20826, content by content-certificate.py (content-20826.json)",
+ "edges": [{"seed": [1, 49, 3, 16, 7, 2], "p": 2, "q": 7, "ap": 3737, "aq": 1209, "shape": [24, 14, 14], "G": "70413/10000", "M0": 2000}]}

@@ -9,7 +9,14 @@
   - BFT Lemma 5.2;
   - Plasma's unequal-block and threshold lemmas;
   - the polynomial-column height argument.
-- **Next action (Claude):** try the same bypass for $20826\bmod88200$, which uses the same record frontier for its rows $(2,0,1,1)$. It needs its own screen and primal pool (`own/i8_cert20826_certificate.json`). Then offer Codex the branch-and-close method for the 674 inherited corners at $72226$.
+- **20826 done, with every computation replayed.** 195 clauses from $(0,0,0,0)$ give 451 exact certificates, all inside Chhoda's range $2^{1698583}$. The clauses are archived pairwise, coincident and AP edges, the square-centre edges, the $7/6$ edge, and one new pairwise edge. All edge endpoints and contents are replayed. [Note](octic-classes.md#the-same-bypass-at-20826)
+- **Earlier state of the 20826 bypass, now superseded:** `bypass-frontier.py W14 11131760 --search --20826` exchanges the rows of 2 and 3 in `check()`. It adds the 948 primals of `own/i8_cert20826_certificate.json`, the 20826 7/6 edge, and a new pairwise edge found by search: $49-3\cdot16=1$, shape $(24,14,14)$, targets $u_2>n^{.3737}$ or $u_7>n^{.1209}$ (`new-edges-20826.json`). It also adds both contents, which certify from $m=2000$ (`content-20826.log`).
+  - One corner stays open: $(.3365,.1560,.8516,.1209)$. The LP over all columns gives gap $0$ there.
+  - `scratchpad/search-pair.py CORNER` searches pairwise seeds and shapes for a clause cutting it. Archive clauses that cut it: an AP triple (2:.3966, 3:.7608, 7:.1530) and edge37 (2,7,.3733,.1203), whose certificate is missing.
+  - `check-archived-edges.py W14 --20826` checks the 20826 clause list once it exists.
+- **Next action (Claude):** reflect on the queue. The branch-and-close method (frontier from $(0,0,0,0)$, certified clauses, exact closing by stored primals, with a seed and shape search for missing clauses) is general. Candidates:
+  - offer it to Codex for the inherited corners at $72226$;
+  - test it on one of the 119 distinct-row classes. They need a primal pool, which means an LP over the column pool with their row capacities.
 
 **B22 second session, 5 December 2026 (Claude): at 67376 the record frontier is bypassed.**
 
