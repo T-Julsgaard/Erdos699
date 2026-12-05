@@ -1,5 +1,15 @@
 # Current research progress
 
+**B5 done, 5 December 2026: the 58 open corners at $67376\bmod88200$ close under the pair alternatives.**
+
+- Exact LP certificates, replayed here: in each of the four branches given by the borrowed pair alternatives, every corner has a positive gap. The least is $.00213$. The certificates use six explicit quartics and three of Chhoda's interpolation pencils, of degrees 92, 90 and 135.
+- The height thresholds are below $35{,}000$ bits, and the nonvanishing cutoffs are at most $2^{58594}$. Both are far below Chhoda's bound $2^{1698583}$.
+- Still needed for the class: certify the other 19,277 frontier corners, which come from an exploratory screen. The pencils and the pair alternatives remain reported inputs.
+
+[Octic note](octic-classes.md#all-58-corners-close-with-the-screens-own-columns) · [Replay](../verification/check-octic-67376-branches.py)
+
+**Next action:** B8. Replay the screen's 583 stored primal solutions exactly on all 19,335 corners at $67376$, with constants, as the frontier checker does for $20826$. [Research queue](attack-plan.md#active-queue)
+
 **B4 stopped, 5 December 2026: index six is parked as P7.**
 
 - In the pattern $(2,1,0)$ the rows are the $S$-unit pair $5^cQ_0-2^{a-1}u_2=1$, $2\cdot5^cQ_0-3^bu_3=1$. Bounded cofactors are effectively finite (standard reduction).
@@ -7,8 +17,6 @@
 - The cubic column identities (6) carry $3^b$ where index three had $\lambda\le3$. The size product forces $H\ge c\,h^{1.886}$, so their parameters satisfy $r\ge c\,h^{.596}$ and $e\ge c\,h^{.906}$, and none is bounded.
 
 [S-unit form and column identities](six-seven-bridge.md#the-inverse-configurations-as-s-unit-equations)
-
-**Next action:** B5 at index eight. At each of the 32 open corners at $67376\bmod88200$, choose the exponents of $\prod_sH_s^{a_s}$ by linear programming to maximize the gain that replaces (1) of the octic note, and record which corners get a positive gain. [Research queue](attack-plan.md#active-queue)
 
 **B3 done, 5 December 2026: the allocation test for twice-square rows needs the product $m$ fixed.**
 
@@ -60,6 +68,7 @@ The [quartic model](quartic-columns.md) and [conic follow-up](quartic-power-pair
 - The queue contains two explicit per-prime controls. Use $(n,i,j,p)=(32,4,10,5)$ for a carry above the low block, and $(26,5,6,5)$ for the full power at the endpoint $p=i$. The repeated-root control is $(n,j)=(27,6)$ in the quartic row $t=2$. [Controls](attack-plan.md#common-column-model)
 - The [quartic checker](../verification/check-quartic-columns.mjs) compares the square-split test and direct low labels on 694,583 pairs through $n=10{,}000$. Run it with argument $100000000$ to replay the larger check. In that scan 4 rows in the $48$ class and 7 in the $27$ class pass the new row bound. None has a column passing the first three low-label rows. [Domain, counts and quotient controls](quartic-columns.md#exact-bounded-calculation)
 - The [quartic exponent checker](../verification/check-quartic-power-pairs.mjs) with argument $1000$ checks 6,947,892 exponent pairs per class through $10^{1000}$. Its four surviving rows all have $Q_0=1$, and the unit-cofactor proof reduces them to the shorter column replay. [Exponent enumeration](quartic-power-pairs.md#enumeration-in-the-exponent-plane)
+- The [67376 branch checker](../verification/check-octic-67376-branches.py) verifies the 232 branch certificates exactly, recomputes the quartic covers and checks the pencil covers. It needs the archive's `w14/own` directory. [Octic note](octic-classes.md#all-58-corners-close-with-the-screens-own-columns)
 - The [six-to-seven checker](../verification/check-six-seven-bridge.mjs) checks the explicit degree-20 product, strict six point profile, 9,378 conic tuples, one rational seven leaf and 192 source margins. The [six power-pair checker](../verification/check-six-power-pairs.mjs) enumerates 4,742,851 pairs through $h=10^{1000}$, retaining zero rows in the hard box. [Replay instructions](six-seven-bridge.md#replay-and-exact-row-enumeration)
 - The [canonical-block checker](../verification/check-canonical-blocks.mjs) checks 694,675 prime valuations including active and inactive $p=i$ cases, 13,456 quartic invariants, and two full-Lucas controls with additional divisibility. [Formulas and controls](canonical-blocks.md)
 - The [quintic column checker](../verification/check-quintic-columns.mjs) verifies ten explicit products, the integer bounds and 61,582 low-label comparisons. The [quintic power-pair checker](../verification/check-quintic-power-pairs.mjs) tests 6,949,986 exponent pairs per class through $10^{1000}$ and retains no rows in the complete target boxes. [Proof and domains](quintic-columns.md)

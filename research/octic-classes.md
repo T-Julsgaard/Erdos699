@@ -39,9 +39,34 @@ $$
 \tag{1}
 $$
 
-The same $26$ corners have positive gain in each of the first three branches, with minimum positive gains $.3577,.3297,.1097$, respectively. None of the $58$ has positive gain with the fourth lower pair using this product. Consequently the three borrowed alternatives plus (1) force $e_2\ge.0499$ in those $26$ boxes at sufficiently large heights. This leaves cases with larger $e_2$ and leaves the other $32$ boxes open in the calculation.
+The same $26$ corners have positive gain in each of the first three branches, with minimum positive gains $.3577,.3297,.1097$, respectively. None of the $58$ has positive gain with the fourth lower pair using this product. Consequently the three borrowed alternatives plus (1) force $e_2\ge.0499$ in those $26$ boxes at sufficiently large heights. This leaves cases with larger $e_2$ and leaves the other $32$ boxes open in the calculation. The next subsection closes all 58 with the screen's full column pool.
 
 The low label on $n$ also fixes a useful column quantity in this class. Let $g=\gcd(n,j)=u_2\gcd(P_2,j)$, which follows from $u_2\mid j$ and coprimality. Replace $R_0=u_2$ by $g$ in the product divisor. If $e_3\ge.4129$, the thick rows alone then give $g\le C n^{.16968}$ with an absolute computable constant. Hence the reduced denominator $n/g$ of $j/n$ is a power of two and at least $C^{-1}n^{.83032}$. The levels from $\gcd(P_2,j)$ to $P_2$ also give this lower bound on the two-power in $\binom nj$. At the corner $(.0047,.4129,.5322,.5795)$, the row-one capacity $.1117$ sharpens the denominator exponent to $.93085$.
+
+### All 58 corners close with the screen's own columns
+
+*Status: exact LP certificates (replayed here) that use three reported interpolation pencils and the borrowed pair alternatives. Queue item B5, 5 December 2026.* The product $F$ above is one column. The screen's column pool has 90,933 columns: explicit quartics $q(X,Y)q(Y,X)$ built from conics, and Chhoda's virtual pencils, which are pairs of interpolation polynomials with prescribed point multiplicities and a certified nonvanishing threshold. Solve the screen's linear program again at each branch corner. That is, maximize
+
+$$
+\sum_t\mu_t\,\mathrm{cap}_t-\sum_iw_i\deg P_i
+\quad\text{subject to}\quad \sum_iw_i\operatorname{mult}_{(x,t-x)}P_i\ge\mu_t,\qquad \sum_t\mu_t=1,
+$$
+
+using only columns that are nonzero at every admissible column or are pencils. All $4\cdot58=232$ branch corners then have a positive gap. The least gap is $.00213$, at the corner $(.0047,.5047,.4560,.5440)$ in the third branch. At the original corners the gap is zero, as the screen reports. With explicit quartics alone the result is the same as with $F$: 26 corners in the first three branches and none in the fourth.
+
+The certificates use nine columns. Six are explicit quartics, and their multiplicities are recomputed from the conics. Three are pencils from Chhoda's archive:
+
+| Column | Degree | Source file | Coefficient height | Nonzero for |
+| ---: | ---: | --- | ---: | --- |
+| 90592 | 92 | `weighted89_eight_point_exact_01cf43400ec4.json` | 809 bits | $n\ge2^{58594}$ |
+| 90920 | 90 | `weighted89_eight_postquad_point_e7f44d34e4d8.json` | 952 bits | $n\ge2^{264}$ |
+| 90929 | 135 | `weighted89_eight_0112_p1_reduced.json` | 1503 bits | $n\ge2^{310}$ |
+
+A generous constant allowance gives a height threshold below $35{,}000$ bits for every certificate. That threshold and the largest nonvanishing cutoff $2^{58594}$ are far below Chhoda's bound $2^{1698583}$ for a bad row at index eight. Hence, if the three pair alternatives hold above that height, no bad row at $67376\bmod88200$ has exponents above any of the 58 corners.
+
+This does not yet close the class, for three reasons. The other 19,277 corners of the frontier come from a screen that Chhoda marks as exploratory, and they have not been certified with constants. The three pencils are reported certificates: their covers match their recorded point requirements, but the interpolation was not regenerated here. The pair alternatives are borrowed, with an external effective starting height.
+
+**Replay.** `python verification/check-octic-67376-branches.py PATH`, with `PATH` the `w14/own` directory of the archive, takes one second. It checks the screen file's SHA-256, all 232 certificates in exact rational arithmetic, the six quartic covers and the three pencil covers, and the height estimate. The weights were found by `verification/octic-67376/solve-branch-lp.py`, which needs scipy and takes about two minutes. [Checker](../verification/check-octic-67376-branches.py)
 
 ## The separate hard position pattern
 
