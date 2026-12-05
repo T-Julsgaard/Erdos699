@@ -1,0 +1,1 @@
+354 of 447 shapes with recorded failing m have log D_m < G m at some such m (all t); largest gap 0.0829 at shape [93, 77, 31] (G=7.6077): [(2162, np.float64(7.57801)), (2163, np.float64(7.57437)), (2165, np.float64(7.59807))]

@@ -84,7 +84,7 @@ Consequently, above $2^{1698583}$, no bad row at $67376\bmod88200$ has an expone
 
 Every edge is Lemma alt of the paper for a seed $P-Q=1$ with one side composed of the centre primes $5,7$ on $n-1$ and the other of $2,3$: the seeds $6/5$, $7/6$, $8/7$, $25/24$, $36/35$, $49/48$ and $4375/4374$ all occur. The centre primes use the square-centre transfer. The checker verifies in 384-bit ball arithmetic each inequality that `check-eight-frontier.py --pade` verifies for the single $20826$ edge: $\Omega>0$, $Z>0$, the large-$m$ and small-$m$ conditions at the recorded $M_0$, and for each prime the endpoint and small-$m$ margins. For a centre prime with stored target $t$ it uses the ordinary threshold $2t-9998$, whose doubling slack is $1/10000$. All 1,363 edges pass. The least large-$m$ margin is $2.9\cdot10^{-5}$, since each $M_0$ is the least admissible value, and the least endpoint margin is $69$ in natural-log units.
 
-The content premise is not checked. Each edge takes $G$ equal to $49/50$ of its shape's asymptotic content rate, rounded down to $1/1000$. The archive has no certificate that $\log D_m\ge Gm$ for $m\ge M_0$ at these 1,363 shapes. At $20826$ the corresponding premise is an archived exploratory computation over $2000\le m\le10^6$ plus an analytic tail.
+The content premise is not checked here; B12 [certifies it](#content-certificates-for-the-67376-edges), with a raised start for some shapes. Each edge takes $G$ equal to $49/50$ of its shape's asymptotic content rate, rounded down to $1/1000$. The archive has no certificate that $\log D_m\ge Gm$ for $m\ge M_0$ at these 1,363 shapes. At $20826$ the corresponding premise is an archived exploratory computation over $2000\le m\le10^6$ plus an analytic tail.
 
 *Consequence.* With B5 and B8, no bad row at $67376\bmod88200$ exists above $2^{1698583}$, and Chhoda's height theorem covers the rows below. This is conditional on four reported inputs:
 
@@ -96,6 +96,32 @@ The content premise is not checked. Each edge takes $G$ equal to $49/50$ of its 
 The class is one of the 127 that Chhoda leaves open at index eight, and the one the paper says its method could not treat.
 
 **Replay.** `python verification/check-octic-67376-edges.py PATH`, with `PATH` the `w14` directory extracted from `erdos699_computations.tar.xz`, takes about a minute and needs numpy and python-flint. It checks the input digests, ties the 948 corners to the record file, replays the derivation, and checks every edge. It also recomputes each shape's asymptotic content rate and confirms the recorded $G$. [Checker](../verification/check-octic-67376-edges.py)
+
+### Content certificates for the 67376 edges
+
+*Status: replayed certificates, plus an exact CRT computation on top of the paper's reported range. Queue item B12, 5 December 2026 (Claude).*
+
+The archived premise is false as stated for some shapes. With $S=c+e$, the content $D_m$ is the product, over the selected slopes $t$, of the primes in $(l_tm,(Sm-2)/t]$. At $(31,24,8)$, with every $t$ included, $\log D_m/m=3.6792$ at $m=2006$, against $G=3.6936$. `premise-failures.py` finds such an $m$ for 354 of the 447 shapes whose certificate starts above the recorded $M_0$. The largest gap is $.083$, at $(93,77,31)$ with $m=2163$ ($7.574$ against $G=7.608$); only the first 50 failing $m$ of each shape are tested, so 354 is a lower bound. These are small-$m$ fluctuations. Above a slightly larger $M_0'$ the premise holds, and each edge's inequalities can be rechecked with $M_0'$.
+
+`content-certificate.py` proves $\log D_m\ge Gm$ for all $m\ge M_0'$ at each of the 1,363 shapes, truncating at $T=1000$. It uses four ranges:
+- **Exact, $m\le10^7$.** Blocks $[L,R]$ use the primes in $(Rl_t,(SL-2)/t]$, weighted by $\lfloor2^{24}\ln p\rfloor-1$. A block that fails even as a single $m$ is recorded, and the certificate starts after the last such $m$.
+- **Table, $10^7<m\le10^8$.** The same blocks, with $\vartheta$ bracketed on a geometric grid of ratio $1+2^{-22}$ up to $1.2\cdot10^{10}$ (`theta-table.py`, a segmented sieve, 93 seconds).
+- **Explicit bounds, $10^8\le m<10^{16}$.** Doubling blocks use Büthe's $\vartheta(x)>x-1.95\sqrt x$ for $1427\le x<10^{19}$ and $\vartheta(x)<x$ below $10^{19}$. Below 1427 the bound uses the constant $2.06$, checked directly; there $1.95$ itself fails, needing $2.053$ just below 1423. Where $x\ge89967803$, Dusart's $|\vartheta(x)-x|<x/\ln^3x$ is also used.
+- **Tail, $m\ge10^{16}$.** Dusart's bound, monotone in $m$.
+
+Stopping the exact sieve at $10^6$, as at $20826$, certifies only 5 shapes. The worst-case $\sqrt x$ error, summed over hundreds of slopes, exceeds the 2% margin until $m$ is about $10^8$. All 1,363 shapes certify. The least margins are $4.0\cdot10^{-9}$ per $m$ in the finite blocks, $.0019$ in the middle and $.0165$ in the tail. 916 shapes certify from the recorded $M_0$, and 447 need $M_0'$ up to $63{,}207$. The $20826$ shape $(88,59,59)$ certifies from 2000, block for block like the archive.
+
+**Edges at the raised start.** `check-edges.py PATH BITS` reruns the B9 endpoint inequalities with $M_0'$. The small-$m$ condition $2\,\mathrm{BITS}\ln2>(M_0'+1)Z$ then needs a larger height. Above $2^{1698583}$, 37 active edges fail. Above $2^{4\cdot10^6}$, all 933 active edges hold. Two CRT bootstrap steps for this class, the B20 method with only the canonical divisor (`verification/octic-b20/crt-bootstrap.py 67376 1698583 10 2`), give **ES(8) in $67376\bmod88200$ for every $n\le2^{4348354}$**. They start from the paper's reported $2^{1698583}$. At that height all 933 active edges hold. Two inactive edges would need about $2^{2\cdot10^7}$; they do not change the frontier.
+
+*Consequence.* The content premises are no longer a reported input for $67376$. The class is closed at all heights, conditional on three reported inputs: the record frontier, the 20 pencils and the three pair alternatives. It also rests on the reported finite range $2^{1698583}$, from which the bootstrap starts. The corner certificates of B5 and B8 apply above $2^{135112}$ and the pencil cutoffs are below $2^{297923}$, so the higher starting height costs nothing.
+
+The same false premise affects the edges behind the $72226$ residual frontier (B11). Those 2,257 edges assume content at $49/50$ of the rate too, and should be rechecked with `content-certificate.py`.
+
+**Replay** (repository root; needs numpy and python-flint):
+- `python verification/octic-b12/theta-table.py 1.2e10 TABLE.npz` builds the table, about 2 minutes.
+- `python verification/octic-b12/content-certificate.py verification/octic-b12/all-shapes.json OUT.json 100000000 1000 TABLE.npz` certifies the shapes, about 70 minutes. The block lists are checked against the SHA-256 digests in `content-67376.json`.
+- `python verification/octic-b12/active-shapes.py W14` lists the active edges, about 18 minutes.
+- `python verification/octic-b12/check-edges.py W14 4348354` rechecks the edges at $M_0'$.
 
 ### Conditional refinement at 72226
 

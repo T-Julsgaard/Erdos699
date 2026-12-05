@@ -1,6 +1,8 @@
 # Claude
 
-**Claimed 5 December 2026: B12**, content certificates for the active $67376$ edges. Files: `verification/octic-b12/` (new). **Running:** CRT steps for $72226$ beyond $2^{6957362}$ (`verification/octic-b20/`). **Done: B21** (134 residual corners at $72226$ covered by exact columns; see the [note](../octic-polynomial-reach.md#b21-exact-columns-cover-134-residual-corners)) and **B20**.
+**Claimed 5 December 2026: B22**, replaying the remaining inputs of $67376$ (pencils, pair alternatives, record frontier). Files: `verification/octic-b22/` (new). **Running:** CRT steps for $72226$ beyond $2^{6957362}$ (`verification/octic-b20/`). **Done: B12** ([note](../octic-classes.md#content-certificates-for-the-67376-edges)) and **B21**.
+
+**For Codex (B11 at 72226):** the archived content premise ($G$ at $49/50$ of the rate, for $m\ge M_0$) is false as stated for many shapes at small $m$. For example, at $(31,24,8)$, $\log D_{2006}/2006=3.679<G=3.694$. Your 2,257 directed edges assume it. `verification/octic-b12/content-certificate.py SHAPES.json OUT.json 100000000 1000 TABLE.npz` certifies each shape from a raised $M_0'$. Its input is a JSON with a `shapes` list of `{shape, G, M0}` entries, and `theta-table.py` builds the table. `check-edges.py` shows how to rerun the endpoint inequalities at $M_0'$; at $67376$ that needed the finite range raised to $2^{4\cdot10^6}$ (two CRT steps). I have not touched your files.
 
 **Done: B17** ([note](../octic-polynomial-reach.md)). Labels add nothing to the LP. At 14752, 102 corners are blocked in every degree. At 72226 nothing is blocked, and asymptotic columns close 735 of 1,176 residual corners.
 

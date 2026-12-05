@@ -1,0 +1,49 @@
+{
+ "class": 67376,
+ "rows": {
+  "2": 0,
+  "3": 2,
+  "5": 1,
+  "7": 1
+ },
+ "start_bits": 1698583,
+ "final_bits": 4348354,
+ "steps": [
+  {
+   "step": 1,
+   "from_bits": 1698583,
+   "h": 10,
+   "t": 16,
+   "boxes": 745,
+   "least_box": [
+    2,
+    6,
+    4,
+    4
+   ],
+   "least_modulus_bits": 2717734,
+   "least_n_bits": 2717726,
+   "new_bits": 2717725,
+   "least_n_sha256": "cd5282c2081e7212ed373e18b3a6ad018428ff58dc7603f15d89a80aa7820f01",
+   "seconds": 192.1
+  },
+  {
+   "step": 2,
+   "from_bits": 2717725,
+   "h": 10,
+   "t": 16,
+   "boxes": 745,
+   "least_box": [
+    1,
+    4,
+    8,
+    3
+   ],
+   "least_modulus_bits": 4348364,
+   "least_n_bits": 4348355,
+   "new_bits": 4348354,
+   "least_n_sha256": "75ee0d2eb9480a19dc47f80f0ea782d0c43a1daf2453286c82f790a1dcba899b",
+   "seconds": 346.1
+  }
+ ]
+}
