@@ -430,7 +430,7 @@ Fix a checked square-centre shape. For a prime $p$ with stripping coefficient $b
 
 At the joined height $2^{72953120}$, round directly to the greatest checked multiple of $10^{-4}$ below both bounds. All 621 endpoint coordinates in the 170 B23 clauses increase, by one to six mesh units. The same 167 archive clauses and the new 170 give 7,928 minimal corners from zero, with 7,481 polynomial height joins. The B21 and degree-747 columns give 44 and 46 further joins, leaving **357** open lower corners. All are in the previous 389-corner region, and 380 of the previous lower corners lie outside the new region.
 
-**Replay.** Add `--retarget` to the 170-edge content and endpoint replay. The retargeting retains the same shapes, rates and certified starts. Use the zero-start branch replay and check both sets of jet columns as above.
+**Replay.** Add `--retarget` to the 170-edge content and endpoint replay. With the original content inputs, the retargeting retains the same shapes, rates and certified starts. Use the zero-start branch replay and check both sets of jet columns as above.
 
 #### All 212 maximal B11 vectors certified
 
@@ -450,11 +450,19 @@ At a grid point $(x,y)$, the sum of absolute Taylor coefficients of $B_a(X)B_b(Y
 \]
 For a symmetrized product add the bound with $a,b$ interchanged if $a\ne b$. Sum over the point representatives with positive orders to bound each jet column's Euclidean norm. The product of the largest $r$ column bounds, over the columns in degree $D+1$, bounds all required $r\times r$ minors. Here $r$ is the measured rank in degree $D$. The checker uses the sum of the corresponding integer upper bit bounds.
 
-Multiplication by $X+Y$ has total coefficient weight at most $16$ on a symmetrized basis element, by $TB_a=B_{a+1}+s_aB_a$. Apply Cramer's rule to the corresponding linear combination of jet columns. The numerator minors and the lifted term together cost at most five further bits. The remaining monomial-count and row-loss allowances are those in the ordinary height checker.
+Multiplication by $X+Y$ has total coefficient weight at most $16$ on a symmetrized basis element, by $TB_a=B_{a+1}+s_aB_a$. If two terms combine on a diagonal product, the two adjacent shifts sum to at most nine. Apply Cramer's rule to the corresponding linear combination of jet columns. The numerator minors and the lifted term together cost at most five further bits. The remaining monomial-count and row-loss allowances are those in the ordinary height checker.
 
 This gives 67 B21 joins and 52 degree-747 joins in the 408-clause replay. Thus **612 lower corners remain**, with 19 further joins from the height estimate alone. The degree-747 column's cutoff at its defining corner improves from $2^{36845781}$ to $2^{21900644}$.
 
 **Replay.** Add `--newton-jet-height` to the two successive jet checks for the 408-clause replay.
+
+#### Twelve higher content rates in the residual
+
+The middle and tail margins from the content audit guided a search for larger uniform rates $G$ on existing shapes. Each of the 12 selected rates is certified from $m=20000$ using the same finite sieve, prime table and analytic tail checks. The endpoint checker tries these rates for the matching shapes while retaining the previous certificates. It verifies all 12 new alternatives at $2^{72953120}$.
+
+The 420 verified clauses produce 12,458 minimal corners from zero. The regenerated polynomial pool joins 11,750. With the Newton height bound, the B21 and degree-747 columns join 67 and 51 further corners, leaving **590**. Each new lower corner is in the prior 612-corner region, and 347 of the prior lower corners lie outside the new region.
+
+**Replay.** Certify [the 12 higher rates](../verification/octic-b23/higher-rate-72226-shapes.json) with `content-certificate.py` at `100000000 1000 TABLE.npz`. Add its output to the full 241-edge endpoint replay with `--retarget`, then use the zero-start branch replay and both jet checks with `--newton-jet-height`.
 
 ### Exact one-coordinate targets at 72226
 

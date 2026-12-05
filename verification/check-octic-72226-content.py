@@ -6,7 +6,8 @@ content job per uncovered shape, using the largest required rate and earliest
 start for that shape. --priority writes one content job for each uncovered
 maximal target vector with an unmatched edge. --retained writes the edges that
 pass at the given height in the input format of check-octic-72226-branches.py.
---retarget raises the retained mesh targets using the certified cutoff.
+--retarget raises the retained mesh targets using the certified cutoff and
+tries larger rates supplied by certificates for the same shape.
 """
 
 import argparse
@@ -78,6 +79,22 @@ def retarget(edge, bounds, start, height_log):
     return new_targets
 
 
+def higher_rate_records(edge, checked, rates, height_log):
+    shape = tuple(edge["shape"])
+    minimum_rate = Fraction(edge["G"])
+    starts = defaultdict(list)
+    for rate, start in rates:
+        if rate > minimum_rate:
+            starts[rate].append(start)
+    for rate, eligible_starts in starts.items():
+        start = max(edge["M0"], min(eligible_starts))
+        bounds = endpoint(edge["P"], edge["Q"], shape, rate)
+        if passes(edge, bounds, start, height_log):
+            targets = retarget(edge, bounds, start, height_log)
+            if any(value > checked["targets"][prime] for prime, value in targets.items()):
+                yield dict(edge, G=str(rate), M0=start, targets=targets)
+
+
 def targets(edge):
     return tuple(edge["targets"].get(str(prime), ABSENT) for prime in PRIMES)
 
@@ -113,6 +130,7 @@ def main():
     pending = {}
     pending_by_targets = defaultdict(list)
     retained = []
+    higher_rates = []
     covered = set()
     edges = read_json(args.edges)["edges"]
     for edge in edges:
@@ -135,6 +153,7 @@ def main():
             if args.retarget:
                 record["targets"] = retarget(edge, bounds, raised, height_log)
                 count["retargeted"] += record["targets"] != edge["targets"]
+                higher_rates.extend(higher_rate_records(edge, record, certification[shape], height_log))
             retained.append(record)
             count["raised start" if raised > start else "original start"] += 1
         else:
@@ -154,12 +173,14 @@ def main():
         write_jobs(args.priority, priority)
         print(f"{len(strongest)} maximal target vectors, {len(priority)} priority content jobs.")
     if args.retained is not None:
-        args.retained.write_text(json.dumps({"edges": retained}) + "\n", encoding="utf-8")
+        args.retained.write_text(json.dumps({"edges": retained + higher_rates}) + "\n", encoding="utf-8")
     print(f"At 2^{args.height_bits}: {count['original start']} original starts, "
           f"{count['raised start']} raised starts, {count['endpoints fail']} endpoint failures, "
           f"{count['content missing']} edges on {len(pending)} shapes still need content certificates.")
     if args.retarget:
         print(f"Raised one or more endpoints on {count['retargeted']} retained edges.")
+        if higher_rates:
+            print(f"Added {len(higher_rates)} alternatives using higher certified rates.")
 
 
 if __name__ == "__main__":

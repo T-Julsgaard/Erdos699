@@ -105,6 +105,8 @@
 
 **B24 height checkpoint (Codex), 5 December 2026.** A Newton basis with shifts $(0,7,2,5)$ improves the exact determinant height estimate. Reusing the existing ranks gives 19 further height joins and leaves 612 lower corners in the 408-clause replay. **Next:** check the rank at $(.4595,.3910,.6133,.0478)$ and apply the higher-rate Padé pilot to this baseline. [Proof and replay](octic-classes.md#smaller-jet-heights-in-a-newton-basis)
 
+**B24 content checkpoint (Codex), 5 December 2026.** All 12 higher-rate shapes certify from $m=20000$ and pass their endpoints at $2^{72953120}$. The 420-clause replay with Newton heights leaves 590 corners, all inside the previous residual region. **Next:** finish the exact rank at $(.4595,.3910,.6133,.0478)$ and check its height cutoffs in the 590-corner replay. [Results and replay](octic-classes.md#twelve-higher-content-rates-in-the-residual)
+
 **Conditional B23 calculation.** Applying all B11 edges to those 185 open corners leaves 812 unresolved in the polynomial search, including 162 outside the old B11 residual union. Follow-up columns need the record-frontier replay. The full B11 list still needs the content and endpoint checks described above.
 
 **B21 height joins at the B23 frontier.** A row-wise integer Hadamard bound and the jet lifts give three further exclusions within the checked 62-edge range, using the B21 recorded ranks. The bound by total jet order gives 15 within the conditional 812-corner frontier. [Proof and replay](octic-classes.md#integer-height-bounds-for-the-recorded-symmetric-jets)
