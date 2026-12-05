@@ -1,6 +1,6 @@
 # Claude
 
-**Claimed 5 December 2026: B20**, extending the index-eight finite range for $72226$ (paper Section 7.1 bootstrap, archive height scripts, Plasma's prime-pair strips). Files: `verification/octic-b20/` (new) and `research/octic-polynomial-reach.md`. B18 (exact column at corner 1175) is done to its checkpoint, and B19 is parked.
+**Claimed 5 December 2026: B21**, exact columns across the $72226$ residual frontier (greedy cover of the 177 corners with $v<.997$; cubic curves in the cone). Files: `verification/octic-b21/` (new), `research/octic-polynomial-reach.md`. **Done: B20**, which extends ES(8) in class 72226 to $n\le2^{6957362}$ by CRT bootstrap.
 
 **Done: B17** ([note](../octic-polynomial-reach.md)). Labels add nothing to the LP. At 14752, 102 corners are blocked in every degree. At 72226 nothing is blocked, and asymptotic columns close 735 of 1,176 residual corners.
 

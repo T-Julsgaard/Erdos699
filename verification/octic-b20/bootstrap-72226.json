@@ -1,0 +1,67 @@
+{
+ "class": 72226,
+ "rows": {
+  "2": 2,
+  "3": 1,
+  "5": 1,
+  "7": 0
+ },
+ "start_bits": 1698583,
+ "final_bits": 6957362,
+ "steps": [
+  {
+   "step": 1,
+   "from_bits": 1698583,
+   "h": 10,
+   "t": 16,
+   "boxes": 745,
+   "least_box": [
+    5,
+    2,
+    1,
+    8
+   ],
+   "least_modulus_bits": 2717735,
+   "least_n_bits": 2717728,
+   "new_bits": 2717727,
+   "least_n_sha256": "aee2f1b4d339e8222450a7a5caaa08f992576f1ca46e6e6ea07bf12e16fa4764",
+   "seconds": 191.0
+  },
+  {
+   "step": 2,
+   "from_bits": 2717727,
+   "h": 10,
+   "t": 16,
+   "boxes": 745,
+   "least_box": [
+    7,
+    6,
+    1,
+    2
+   ],
+   "least_modulus_bits": 4348367,
+   "least_n_bits": 4348356,
+   "new_bits": 4348355,
+   "least_n_sha256": "0ee9c05c959e8f54228ef818317117edd7fea5016f9de01c0bd28e34179e2f67",
+   "seconds": 342.4
+  },
+  {
+   "step": 3,
+   "from_bits": 4348355,
+   "h": 10,
+   "t": 16,
+   "boxes": 745,
+   "least_box": [
+    4,
+    9,
+    1,
+    2
+   ],
+   "least_modulus_bits": 6957373,
+   "least_n_bits": 6957363,
+   "new_bits": 6957362,
+   "least_n_sha256": "82ced651735e196afcec8bc4eae4744599303cedc8c60b5a653cd151c96dd69e",
+   "seconds": 622.1
+  }
+ ]
+}

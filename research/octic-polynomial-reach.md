@@ -109,6 +109,30 @@ The B16 shape search was re-run against these thresholds. That is `verification/
 
 **Heights by another route.** Plasma's index-nine proof needs polynomial heights of $10^{2.4\cdot10^8}$ and closes the gap with an unconditional finite exclusion to $10^{241547629}$, built from prime-pair strips. At index eight the finite range is the paper's $2^{1698583}$. Extending it to about $2^{4\cdot10^6}$ would make the B18 column at corner 1175 sufficient as it stands. That is B20.
 
+## B20: the finite range at 72226 extends cheaply
+
+*5 December 2026 (Claude). Computed exact certificate on top of the paper's reported range.*
+
+The paper's Section 7.1 raises a lower bound for a counterexample by CRT steps. Chhoda's archive shows the index-eight range came from one such step, from $2^{1273943}$ to $2^{1698583}$ (`audit_eight_finite_1500000.json`, 278 seconds). It then stopped; nothing stalled. A step needs only the canonical divisor. In a bad triple, $q\ge((n-1)/4)^2$ and every prime factor of $q$ is below eight, so
+
+$$
+\Bigl(\tfrac{n-1}4\Bigr)^2\le\prod_{p\le7}p^{v_p\binom n8}=\prod_pM_pC_p,
+$$
+
+with $M_p=p^{v_p(n-r_p)}$ and the class constants $C_p$ (for $72226$: $C_2=2^{-3}$, the others 1). The coupled cover with $h=10$ gives boxes with $\sum k_p=16$ and $M_p\ge n^{k_p/10}$. For each box, the least $n>2^b$ in the CRT cell bounds every counterexample from below.
+
+`verification/octic-b20/crt-bootstrap.py 72226 1698583 10 3` uses gmpy2 for the exact CRT on 745 boxes per step. Each step multiplies the exponent by about $1.6$:
+
+| Step | From (bits) | Least box $(k_2,k_3,k_5,k_7)$ | New bound (bits) | Seconds |
+|---:|---:|---|---:|---:|
+| 1 | 1,698,583 | $(5,2,1,8)$ | 2,717,727 | 191 |
+| 2 | 2,717,727 | $(7,6,1,2)$ | 4,348,355 | 342 |
+| 3 | 4,348,355 | $(4,9,1,2)$ | 6,957,362 | 622 |
+
+**So ES(8) holds in the class $72226\bmod88200$ for every $n\le2^{6957362}$**, given the paper's reported $2^{1698583}$. The least representatives' SHA-256 digests are in `bootstrap-72226.json`.
+
+**Consequence for B18.** The corner-1175 column has column-Hadamard height about $1.18\cdot10^6$ bits. The bounded factors of the non-maximal rows add about $10^4$ more. With gain $.279$ its cutoff is about $\log_2n\approx4.3\cdot10^6$, inside the new range. So this residual corner is closed at all heights. That is conditional on the residual frontier's premises (Codex's content premises and joins) and on a full accounting of the constants, which a checker still has to record. More generally, heights stop being the constraint at index eight: each CRT step is cheap, and the method applies to every class.
+
 ## Replay
 
 All scripts are in `verification/octic-b17/` and run from that folder, with NumPy, SciPy, SymPy and cvxpy (Clarabel).
