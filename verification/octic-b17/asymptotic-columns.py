@@ -28,7 +28,15 @@ rowof = np.zeros((36, 8))
 for k, (x, y) in enumerate(PTS): rowof[k, x + y] = 1
 c = cp.Parameter(8)
 m = cp.Variable(8, nonneg=True); a = cp.Variable(len(curves), nonneg=True); R = cp.Variable(36, nonneg=True)
-prob = cp.Problem(cp.Minimize(deg @ a + cp.norm(R, 2)), [R >= rowof @ m - Inc @ a, c @ m == 1])
+import os as _os
+if _os.environ.get("CURVECAP", "1") == "1":
+    # residual degree Dg must also dominate the residual mass on every listed curve (else the curve is a fixed
+    # component and the jet map is not surjective): Dg >= ||R||_2 and deg(C) Dg >= sum_{P in C} R_P.
+    Dg = cp.Variable()
+    prob = cp.Problem(cp.Minimize(deg @ a + Dg), [R >= rowof @ m - Inc @ a, c @ m == 1, Dg >= cp.norm(R, 2),
+                      Inc.T @ R <= cp.multiply(deg, Dg)])
+else:
+    prob = cp.Problem(cp.Minimize(deg @ a + cp.norm(R, 2)), [R >= rowof @ m - Inc @ a, c @ m == 1])
 def caps(z):
     return [max(0.0, 1 - sum(1 - x / 10000 for r, x in zip(rows, z) if r == t)) for t in range(8)]
 out = {}

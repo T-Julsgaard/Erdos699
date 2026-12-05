@@ -59,6 +59,28 @@ No edge in the 1,102 applies to the 441 corners: each lies on or above some targ
 - **14752** cannot be closed by polynomial columns at its record frontier. The 102 obstructed corners need stronger Padé alternatives, or an input that is not a polynomial divisor (for example a value bound at the actual column). Raising the frontier at those corners matters more than more columns there.
 - **72226** has no curve obstruction. If the asymptotic count is right, high-degree columns close 735 of the 1,176 residual corners outright. They also shrink the remaining gap to under $.007$, the scale that the B16 shape search reached. The concrete next step is to build one such column exactly, with an exact jet rank modulo a prime and nonvanishing at physical points, at a residual corner where $v<1$ (queue item B18).
 
+## B18 checkpoint: an exact column at a residual corner
+
+*5 December 2026 (Claude).*
+
+**Correction to the framing above.** A nonzero residual $G$ always exists, because it has fewer conditions than monomials. Non-speciality is not needed for existence. What it is needed for is nonvanishing at the actual point $(j,k)$. Plasma's [jet-nonvanishing lemma](https://erdosproblems.ai/wiki/research/erdos_699/methods/details/jet_nonvanishing) says this: if the jet map on symmetric polynomials of degree $\le D$ is surjective, then an integer family of degree $\le D+1$ with the prescribed multiplicities has no common zero with $X+Y>7$. Its proof is short: a common zero $P$ would make $s(P)=X+Y$ an eigenvalue of multiplication by $s$ on the local jet algebra, whose eigenvalues are $0,\dots,7$. Full row rank modulo one prime proves surjectivity. *Reported proof, read and checked here.*
+
+Surjectivity fails if a listed curve carries more residual mass than its restriction can absorb, that is, if $\sum_{P\in C}R_P>d_CD+1$. The tightly packed first roundings failed in exactly this way, with deficits of 11 and 13 that fall by one per added degree. `asymptotic-columns.py` now also imposes $d_CD_G\ge\sum_{P\in C}R_P$ (switch it off with `CURVECAP=0`). Asymptotically these constraints never bind: the counts stay at 735 of 1,176.
+
+**The column.** At residual corner 1175, $z=(.4990,.3235,.6233,.0248)$ with $v=.99304$, `verification/octic-b18/jet-rank-sym.py 1175 350 0` rounds the symmetric optimum at $t=350$ with the curve caps.
+
+- Row multiplicities are $m=(75,24,81,86,69,57,49,43)$.
+- The curve factors are coordinate lines only, $H=\prod_{a=0}^{3}((X-a)(Y-a))^{h_a}$ with $h=(35,30,24,12)$, of degree 202. They are nonzero at every physical point, since $j,k\ge9$.
+- The residual has degree 143.
+- The symmetric jet matrix is $5249\times5256$ and has **full row rank modulo $2147483629$**. *Computed exact certificate (python-flint, about 15 seconds).*
+- So a family of degree $202+143+1=346$ exists with no common zero at physical points. Its gain is $\sum m_rc_r-346=+.279$.
+
+The data are in `column-1175-t350.json`. This one column has positive gain at 10 of the 1,176 residual corners.
+
+**Height.** Jet entries are below $8^{143}$, so the Hadamard bound on the adjugate is about $5249\cdot436\approx2.3\cdot10^6$ bits. The cutoff is then about $\log_2n\gtrsim2.3\cdot10^6/.279\approx8\cdot10^6$. The paper's finite range at index eight reaches $n\le2^{1698583}$, so this column alone leaves a height gap of a factor of about five. Rescaling does not close it. Gain grows like $.0059t-1.75$ while the Hadamard bound grows like $t^2$, so the best ratio is at $t\approx600$, with cutoff about $2^{3.8\cdot10^6}$. Bridging the gap needs a sharper coefficient bound than Hadamard, or a longer finite range at index eight.
+
+**How far dense linear algebra reaches.** The cone values $v$ of the 735 corners are distributed as follows: 11 are below $.994$, 47 below $.996$, 177 below $.997$, 403 below $.998$ and 564 below $.999$. Positive gain needs $t\approx2.1/(1-v)$. The symmetric matrix grows like $t^2$: about 12,000 rows at $v=.996$ and about 21,000 at $.997$ (minutes and a few GB with flint). At $.998$ it already has about 47,000 rows, which is out of dense reach. So about 177 corners are reachable this way. The others need either new alternatives that raise them (which also raises $1-v$) or structured linear algebra.
+
 ## Replay
 
 All scripts are in `verification/octic-b17/` and run from that folder, with NumPy, SciPy, SymPy and cvxpy (Clarabel).

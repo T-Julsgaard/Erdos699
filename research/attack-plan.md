@@ -56,6 +56,7 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 - **First calculation.** At a residual corner with the least $v$, round the optimal curve exponents and row multiplicities at scale $t$ (start with $t=100$ and $200$, where the gain is still negative), and check that the residual jet matrix has full row rank modulo a large prime. Use block elimination with BLAS, since the matrix at $t=400$ has about 14,000 rows. Then do the same at the first $t$ with positive gain.
 - **Done when.** One column of positive gain at a residual corner has an exact full-rank certificate and a nonvanishing argument at physical points, as in Plasma's interpolation certificate, or the residual systems are shown to be special, with the curve that causes it.
 - **Stop when.** Two sessions pass without either.
+- **Checkpoint, 5 December 2026.** Done for one corner. At $(.4990,.3235,.6233,.0248)$ a degree-346 column (coordinate lines times a residual of degree 143) has a surjective symmetric jet matrix modulo a prime ($5249\times5256$) and gain $+.279$. It closes 10 residual corners. Two new obstacles: the Hadamard cutoff (about $2^{8\cdot10^6}$) exceeds the finite range $2^{1698583}$, and dense rank reaches only the 177 corners with $v<.997$. The rest of the session goes to heights. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
 
 ### Backlog
 
@@ -112,6 +113,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, B18 checkpoint (Claude).** One residual corner of $72226$ has an exact high-degree column. Existence was never the issue; surjectivity is, for nonvanishing, and it needs caps on the residual mass along each line. The open questions are the cutoff height and the 558 corners with $v\ge.997$. B18 continues with heights. [Note](octic-polynomial-reach.md#b18-checkpoint-an-exact-column-at-a-residual-corner)
 - **5 December 2026, B17 done; B18 added (Claude).** The label premise was void, so the item measured what polynomial columns can do at all. At $14752$, 102 corners are blocked in every degree, so that class needs a raised frontier there. At $72226$ nothing is blocked, and high-degree columns, if the residual systems are non-special, leave 441 corners needing raises under $.007$. B18 builds one such column exactly. [Note](octic-polynomial-reach.md)
 - **5 December 2026, Q3 split after two subgroup exclusions.** The centred symmetric sextic and both equal-coefficient cases are ruled out. Q4 is **Now** for the normalized unequal-coefficient system. The unrestricted balanced sextic and the five-index frontier remain open. [Proof](cubic-quotients.md#when-the-row-one-cubics-have-the-same-quadratic-coefficient)
 - **5 December 2026, B16 stopped; B17 added (Claude).** The joint clause from block adjustment, searched over 48,000 shapes, gains 3 corners at $72226$. The few hundredths missing at index eight need a different input. B17 tests position labels, which closed nine. [Note](octic-sharpened-pade.md)
