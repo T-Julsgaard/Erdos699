@@ -667,6 +667,36 @@ $$
 
 If $L<0$, its sign contributes one because both $N$ and $J$ are one modulo four. If $|L|=1$, the identity follows directly. The second quartic remainder gives the same formula with $(a,b)$ replaced by $(-a,b-a)$, which preserves $J$. Thus both tests depend only on $T$ modulo the fixed $gJ$. One can check witnesses for each residue of $(d-d_0)/3^r\bmod3$ and each state of the finite orbit of $3^r$ modulo the order of two at $\operatorname{rad}(gJ)$. This gives a possible certificate for $d=d_0$ without enumerating the two-adic orbit. The same checker verifies both forms of (26) for multiples of four $A$ from $-40$ through $40$, odd $B$ from $-39$ through $39$, and $2\le q\le10$, giving 15,120 comparisons. The use of (26) to exclude an additional allocation product remains open.
 
+### Algebraic families that every square test retains
+
+*Status: algebraic proof of the families, and a replayed check that they are the only survivors for $7\le m\le97$. Queue item B3, 5 December 2026.* The right side of (16) factors as
+
+$$
+w^2=m\bigl(m+4(2Z^2-1)(Z-1)(tZ+t-m)\bigr),\qquad\text{that is}\qquad m\,x(x-1)=(n-1)(Z-1)(tZ+t-m),
+$$
+
+with $n=2Z^2$. Write $m-1=K=v_02^{d_0}$ with $v_0$ odd.
+
+**Proposition 7.** For every odd $m\ge3$ the following parameter choices $(v,t,\epsilon,a,b)$ have an exact solution of (16) at the exponent shown. Each satisfies $2v+1\le m$, $\gcd(t,m)=1$, $t\equiv m\pmod v$ and both starting congruences.
+
+| Family | $(v,t,\epsilon,a,b)$ | Point | Column | Reflected constant $c=f(-Z_0)$ |
+| --- | --- | --- | --- | --- |
+| I | $(v_0,1,+1,m,1)$ | $Z_0=K$, $d=d_0$ | $x=0$ | $16K^3-8K+1$ |
+| II | $(v_0,2m-1,-1,1,m)$ | $Z_0=-K$, $d=d_0$ | $x=n$ | $16K^4-16K^3-8K^2+8K+1$ |
+| III, if $m+1=2^k$ | $(1,2m-1,-1,m,1)$ | $Z_0=-(m+1)$, $d=k$ | $x=n-1$ | $16m^4+48m^3+24m^2-24m-7$ |
+
+Here $f=w^2/m^2$ is the square quotient used at the auxiliary primes.
+
+*Proof.* Substitute into the factored form. In I, $t=1$ and $Z=m-1$ make $tZ+t-m=0$, so $x(x-1)=0$. In II, $tZ+t-m=-2(m-1)^2=-n$ and $Z-1=-m$, so $x(x-1)=n(n-1)$. In III, $tZ+t-m=-2m^2$ and $Z-1=-(m+2)$, so $x(x-1)=(n-1)\cdot2m(m+2)=(n-1)(n-2)$. In I, $Z+1=m$ gives $t(Z+1)\equiv m\pmod{m^2}$. In II, $t(Z-1)-m=-2m^2$. In III, $t(Z+1)-m=-2m^2$. The other congruence has modulus one. The remaining conditions hold because $v_0\mid m-1$ and $v_0\le(m-1)/2$. $\square$
+
+*Consequences.*
+
+1. These solutions give $X=|Z_0|\le m+1$ and an inadmissible column, so they are not counterexamples. But the value of $f$ at $d_0$ is a square, so it passes the square test at every auxiliary prime. Hence no set of congruence or square tests removes $d_0$ from these branches, for any $m$. Each $m$ leaves at least two progressions that only a separate argument for $d\ne d_0$ can close. In this note that argument is the Jacobi step (17), with the reflected constant $c$ of the table.
+2. That step depends on the orbit of two modulo $\operatorname{rad}c(m)$, where $c$ is the value of a fixed irreducible cubic or quartic. Both are irreducible over $\mathbb Q$, and the cubic has discriminant $2^8\cdot101$. So the method needs $m$ fixed. A version uniform in $m$ would need quadratic reciprocity in the fields of these polynomials, uniformly over the doubling orbit. That is the lead recorded for B3.
+3. The replay confirms that nothing else survives in the tested range. For $7\le m\le97$ the square tests exclude 10,920 of 11,016 branches, and the 96 that reach the Jacobi step are exactly families I and II for each of the 46 values of $m$, together with family III at $m=7,15,31,63$. The minimum residue is $d_0$ in every case. The earlier table at $m=5$ is families I and II, with $c=993$ and $2977$. The hard progression at $m=99$ below is family II, with $c=1460653937=19\cdot76876523$.
+
+*Bounded experiment for 3; consequence 1 and the table are algebraic.* `node verification/check-cubic-outer-allocations.mjs` checks the 1,008 family points for odd $3\le m\le1001$ exactly, together with their initial residues, and asserts the family counts above. [General verifier](../verification/check-cubic-outer-allocations.mjs)
+
 ## Bounded replay
 
 Run `node verification/check-cubic-quotients.mjs 30000000` from the repository root. In this height range there are $161$ rows satisfying the known dyadic reduction. The row-one CRT generates $472$ admissible columns, $146$ also pass row zero, and none passes every low label. The checker factors the three short numerator factors, retains active $3$-powers at their full height, compares CRT against direct columns through $n=500$, and checks full Lucas on any low survivor. The individual quotient controls $(n,j,t,p)=(20480,5,0,5)$ and $(32,6,2,5)$ both have $f_p=1$ and give the extra order in the predicted shifted product.
@@ -681,6 +711,6 @@ The row-only calculation retains 96 of the 161 rows through $30{,}000{,}000$ whe
 
 An exact square test through $h=10{,}000$ checked 477, 69 and 12 exponents in the progressions for $C_2=7$, $B=7$ and $B=15$, respectively. For each exponent substitute $n=2^h$ in (5) or (6) and square the floor integer square root of the resulting integer. Only the small inadmissible cases above were squares.
 
-The open cubic regime allows growing allocation products, growing gaps in (24) and (25), and small orders at two. In the first allocation experiment beyond the replayed range, the capped check at $(m,v,t,\epsilon,a,b)=(99,49,197,-1,1,99)$ leaves the containing progression $d\equiv1\bmod23094720000$. Its reflected constant is $3^4\cdot11^2\cdot19\cdot76876523=14315869236537$. The full modular orbit has 38,064,972 states. The orders of two at all four primes have two-adic order one, so $2^{2^r e}+1$ is coprime to this constant for all $r\ge9$ and odd $e$.
+The open cubic regime allows growing allocation products, growing gaps in (24) and (25), and small orders at two. In the first allocation experiment beyond the replayed range, the capped check at $(m,v,t,\epsilon,a,b)=(99,49,197,-1,1,99)$ leaves the containing progression $d\equiv1\bmod23094720000$. This branch is family II of Proposition 7 at $m=99$, with $K=98=49\cdot2$. Its reflected constant is $3^4\cdot11^2\cdot19\cdot76876523=14315869236537$. The full modular orbit has 38,064,972 states. The orders of two at all four primes have two-adic order one, so $2^{2^r e}+1$ is coprime to this constant for all $r\ge9$ and odd $e$.
 
 A separate exact probe checked the bases at the two primes occurring to odd multiplicity in the constant, $19$ and $76876523$. Start both at $2^{512}$ modulo their prime and square both on each step. For each state test the 90 positive divisors $e$ of $45106875=23094720000/2^9$ by comparing the quadratic characters of one plus the two bases raised to $e$. A bit array of square residues at the larger prime makes the cycle practical. The pair returns after 19,032,486 states, and every state had a divisor with opposite characters. This probe has not yet been integrated into the repository verifier. The checked repository range remains $m\le97$.

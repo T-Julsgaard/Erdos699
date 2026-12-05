@@ -1,5 +1,15 @@
 # Current research progress
 
+**B3 done, 5 December 2026: the allocation test for twice-square rows needs the product $m$ fixed.**
+
+- Proposition 7, proved: for every odd $m$, with $m-1=v_02^{d_0}$, two parameter choices have exact solutions of (16) at $d=d_0$ with an inadmissible column. A third appears when $m+1$ is a power of two. These solutions pass every congruence and square test.
+- So every $m$ leaves progressions through $d_0$, and closing $d\ne d_0$ needs a Jacobi step with the constant $16K^3-8K+1$ or $16K^4-16K^3-8K^2+8K+1$ at $K=m-1$ (or a third quartic). That step depends on the doubling orbit modulo the constant.
+- Replayed: for $7\le m\le97$ the 96 branches that reach the Jacobi step are exactly these families. The hard progression at $m=99$ in Q1 is family II.
+
+[Algebraic families](cubic-quotients.md#algebraic-families-that-every-square-test-retains) · [Replay](../verification/check-cubic-outer-allocations.mjs)
+
+**Next action:** B4 at index six. Write the growing inverse configurations at $(2,1,0)$ as integral points of fixed varieties, using (2)–(4) of the [six-seven bridge](six-seven-bridge.md#a-bound-on-the-actual-column-at-six), and see whether they have dimension at most one. [Research queue](attack-plan.md#active-queue)
+
 **B2 stopped, 5 December 2026: the cubic sector of bounded $bd$ is parked as P6.**
 
 - Proposition 6, proved: for each fixed pair $(e,r)=(bd,H/(Q_1A))$, the columns lie on a genus-one quartic, so there are effectively finitely many at every $h$ and $u$.
@@ -8,8 +18,6 @@
 - Bounded experiments: no dyadic row in the point search of (30) with $e,r\le60$ and $B\le2\cdot10^5$, and no candidate on 7,031 dyadic rows with $h\le52$, $u\le499$ and $e\le10^5$.
 
 [Bounded pairs](cubic-quotients.md#bounded-bd-and-bounded-hq_1a) · [Replay](../verification/check-cubic-bounded-bd.mjs) · [Dyadic search](../verification/check-cubic-bounded-bd-dyadic.py)
-
-**Next action:** B3 at index three. Apply the reciprocity test (26) with the allocation product $m$ as a parameter, and find which residue conditions on $m$ and the exponent gap it excludes without fixing $m$. [Research queue](attack-plan.md#active-queue)
 
 **B6, 5 December: at index five, contact along the smooth rows gives only the smooth power already in $H^3H_1^2H_2$.**
 

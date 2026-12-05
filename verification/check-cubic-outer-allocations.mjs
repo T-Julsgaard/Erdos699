@@ -198,13 +198,54 @@ function checkThirdRootReciprocity() {
   console.log(`Third-root reciprocity checked on ${comparisons} signed examples`);
 }
 
+// Every odd m carries exact points of (16) that pass every congruence and square test.
+// With K = m - 1 = v 2^d0 (v odd): family I is (v, t, sign, a, b) = (v, 1, +1, m, 1) at Z = K, x = 0;
+// family II is (v, 2m - 1, -1, 1, m) at Z = -K, x = n; family III, when m + 1 = 2^k, is (1, 2m - 1, -1, m, 1)
+// at Z = -(m + 1), x = n - 1. Here n = 2Z^2 and w = m(2x - 1) in (16).
+function oddPart(value) {
+  let d = 0;
+  while (value % 2 === 0) { value /= 2; d++; }
+  return { odd: value, d };
+}
+
+function algebraicFamily({ m, v, t, sign, a, b }) {
+  const { odd, d } = oddPart(m - 1);
+  if (v === odd && t === 1 && sign === 1 && a === m) return { name: "I", d, z: m - 1, x: 0n };
+  if (v === odd && t === 2 * m - 1 && sign === -1 && b === m) {
+    return { name: "II", d, z: -(m - 1), x: 2n * BigInt(m - 1) ** 2n };
+  }
+  const { odd: odd1, d: d1 } = oddPart(m + 1);
+  if (odd1 === 1 && v === 1 && t === 2 * m - 1 && sign === -1 && a === m) {
+    return { name: "III", d: d1, z: -(m + 1), x: 2n * BigInt(m + 1) ** 2n - 1n };
+  }
+  return null;
+}
+
+function checkFamilyPoints() {
+  let points = 0;
+  for (let m = 3; m <= 1001; m += 2) {
+    for (const branch of parameters(m)) {
+      const family = algebraicFamily(branch);
+      if (!family) continue;
+      const w = BigInt(m) * (2n * family.x - 1n);
+      assert.equal(quartic(branch, family.z), w * w);
+      assert.equal(family.z, branch.sign * branch.v * 2 ** family.d);
+      assert.deepEqual(initialResidues(branch, orderOfTwo(m * m)), [family.d % orderOfTwo(m * m)]);
+      points++;
+    }
+  }
+  console.log(`Algebraic families I-III: ${points} exact points of (16) for odd 3 <= m <= 1001, each in its branch's only initial residue`);
+}
+
 checkThirdRootReciprocity();
+checkFamilyPoints();
 const primeData = primePeriods();
 let initialBranches = 0;
 let periodicExclusions = 0;
 let jacobiExclusions = 0;
 let largestSmallRow = 0;
 const open = [];
+const familyCounts = { I: 0, II: 0, III: 0 };
 for (let m = 7; m <= maximumFactorProduct; m += 2) {
   const initialPeriod = orderOfTwo(m * m);
   const candidates = primeData.filter(({ p }) => m % p !== 0).map(({ p, order }) =>
@@ -222,6 +263,9 @@ for (let m = 7; m <= maximumFactorProduct; m += 2) {
     if (!state.residues.length) periodicExclusions++;
     else if (smallRow !== null) {
       jacobiExclusions++;
+      const family = algebraicFamily(branch);
+      assert.ok(family && Math.min(...state.residues) === family.d, `Jacobi branch outside families I-III at m=${branch.m}`);
+      familyCounts[family.name]++;
       largestSmallRow = Math.max(largestSmallRow, smallRow);
     } else open.push({ branch, period: state.period, residues: state.residues.slice(0, 20) });
   }
@@ -230,3 +274,5 @@ assert.deepEqual(open, []);
 assert.equal(initialBranches, periodicExclusions + jacobiExclusions);
 console.log(`Outer allocations m=7..${maximumFactorProduct}: ${initialBranches} branches after the initial congruences`);
 console.log(`${periodicExclusions} excluded by periodic square tests, ${jacobiExclusions} reduced to rows n <= ${largestSmallRow} by Jacobi cycles`);
+assert.deepEqual(familyCounts, { I: 46, II: 46, III: 4 });
+console.log(`The square tests retain exactly the algebraic families: I ${familyCounts.I}, II ${familyCounts.II}, III ${familyCounts.III} (m = 7, 15, 31, 63)`);
