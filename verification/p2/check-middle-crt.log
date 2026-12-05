@@ -1,0 +1,13 @@
+i=11, n in [10000000, 2^56]: 68039 CRT solutions, 129 distinct candidates tested, survivors [] (0), 0s
+i=13, n in [10000000, 2^80]: 241789 CRT solutions, 2039 distinct candidates tested, survivors [] (0), 0s
+i=15, n in [10000000, 2^95]: 517767 CRT solutions, 10137 distinct candidates tested, survivors [] (0), 1s
+i=16, n in [10000000, 2^56]: 184728 CRT solutions, 3005 distinct candidates tested, survivors [] (0), 0s
+i=18, n in [10000000, 2^127]: 1337594 CRT solutions, 11570 distinct candidates tested, survivors [] (0), 3s
+i=19, n in [10000000, 2^73]: 465726 CRT solutions, 4291 distinct candidates tested, survivors [] (0), 1s
+i=21, n in [10000000, 2^161]: 2926981 CRT solutions, 14696 distinct candidates tested, survivors [] (0), 13s
+i=22, n in [10000000, 2^90]: 986092 CRT solutions, 6293 distinct candidates tested, survivors [] (0), 2s
+i=24, n in [10000000, 2^197]: 5762474 CRT solutions, 18667 distinct candidates tested, survivors [] (0), 26s
+i=25, n in [10000000, 2^109]: 1883590 CRT solutions, 8723 distinct candidates tested, survivors [] (0), 8s
+i=20, n in [10000000, 2^400]: 16549537 CRT solutions, 37999 distinct candidates tested, survivors [] (0), 79s
+i=10, n in [10000000, 2^404]: 3412491 CRT solutions, 1564 distinct candidates tested, survivors [] (0), 11s
+i=12, n in [10000000, 2^909]: 27664649 CRT solutions, 10668 distinct candidates tested, survivors [] (0), 170s
