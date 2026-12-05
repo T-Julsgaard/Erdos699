@@ -1,0 +1,9 @@
+{"edge": [2, 3, 200, 5400], "finite_interval_start": 1000, "certified_intervals": 6292, "visited_nodes": 12583, "elapsed_seconds": 0.648}
+{"directions": [10, 9, 34], "edge": [2, 3, 200, 5400], "gcd_log_rate": "4099/1000", "analytic_m0": 1000000, "bootstrap_m0": 1000, "bootstrap_intervals": 6292, "threshold_power_of_ten": 39737, "threshold_bits": 132004, "seconds": 0.7}
+{"edge": [2, 3, 300, 5100], "finite_interval_start": 1000, "certified_intervals": 2268, "visited_nodes": 4535, "elapsed_seconds": 0.214}
+{"directions": [7, 6, 21], "edge": [2, 3, 300, 5100], "gcd_log_rate": "2921/1000", "analytic_m0": 1000000, "bootstrap_m0": 1000, "bootstrap_intervals": 2268, "threshold_power_of_ten": 25446, "threshold_bits": 84530, "seconds": 0.2}
+largest threshold: 132004 bits
+
+real	0m2.225s
+user	0m0.015s
+sys	0m0.000s

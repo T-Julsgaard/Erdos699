@@ -113,7 +113,7 @@ Stopping the exact sieve at $10^6$, as at $20826$, certifies only 5 shapes. The 
 
 **Edges at the raised start.** `check-edges.py PATH BITS` reruns the B9 endpoint inequalities with $M_0'$. The small-$m$ condition $2\,\mathrm{BITS}\ln2>(M_0'+1)Z$ then needs a larger height. Above $2^{1698583}$, 37 active edges fail. Above $2^{4\cdot10^6}$, all 933 active edges hold. Two CRT bootstrap steps for this class, the B20 method with only the canonical divisor (`verification/octic-b20/crt-bootstrap.py 67376 1698583 10 2`), give **ES(8) in $67376\bmod88200$ for every $n\le2^{4348354}$**. They start from the paper's reported $2^{1698583}$. At that height all 933 active edges hold. Two inactive edges would need about $2^{2\cdot10^7}$; they do not change the frontier.
 
-*Consequence.* The content premises are no longer a reported input for $67376$. The class is closed at all heights, conditional on three reported inputs: the record frontier, the 20 pencils and the three pair alternatives. It also rests on the reported finite range $2^{1698583}$, from which the bootstrap starts. The corner certificates of B5 and B8 apply above $2^{135112}$ and the pencil cutoffs are below $2^{297923}$, so the higher starting height costs nothing.
+*Consequence.* The content premises are no longer a reported input for $67376$. The class is closed at all heights, conditional on three reported inputs: the record frontier, the 20 pencils and the three pair alternatives. It also rests on the reported finite range $2^{1698583}$, from which the bootstrap starts. The corner certificates of B5 and B8 apply above $2^{135112}$ and the pencil cutoffs are below $2^{297923}$, so the higher starting height costs nothing. [B22](#pencils-and-pair-alternatives-for-67376) later replays the pencils and replaces the pair alternatives with explicit ones.
 
 The same false premise affects the edges behind the $72226$ residual frontier (B11). Those 2,257 edges assume content at $49/50$ of the rate too, and should be rechecked with `content-certificate.py`.
 
@@ -122,6 +122,76 @@ The same false premise affects the edges behind the $72226$ residual frontier (B
 - `python verification/octic-b12/content-certificate.py verification/octic-b12/all-shapes.json OUT.json 100000000 1000 TABLE.npz` certifies the shapes, about 70 minutes. The block lists are checked against the SHA-256 digests in `content-67376.json`.
 - `python verification/octic-b12/active-shapes.py W14` lists the active edges, about 18 minutes.
 - `python verification/octic-b12/check-edges.py W14 4348354` rechecks the edges at $M_0'$.
+
+### Pencils and pair alternatives for 67376
+
+*Status: replayed certificates. The pencils are exact kernels computed here, with one taken from the archive and rechecked. The pair alternatives come from Plasma's reported unequal-block Padé lemma, run here with Plasma's own code on new directions, and have explicit starting heights. The record frontier is still a reported input. Queue item B22, 5 December 2026 (Claude).*
+
+**Pencils.** `regenerate-pencil.py` solves each of the 20 recorded interpolation systems exactly with python-flint. The systems have between 561 and 14,706 monomials. The nullities range from 2 to 15, never below the recorded 2.
+
+The kernel basis that flint returns is not saturated, and its heights reach 18,173 bits. `certify-pencils.py` therefore works in four steps:
+
+1. It saturates the kernel lattice, that is, it takes every integer vector in the rational kernel. Then it applies LLL.
+2. It picks two short vectors $f,g$ whose gcd is a product of the lines $X-a$, $Y-a$ and $X+Y-c$ with $a\le8$ and $c\le16$. These lines do not vanish at the evaluation points $(j,n-j)$ with $9\le j\le n/2$.
+3. It rechecks every point multiplicity of $f$ and $g$ exactly, through all partial derivatives below the requirement.
+4. It bounds the coefficients of $R=\mathrm{Res}_X(f/G,g/G)$ by Hadamard's inequality for the Sylvester matrix on $|Y|=1$. A common zero $(j,k)$ of the quotients gives $R(k)=0$. Cauchy's root bound and $k\ge n/2$ then give the cutoff. A modular check at a random $Y=y_0$ confirms independently that $R\ne0$.
+
+The 19 regenerated pencils have member heights from 138 to 1,524 bits:
+
+- 14 of them lie below the recorded height. For example, the degree-107 pencil has 490 bits against 4,077 recorded.
+- The other five lie at most 21 bits above it.
+- Their cutoffs are at most $2^{386751}$.
+
+The degree-155 pencil (`block_point_c79774afb46f_reduced`) is checked from its archived kernel, after mapping its symmetric coordinates $S=X+Y$, $T=XY$ back to $X,Y$. It has height 15,340 bits against 15,357 recorded. Its cutoff is $2^{4725266}$, which is twice the recorded resultant height, because the bound here does not use the symmetric coordinates. Its own regeneration is still running. The other archived kernel, `postquad_point_e7f44d34e4d8`, gives the same 602 bits as its regeneration.
+
+**Pair alternatives.** Plasma states the three borrowed alternatives above an "effectively computable, unevaluated" threshold. They are $(.01,.57)$, $(.02,.56)$ and $(.05,.52)$, with seed $9-8=1$ and directions $(13,12,49)$, $(11,10,40)$ and $(6,5,18)$.
+
+Plasma's index-twelve machinery evaluates such thresholds. It uses `gcd_exponent_lower`, the finite prime-interval `bootstrap` and `pair_threshold` with explicit factorial and integral constants. Run on these sources, it shows that their recorded gcd rates sit within about $10^{-4}$ of the truncated prime sums. For $(13,12,49)$ the first decay gain is only $2.1\cdot10^{-5}$. An ideal start would still need $5.6\cdot10^6$ bits. The actual gcd bootstrap stops at $m_0=24{,}726{,}779{,}281$, which puts the threshold near $e^{3\cdot10^{12}}$.
+
+The branch LP needs much less. The 58 open corners keep positive gaps at the weaker branches $(.0047,.5399)$, $(.0199,.5099)$ and $(.0299,0)$. These follow from two alternatives:
+
+$$u>h^{1/50}\ \text{or}\ v>h^{27/50},\qquad u>h^{3/100}\ \text{or}\ v>h^{51/100},$$
+
+with $n=2^au$, $n-2=3^bv$ and $h=n-2$. Since $(n-2)^e\ge n^{e-1/10000}$ for $n\ge10$, they hold with exponents of $n$ weakened by $1/10000$. The branch $(.0199,0)$ fails, so the second alternative is needed.
+
+Plasma's unmodified functions prove both alternatives through new directions, $(10,9,34)$ and $(7,6,21)$. Their gcd rates are $4099/1000$ and $2921/1000$, at 95% and 90% of the prime sums:
+
+| Direction | Analytic gcd start | Bootstrap start | Exact intervals | Threshold |
+| --- | --- | --- | --- | --- |
+| $(10,9,34)$ | $m\ge10^6$ | $m_0=1000$ | 6,292 | $h\ge10^{39737}$, 132,004 bits |
+| $(7,6,21)$ | $m\ge10^6$ | $m_0=1000$ | 2,268 | $h\ge10^{25446}$, 84,530 bits |
+
+The analytic start uses the `log` $\vartheta$ mode. Both thresholds lie below Chhoda's $2^{1698583}$.
+
+`solve-branch-lp.py` produces exact certificates for the $58\times3$ branches. The least gap is $.000644$. They use six quartics and the pencils of degrees 92, 90 and 135.
+
+**Finite range.** One more CRT step gives ES(8) in this class for every $n\le2^{6957356}$, from $2^{4348354}$, in about ten minutes. This covers the archived pencil's cutoff.
+
+**All together.** `check-octic-67376.py` in B22 mode reruns B8 and B5 with these inputs.
+
+| Part | Certificates | Least gap | Largest threshold | Largest pencil cutoff |
+| --- | --- | --- | --- | --- |
+| B8 | 19,277 | $3.59\cdot10^{-5}$ | 111,933 bits | $2^{4725266}$ |
+| B5 | 174 | $.000644$ | 5,782 bits | $2^{386751}$ |
+
+Every threshold and cutoff lies below $2^{6957356}$.
+
+*Consequence.* With B9 and B12, $67376\bmod88200$ is closed at all heights, provided the record frontier for rows $(0,2,1,1)$ holds. That frontier has 948 corners and is shared with $20826$. Every computation is replayed here. The closure also uses four reported proofs:
+
+- Chhoda's finite range $2^{1698583}$ and his Lemma alt for the square-centre edges;
+- BFT Lemma 5.2 for the gcd intervals;
+- Plasma's unequal-block Padé lemma;
+- Plasma's numerical-threshold lemma.
+
+**Replay** (repository root; needs python-flint, numpy and mpmath; the Plasma clone pinned at `6ca84eeb`, see the [V1 note](v1-plasma-replay.md)):
+
+- `python verification/octic-b22/regenerate-pencil.py K OUT.json` regenerates one pencil. It takes 0.2 seconds for degree 32 and about 70 minutes for degree 160.
+- `python verification/octic-b22/archived-pencil.py K ARCHIVE.json OUT.json` converts an archived kernel.
+- `python verification/octic-b22/certify-pencils.py DIR OUT.json [K ...]` certifies pencils, from seconds to a few minutes each. Its result is `certified-pencils.json`.
+- `python verification/octic-b22/pair-thresholds.py PLASMA/wiki/research/erdos_699/computations OUT.json` takes two seconds. With `--plasma` it reruns the original three sources; the first bootstrap alone takes about 25 minutes.
+- `python verification/octic-b22/solve-branch-lp.py W14/own OUT.json` takes about two minutes.
+- `python verification/octic-b20/crt-bootstrap.py 67376 4348354 10 1 OUT.json` takes about ten minutes.
+- `python verification/check-octic-67376.py W14/own verification/octic-b22/certified-pencils.json verification/octic-b22/branch-certificates.json 6957356` takes about 15 seconds.
 
 ### Conditional refinement at 72226
 

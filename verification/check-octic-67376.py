@@ -23,6 +23,8 @@ polynomials, and each pencil's cover is compared with its recorded point require
 
 Usage: python verification/check-octic-67376.py PATH, where PATH is the `w14/own` directory of Chhoda's archive
 (https://zenodo.org/records/23217290). The archived scripts are not executed. About ten seconds.
+With a second argument CERTIFIED.json (B22, verification/octic-b22/certified-pencils.json) the regenerated pencil
+heights and cutoffs replace the recorded ones, checked against the B12 range 2^4348354.
 """
 
 import hashlib
@@ -40,6 +42,24 @@ BRANCHES = [(47, 5699), (99, 5599), (199, 5199), (499, 0)]
 CHHODA_BOUND_BITS = 1698583
 
 directory = Path(sys.argv[1])
+# Optional B22 mode: PATH CERTIFIED.json BRANCHES.json BOUND_BITS. The regenerated pencils of
+# verification/octic-b22/certify-pencils.py replace the recorded heights and cutoffs; the branch certificates come from
+# the two pair alternatives with explicit thresholds (verification/octic-b22/pair-thresholds.json); and BOUND_BITS is
+# the finite range of the class (a CRT bootstrap record), which must exceed every threshold and cutoff.
+OVERRIDE = {}
+BOUND_BITS = CHHODA_BOUND_BITS
+BRANCH_FILE = Path(__file__).parent / "octic-67376" / "branch-certificates.json"
+if len(sys.argv) > 2:
+    for record in json.loads(Path(sys.argv[2]).read_text()):
+        OVERRIDE[record["column"]] = (record["member_height_bits"], record["nonzero_for_n_ge_2_power"])
+    BRANCH_FILE, BOUND_BITS = Path(sys.argv[3]), int(sys.argv[4])
+    pairs = json.loads((Path(__file__).parent / "octic-b22" / "pair-thresholds.json").read_text())["records"]
+    assert sorted(tuple(r["edge"]) for r in pairs) == [(2, 3, 200, 5400), (2, 3, 300, 5100)]
+    assert all(r["threshold_bits"] < BOUND_BITS for r in pairs)
+    # u > h^.02 or v > h^.54; u > h^.03 or v > h^.51 (h = n - 2, exponents of n weakened by 1/10000)
+    BRANCHES = [(47, 5399), (199, 5099), (299, 0)]
+    print(f"B22 mode: {len(OVERRIDE)} certified pencils, branches {BRANCHES}, pair thresholds "
+          f"{[r['threshold_bits'] for r in pairs]} bits, bound 2^{BOUND_BITS}")
 raw = (directory / "i8_screen_n67376all.json").read_bytes()
 assert hashlib.sha256(raw).hexdigest() == SCREEN_SHA256, "screen file digest"
 screen = json.loads(raw)
@@ -94,6 +114,9 @@ def column_data(i):
         degree = column["degree"]
         monomials = Q(math.ceil(64 * math.log2((degree + 1) * (degree + 2) / 2)), 64)
         geometry = source["geometry"]
+        if OVERRIDE:
+            assert i in OVERRIDE, f"pencil column {i} not regenerated"
+            return "pencil", Q(OVERRIDE[i][0]) + monomials, OVERRIDE[i][1]
         return "pencil", Q(geometry["height_bits"]) + monomials, geometry["nonzero_for_n_ge_2_power"]
     if "conic" in column:
         a, b, c, d, e, f = column["conic"]
@@ -153,7 +176,7 @@ def report(label, results):
     cutoff = max(c for _, _, c in results)
     print(f"{label}: least gap {float(least):.3g}, largest height threshold {math.ceil(threshold)} bits, "
           f"largest nonvanishing cutoff {cutoff} bits")
-    assert threshold < CHHODA_BOUND_BITS and cutoff < CHHODA_BOUND_BITS
+    assert threshold < BOUND_BITS and cutoff < BOUND_BITS
     return threshold, cutoff
 
 
@@ -167,7 +190,7 @@ used1 = {i for pid in set(result["primal_ids"]) for i, _ in pool[pid]}
 report(f"Part 1: {len(good)} corners with stored solutions ({len(set(result['primal_ids']))} distinct)", part1)
 
 # ---------- part 2: the 58 open corners, by branch ----------
-certificates = json.loads((Path(__file__).parent / "octic-67376" / "branch-certificates.json").read_text())
+certificates = json.loads(BRANCH_FILE.read_text())
 seen = set()
 part2 = []
 used2 = set()
@@ -181,7 +204,7 @@ for record in certificates:
     gap, threshold, cutoff = check(weights, exponents)
     assert gap == Q(record["gap"])
     part2.append((gap, threshold, cutoff))
-assert len(seen) == len(certificates) == 4 * len(bad)
+assert len(seen) == len(certificates) == len(BRANCHES) * len(bad)
 report(f"Part 2: {len(certificates)} branch certificates for the {len(bad)} open corners", part2)
 
 print("Pencils used (all covers match their recorded point or row requirements):")

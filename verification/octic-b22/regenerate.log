@@ -1,0 +1,60 @@
+pencil 0 (column 90406): degree 32, 603 conditions x 561 monomials, nullity 4, 0.2s
+primitive basis height 418 bits (recorded 243)
+gcd of basis: (1, [(Y - 2, 1), (Y - 1, 1), (X - 2, 1), (X - 1, 1), (Y, 3), (X, 3)])
+pencil 1 (column 90476): degree 88, 4467 conditions x 4005 monomials, nullity 3, 33.9s
+primitive basis height 797 bits (recorded 767)
+gcd of basis: (1, [(Y - 3, 2), (X - 3, 2), (Y - 2, 5), (X - 2, 5), (Y - 1, 7), (X - 1, 7), (Y, 11), (X, 11)])
+pencil 2 (column 90592): degree 92, 4405 conditions x 4371 monomials, nullity 7, 52.2s
+primitive basis height 901 bits (recorded 809)
+gcd of basis: (1, [(Y - 3, 2), (Y - 2, 2), (Y - 1, 2), (X - 3, 2), (X - 2, 2), (X - 1, 2)])
+pencil 3 (column 90597): degree 107, 5934 conditions x 5886 monomials, nullity 14, 534.9s
+primitive basis height 7986 bits (recorded 4077)
+gcd of basis: (1, [(Y - 3, 1), (Y - 2, 1), (X - 3, 1), (X - 2, 1), (X + Y - 7, 1), (Y - 1, 3), (X - 1, 3), (Y, 4), (X, 4)])
+pencil 4 (column 90726): degree 138, 11832 conditions x 9730 monomials, nullity 2, 411.4s
+primitive basis height 1660 bits (recorded 1582)
+gcd of basis: (1, [(X + Y - 6, 1), (X + Y - 5, 1), (Y - 3, 4), (X - 3, 4), (Y - 2, 8), (X - 2, 8), (Y - 1, 12), (X - 1, 12), (Y, 17), (X, 17)])
+pencil 5 (column 90748): degree 108, 6515 conditions x 5995 monomials, nullity 2, 106.0s
+primitive basis height 1336 bits (recorded 1326)
+gcd of basis: (1, [(Y - 3, 3), (X - 3, 3), (Y - 2, 5), (X - 2, 5), (Y - 1, 7), (X - 1, 7), (Y, 11), (X, 11)])
+pencil 6 (column 90775): degree 162, 16091 conditions x 13366 monomials, nullity 3, 1016.5s
+primitive basis height 1000 bits (recorded 901)
+gcd of basis: (1, [(Y - 3, 7), (X - 3, 7), (Y - 2, 11), (X - 2, 11), (Y - 1, 15), (X - 1, 15), (Y, 19), (X, 19)])
+pencil 7 (column 90785): degree 170, 17000 conditions x 14706 monomials, nullity 4, 1325.3s
+primitive basis height 461 bits (recorded 311)
+gcd of basis: (1, [(Y - 3, 7), (X - 3, 7), (Y - 2, 12), (X - 2, 12), (Y - 1, 17), (X - 1, 17), (Y, 19), (X, 19)])
+pencil 8 (column 90835): degree 100, 5163 conditions x 5151 monomials, nullity 6, 107.0s
+primitive basis height 2612 bits (recorded 616)
+gcd of basis: (1, [(Y - 3, 1), (Y - 2, 1), (Y - 1, 1), (X - 3, 1), (X - 2, 1), (X - 1, 1)])
+    if len(sys.argv) > 2: json.dump({"pencil": k, "monomials": mons, "basis": [[str(x) for x in v] for v in basis]}, open(sys.argv[2], "w"))
+                                                                                ~~~^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+pencil 10 (column 90854): degree 60, 1902 conditions x 1891 monomials, nullity 3, 4.3s
+primitive basis height 420 bits (recorded 226)
+gcd of basis: 1
+pencil 11 (column 90859): degree 60, 1890 conditions x 1891 monomials, nullity 2, 5.9s
+primitive basis height 2675 bits (recorded 1425)
+gcd of basis: 1
+pencil 12 (column 90867): degree 75, 2916 conditions x 2926 monomials, nullity 10, 63.5s
+primitive basis height 6034 bits (recorded 3043)
+gcd of basis: (1, [(X + Y - 6, 1), (X + Y - 4, 1), (X + Y - 3, 1)])
+pencil 13 (column 90880): degree 75, 2934 conditions x 2926 monomials, nullity 3, 17.4s
+primitive basis height 1337 bits (recorded 1370)
+gcd of basis: 1
+pencil 14 (column 90907): degree 90, 4203 conditions x 4186 monomials, nullity 2, 46.4s
+primitive basis height 2583 bits (recorded 2631)
+gcd of basis: (1, [(X + Y - 5, 1), (X + Y - 4, 1)])
+pencil 17 (column 90928): degree 90, 4191 conditions x 4186 monomials, nullity 4, 71.9s
+primitive basis height 4931 bits (recorded 1403)
+gcd of basis: 1
+pencil 18 (column 90929): degree 135, 9341 conditions x 9316 monomials, nullity 3, 448.8s
+primitive basis height 3900 bits (recorded 1503)
+gcd of basis: (1, [(Y - 3, 1), (X - 3, 1), (X + Y - 7, 1), (X + Y - 5, 1), (X + Y - 3, 1), (X + Y - 4, 2)])
+pencil 19 (column 90930): degree 160, 13066 conditions x 13041 monomials, nullity 10, 4335.5s
+primitive basis height 9088 bits (recorded 1217)
+gcd of basis: (1, [(Y - 3, 1), (Y - 2, 1), (X - 3, 1), (X - 2, 1), (Y - 1, 2), (X - 1, 2), (X + Y - 5, 2), (X + Y - 3, 2)])
+pencil 15 (column 90920): degree 90, 4208 conditions x 4186 monomials, nullity 2, 78.9s
+primitive basis height 991 bits (recorded 952)
+gcd of basis: (1, [(Y - 2, 1), (X - 2, 1)])
+    if len(sys.argv) > 2: json.dump({"pencil": k, "monomials": mons, "basis": [[str(x) for x in v] for v in basis]}, open(sys.argv[2], "w"))
+                                                                                ~~~^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit

@@ -1,0 +1,53 @@
+[
+ {
+  "pencil": 15,
+  "column": 90920,
+  "degree": 90,
+  "kind": "point",
+  "nullity": 2,
+  "raw_height_bits": 965,
+  "saturated": true,
+  "lll_heights": [
+   602,
+   602
+  ],
+  "pair": [
+   0,
+   1
+  ],
+  "member_height_bits": 602,
+  "recorded_height_bits": 952,
+  "gcd_lines": [
+   [
+    "Y-2",
+    1
+   ],
+   [
+    "X-2",
+    1
+   ]
+  ],
+  "residual_x_degrees": [
+   88,
+   88
+  ],
+  "residual_heights": [
+   599,
+   599
+  ],
+  "resultant_bits_bound": 106110.005,
+  "root_bits": 106112,
+  "nonzero_for_n_ge_2_power": 106113,
+  "recorded_nonzero_for_n_ge_2_power": 264,
+  "modp_check": {
+   "p": 2147483647,
+   "y0": 788191708,
+   "coprime": true
+  },
+  "pair_sha256": "67844990ae32afafb17b470ec0bc7d1b6a04aa43a98d8a5569f740366fe937b8",
+  "multiplicities_checked": true,
+  "seconds": 2.5,
+  "lll_seconds": 0.1,
+  "basis_source": "archived weighted89_eight_postquad_point_e7f44d34e4d8.json"
+ }
+]

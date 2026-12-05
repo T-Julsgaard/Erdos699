@@ -1,0 +1,2 @@
+class 67376: rows {2: 0, 3: 2, 5: 1, 7: 1}, C exponents {2: -3, 3: -1, 5: 0, 7: -1}, log2 prod C = -7.392
+{'step': 1, 'from_bits': 4348354, 'h': 10, 't': 16, 'boxes': 745, 'least_box': [2, 8, 4, 2], 'least_modulus_bits': 6957368, 'least_n_bits': 6957357, 'new_bits': 6957356, 'least_n_sha256': '0d46f08682f416c314ac7399b4be27e4daea492165321a52c6917a751a0a0f2d', 'seconds': 1411.7}

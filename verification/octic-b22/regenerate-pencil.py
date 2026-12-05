@@ -4,6 +4,7 @@ every grid point of row r = x+y, or point requirements), build the integer jet m
 of the basis (forced factors), and the coefficient height of a primitive integer basis.
 Usage (repository root): python verification/octic-b22/regenerate-pencil.py K [OUT.json]"""
 import json, sys, time
+sys.set_int_max_str_digits(0)
 from math import comb
 import flint
 k = int(sys.argv[1]); p = json.load(open("verification/octic-b22/pencils.json"))[k]

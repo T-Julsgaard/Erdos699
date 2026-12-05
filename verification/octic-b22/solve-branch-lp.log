@@ -1,0 +1,15 @@
+all 174 certificates exact-positive; least normalized gap 0.0006442771524452802
+distinct columns used 9 {'poly': 6, 'point_jet': 3}
+5941 174 deg 4 poly even_n None None None mu None
+20429 174 deg 4 poly even_n None None None mu None
+5861 159 deg 4 poly even_n None None None mu None
+90592 121 deg 92 virtual even_n False None weighted89_eight_point_exact_01cf43400ec4.json mu None
+18472 43 deg 4 poly even_n None None None mu None
+90920 30 deg 90 virtual even_n False None weighted89_eight_postquad_point_e7f44d34e4d8.json mu None
+17341 25 deg 4 poly even_n None None None mu None
+90929 23 deg 135 virtual even_n False None weighted89_eight_0112_p1_reduced.json mu None
+5862 15 deg 4 poly even_n None None None mu None
+
+real	1m28.542s
+user	0m0.015s
+sys	0m0.000s
