@@ -12,6 +12,7 @@ polynomial premises.
 
 import argparse
 import json
+import runpy
 from fractions import Fraction
 from pathlib import Path
 
@@ -81,10 +82,11 @@ def exact_gap(weights, columns, gain):
     return gap / sum(row_cover) if sum(row_cover) else Fraction(0)
 
 
-def column_pool(data):
+def column_pool(data, eligible=None):
     columns = data["columns"]
-    eligible = {j for j, col in enumerate(columns)
-                if col.get("unconditionally_nonzero") is True or col.get("virtual_block")}
+    if eligible is None:
+        eligible = {j for j, col in enumerate(columns)
+                    if col.get("unconditionally_nonzero") is True or col.get("virtual_block")}
     use = sorted(eligible)
     coefficients = np.array([columns[j]["cover"] for j in use], dtype=float)
     degrees = np.array([columns[j]["degree"] for j in use], dtype=float)
@@ -92,9 +94,9 @@ def column_pool(data):
     return use, coefficients, degrees, initial
 
 
-def solve(corners, data, initial_limit):
+def solve(corners, data, initial_limit, eligible=None):
     columns = data["columns"]
-    use, cover, degree, initial = column_pool(data)
+    use, cover, degree, initial = column_pool(data, eligible)
     active = np.array([j for j, col in enumerate(use) if col in initial], dtype=int)
     row_matrix = (POINT_ROWS[:, None] == np.arange(8)).astype(float)
     certificates, open_corners = [], []
@@ -141,10 +143,12 @@ if __name__ == "__main__":
     parser.add_argument("edges", type=Path, help="JSON from check-octic-72226-envelope.py --edges")
     parser.add_argument("--output", type=Path, help="write certificates and unresolved corners as JSON")
     parser.add_argument("--limit", type=int, help="stop after this many LP checks")
+    parser.add_argument("--certified-pencils", type=Path, help="use only replayed B22 pencils and verified explicit factors")
     start = parser.add_mutually_exclusive_group()
     start.add_argument("--record-frontier", action="store_true", help="start from the 902 record corners")
     start.add_argument("--inherited-frontier", action="store_true", help="start from the 674 corners before the record")
     start.add_argument("--open-corners-from", type=Path, help="start from the open corners in a previous output")
+    start.add_argument("--zero-frontier", action="store_true", help="start from the single zero corner")
     args = parser.parse_args()
     data = json.loads((args.archive / "own/i8_screen_new2110.json").read_bytes())
     screen_data, = data["results"]
@@ -163,7 +167,14 @@ if __name__ == "__main__":
         corners = [entry["corner"] for entry in snapshot["open_corners"]]
         if not corners:
             parser.error("the previous output contains no open corners")
+    elif args.zero_frontier:
+        corners = [[0] * len(PRIMES)]
+    eligible = None
+    if args.certified_pencils:
+        helpers = runpy.run_path(str(Path(__file__).with_name("check-octic-72226-joins.py")))
+        eligible = set(helpers["replayed_column_bounds"](data["columns"], args.certified_pencils))
+        print(f"Using {len(eligible)} replayed columns and explicit factors.", flush=True)
     refined = refine(corners, json.loads(args.edges.read_bytes())["edges"])
-    output = solve(refined, data, args.limit)
+    output = solve(refined, data, args.limit, eligible)
     if args.output is not None:
         args.output.write_text(json.dumps(output) + "\n", encoding="utf-8")

@@ -10,4 +10,4 @@
 
 **Completed 5 December 2026.** Q4. [Proposition 10](../cubic-quotients.md#excluding-every-rational-balanced-sextic) rules out the entire rational balanced sextic.
 
-**Claimed 5 December 2026.** B23 in the [research queue](../attack-plan.md#active-queue). The [98-edge pilot](../octic-classes.md#bypassing-the-older-square-centre-record-edges) gives the same unresolved region starting from the 674 inherited corners or the 902 record corners. The latest replay has 110 passing edges. Codex is batching the remaining maximal-vector content jobs in `verification/octic-b23/` and will replay from the 674 inherited corners. Claude retains B22 at $67376$ and the CRT extension at $72226$.
+**Claimed 5 December 2026.** B23 in the [research queue](../attack-plan.md#active-queue). The [zero-corner replay at $72226$](../octic-classes.md#a-replay-from-the-zero-corner-with-regenerated-pencils) uses 313 checked clauses and regenerated B22 pencils. The remaining priority content jobs are running in `verification/octic-b23/`. Codex owns the $72226$ residual and targeted alternatives. Claude owns P2.

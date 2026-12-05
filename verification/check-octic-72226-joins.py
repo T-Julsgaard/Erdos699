@@ -102,6 +102,39 @@ def column_bounds(column):
     return 0, 4
 
 
+def replayed_column_bounds(columns, directory):
+    """Bind the B22 pencil certificates to the matching B23 interpolation data."""
+    inventory = json.loads((directory / "pencils.json").read_bytes())
+    records = json.loads((directory / "certified-pencils.json").read_bytes())
+    bounds = {}
+    for certificate in records:
+        source = inventory[certificate["pencil"]]
+        index = certificate["column"]
+        column = columns[index]
+        assert column["virtual_block"] and index == source["column"]
+        proof = column["pair_source"]
+        requirements = proof.get("point_requirements", proof.get("mu"))
+        assert proof["file"] == source["file"] and proof["sha256"] == source["sha256"]
+        assert requirements == source["requirements"]
+        assert certificate["degree"] == source["degree"] == column["degree"]
+        assert certificate["multiplicities_checked"] and certificate["modp_check"]["coprime"]
+        assert certificate["nonzero_for_n_ge_2_power"] >= 5
+        column_bounds(column)  # Check the column's cover against the requirements.
+        monomials = (column["degree"] + 1) * (column["degree"] + 2) // 2
+        bits = certificate["member_height_bits"] + (monomials - 1).bit_length()
+        bounds[index] = bits, certificate["nonzero_for_n_ge_2_power"]
+
+    for index, column in enumerate(columns):
+        if not column.get("virtual_block") and column.get("unconditionally_nonzero"):
+            try:
+                bounds[index] = column_bounds(column)
+            except (AssertionError, KeyError, StopIteration, ValueError):
+                # This strict mode uses only explicit columns whose coordinate
+                # factors and advertised orders can be checked directly.
+                continue
+    return bounds
+
+
 def jet_column_bounds(column):
     """Bound the lifted family from a recorded surjective symmetric jet map."""
     assert column["surjective"] and column["rank"] == column["symmetric_conditions"]
@@ -154,7 +187,7 @@ def row_constant(mu, corner, losses):
 def check_recorded_jets(directory, corners, losses, height):
     columns = [json.loads(path.read_bytes()) for path in sorted(directory.glob("*.json"))]
     data = [(c["row_multiplicities"], c["column_degree"], jet_column_bounds(c)) for c in columns]
-    positive = joined = 0
+    thresholds = {}
     for entry in corners:
         corner = entry["corner"]
         caps = row_capacities(corner)
@@ -164,10 +197,11 @@ def check_recorded_jets(directory, corners, losses, height):
             if gap > 0:
                 cutoffs.append(floor((bits + row_constant(mu, corner, losses)) / gap) + 1)
         if cutoffs:
-            positive += 1
-            joined += min(cutoffs) <= height
-    print(f"Recorded jets: {positive} positive gaps among {len(corners)} open corners, "
+            thresholds[tuple(corner)] = min(cutoffs)
+    joined = sum(cutoff <= height for cutoff in thresholds.values())
+    print(f"Recorded jets: {len(thresholds)} positive gaps among {len(corners)} open corners, "
           f"{joined} height joins at 2^{height}.")
+    return thresholds
 
 
 def main():
@@ -176,16 +210,18 @@ def main():
     parser.add_argument("frontier", type=Path)
     parser.add_argument("--height-bits", type=int, default=6957362)
     parser.add_argument("--jet-columns", type=Path, help="check the open corners using recorded B21 jet columns")
+    parser.add_argument("--certified-pencils", type=Path, help="use only replayed B22 pencils and verified explicit factors")
     args = parser.parse_args()
 
     raw = (args.archive / "own/i8_screen_new2110.json").read_bytes()
     assert hashlib.sha256(raw).hexdigest() == SCREEN_DIGEST
     columns = json.loads(raw)["columns"]
     losses = row_losses()
+    replayed = replayed_column_bounds(columns, args.certified_pencils) if args.certified_pencils else None
 
     @cache
     def bounds(index):
-        return column_bounds(columns[index])
+        return column_bounds(columns[index]) if replayed is None else replayed[index]
 
     frontier = json.loads(args.frontier.read_bytes())
     witnesses = frontier["certificates"]
