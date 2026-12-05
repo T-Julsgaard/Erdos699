@@ -1,0 +1,6 @@
+corner 1175 v=0.99304: column t=325 degree 321 gain 0.161 conditions 4486 -> covers 6 new, total 6
+corner 1169 v=0.99360: column t=350 degree 346 gain 0.085 conditions 5249 -> covers 4 new, total 10
+corner 1165 v=0.99391: column t=375 degree 371 gain 0.149 conditions 5926 -> covers 6 new, total 16
+corner 1159 v=0.99450: column t=500 degree 497 gain 0.730 conditions 11024 -> covers 24 new, total 40
+corner 1032 v=0.99531: column t=475 degree 470 gain 0.018 conditions 8368 -> covers 1 new, total 41
+corner 1088 v=0.99542: column t=525 degree 522 gain 0.281 conditions 10705 -> covers 2 new, total 43

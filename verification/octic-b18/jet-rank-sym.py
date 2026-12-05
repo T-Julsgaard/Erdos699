@@ -95,3 +95,9 @@ assert row == need
 t1 = time.time(); rk = M.rank()
 print(f"symmetric jet matrix {need} x {len(mons)}: rank {rk} mod {P} (build {t1-t0:.0f}s, rank {time.time()-t1:.0f}s) -> "
       + ("SURJECTIVE" if rk == need else f"not surjective (deficit {need-rk})"))
+if os.environ.get("OUTJSON"):
+    json.dump({"corner_index": CK, "corner": z, "t": t, "slack": SLACK, "row_multiplicities": [int(x) for x in mm],
+               "curve_exponents": {str([PTS[i] for i in curves[l][0]]): int(aa[l]) for l in np.nonzero(aa)[0]},
+               "curve_degree": int(deg @ aa), "residual_degree": int(DG), "column_degree": int(deg @ aa) + int(DG) + 1,
+               "gain": gain, "symmetric_conditions": int(need), "symmetric_monomials": len(mons), "rank": int(rk),
+               "prime": P, "surjective": bool(int(rk) == int(need))}, open(os.environ["OUTJSON"], "w"))
