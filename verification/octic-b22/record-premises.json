@@ -1,0 +1,5709 @@
+{
+"shapes": [
+{
+"shape": [
+10,
+6,
+13
+],
+"G": "166777/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+10,
+6,
+3
+],
+"G": "9007/6250",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+10,
+6,
+9
+],
+"G": "148831/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+10,
+7,
+9
+],
+"G": "28523/20000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+10,
+7,
+9
+],
+"G": "31/20",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_1079.json"
+]
+},
+{
+"shape": [
+10,
+8,
+3
+],
+"G": "51/50",
+"M0": 10000,
+"sources": [
+"content538_certificate.json"
+]
+},
+{
+"shape": [
+10,
+9,
+6
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+11,
+3,
+9
+],
+"G": "433/200",
+"M0": 8000,
+"sources": [
+"small_middle_product_content_1189.json"
+]
+},
+{
+"shape": [
+11,
+5,
+18
+],
+"G": "49503/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+11,
+6,
+18
+],
+"G": "49503/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+11,
+6,
+2
+],
+"G": "5/4",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_756.json"
+]
+},
+{
+"shape": [
+11,
+6,
+24
+],
+"G": "39729/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+11,
+7,
+12
+],
+"G": "40753/25000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+11,
+7,
+14
+],
+"G": "62/25",
+"M0": 8000,
+"sources": [
+"small_middle_product_content_11714_hybrid.json"
+]
+},
+{
+"shape": [
+11,
+7,
+2
+],
+"G": "9/10",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_647.json"
+]
+},
+{
+"shape": [
+11,
+8,
+15
+],
+"G": "7/4",
+"M0": 4000,
+"sources": [
+"small_middle_product_content_18158.json"
+]
+},
+{
+"shape": [
+11,
+8,
+2
+],
+"G": "51/50",
+"M0": 10000,
+"sources": [
+"content538_certificate.json"
+]
+},
+{
+"shape": [
+11,
+8,
+9
+],
+"G": "433/200",
+"M0": 8000,
+"sources": [
+"small_middle_product_content_1189.json"
+]
+},
+{
+"shape": [
+12,
+4,
+9
+],
+"G": "14/5",
+"M0": 2000,
+"sources": [
+"additional_ap_content_1289.json"
+]
+},
+{
+"shape": [
+12,
+5,
+14
+],
+"G": "256947/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+12,
+5,
+7
+],
+"G": "348141/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+12,
+7,
+14
+],
+"G": "256947/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+12,
+7,
+7
+],
+"G": "348141/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+12,
+8,
+11
+],
+"G": "49/25",
+"M0": 10000,
+"sources": [
+"content15118_certificate.json"
+]
+},
+{
+"shape": [
+12,
+8,
+5
+],
+"G": "96023/100000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+12,
+8,
+9
+],
+"G": "14/5",
+"M0": 2000,
+"sources": [
+"additional_ap_content_1289.json"
+]
+},
+{
+"shape": [
+12,
+9,
+14
+],
+"G": "46203/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+12,
+9,
+7
+],
+"G": "28523/20000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+12,
+9,
+7
+],
+"G": "31/20",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_1079.json"
+]
+},
+{
+"shape": [
+12,
+9,
+8
+],
+"G": "433/200",
+"M0": 8000,
+"sources": [
+"small_middle_product_content_1189.json"
+]
+},
+{
+"shape": [
+13,
+10,
+4
+],
+"G": "23789/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+13,
+5,
+16
+],
+"G": "237579/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+13,
+8,
+16
+],
+"G": "237579/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+13,
+8,
+8
+],
+"G": "10882/3125",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+13,
+9,
+12
+],
+"G": "2",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_13912_strong.json"
+]
+},
+{
+"shape": [
+13,
+9,
+12
+],
+"G": "9/5",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_13912.json"
+]
+},
+{
+"shape": [
+13,
+9,
+6
+],
+"G": "148831/100000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+13,
+9,
+8
+],
+"G": "14/5",
+"M0": 2000,
+"sources": [
+"additional_ap_content_1289.json"
+]
+},
+{
+"shape": [
+14,
+10,
+11
+],
+"G": "227453/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+14,
+11,
+3
+],
+"G": "5609/10000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+14,
+12,
+19
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+14,
+6,
+13
+],
+"G": "115209/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+14,
+8,
+13
+],
+"G": "115209/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+14,
+9,
+12
+],
+"G": "93141/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+14,
+9,
+14
+],
+"G": "110889/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+15,
+10,
+14
+],
+"G": "201549/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+15,
+11,
+10
+],
+"G": "227453/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+15,
+11,
+11
+],
+"G": "201863/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+15,
+11,
+8
+],
+"G": "49/25",
+"M0": 10000,
+"sources": [
+"content15118_certificate.json"
+]
+},
+{
+"shape": [
+15,
+12,
+5
+],
+"G": "1",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_8512.json"
+]
+},
+{
+"shape": [
+15,
+13,
+13
+],
+"G": "131923/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+15,
+13,
+15
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+15,
+13,
+17
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+15,
+4,
+11
+],
+"G": "201863/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+15,
+9,
+13
+],
+"G": "210669/100000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+16,
+12,
+7
+],
+"G": "40753/25000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+16,
+12,
+9
+],
+"G": "2",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_13912_strong.json"
+]
+},
+{
+"shape": [
+16,
+12,
+9
+],
+"G": "9/5",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_13912.json"
+]
+},
+{
+"shape": [
+16,
+13,
+13
+],
+"G": "358699/100000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+16,
+3,
+13
+],
+"G": "358699/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+16,
+8,
+5
+],
+"G": "10882/3125",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+10,
+14
+],
+"G": "355639/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+10,
+20
+],
+"G": "177163/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+10,
+23
+],
+"G": "259599/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+12,
+9
+],
+"G": "93141/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+13,
+6
+],
+"G": "166777/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+14,
+9
+],
+"G": "46203/50000",
+"M0": 2000,
+"sources": [
+"None",
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+14,
+9
+],
+"G": "86787/100000",
+"M0": 2000,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+17,
+15,
+13
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+17,
+15,
+15
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+17,
+7,
+14
+],
+"G": "355639/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+7,
+20
+],
+"G": "177163/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+7,
+23
+],
+"G": "259599/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+17,
+9,
+4
+],
+"G": "14/5",
+"M0": 2000,
+"sources": [
+"additional_ap_content_1289.json"
+]
+},
+{
+"shape": [
+18,
+11,
+14
+],
+"G": "46833/12500",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+18,
+11,
+15
+],
+"G": "279459/100000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+18,
+14,
+5
+],
+"G": "146099/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+18,
+14,
+7
+],
+"G": "62/25",
+"M0": 8000,
+"sources": [
+"small_middle_product_content_11714_hybrid.json"
+]
+},
+{
+"shape": [
+18,
+15,
+8
+],
+"G": "7/4",
+"M0": 4000,
+"sources": [
+"small_middle_product_content_18158.json"
+]
+},
+{
+"shape": [
+18,
+16,
+13
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+19,
+10,
+10
+],
+"G": "603607/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+10,
+15
+],
+"G": "17397/4000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+10,
+18
+],
+"G": "13356/3125",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+10,
+19
+],
+"G": "167513/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+12,
+15
+],
+"G": "903/250",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+12,
+4
+],
+"G": "40753/25000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+13,
+8
+],
+"G": "115209/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+13,
+9
+],
+"G": "210669/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+14,
+10
+],
+"G": "201549/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+14,
+4
+],
+"G": "146099/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+14,
+7
+],
+"G": "256947/100000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+14,
+9
+],
+"G": "110889/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+17,
+13
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+19,
+8,
+24
+],
+"G": "185637/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+9,
+15
+],
+"G": "17397/4000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+9,
+18
+],
+"G": "13356/3125",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+19,
+9,
+19
+],
+"G": "167513/50000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+2,
+1,
+2
+],
+"G": "32423/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+11,
+4
+],
+"G": "227453/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+12,
+4
+],
+"G": "2",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_13912_strong.json"
+]
+},
+{
+"shape": [
+21,
+12,
+5
+],
+"G": "93141/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+13,
+17
+],
+"G": "385811/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+13,
+24
+],
+"G": "275589/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+13,
+6
+],
+"G": "115209/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+14,
+10
+],
+"G": "355639/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+14,
+11
+],
+"G": "46833/12500",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+14,
+5
+],
+"G": "256947/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+16,
+8
+],
+"G": "237579/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+21,
+18,
+28
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+21,
+19,
+12
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+21,
+8,
+24
+],
+"G": "275589/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+22,
+12,
+21
+],
+"G": "412789/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+22,
+13,
+21
+],
+"G": "255069/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+22,
+13,
+23
+],
+"G": "259011/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+22,
+14,
+23
+],
+"G": "209801/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+22,
+15,
+11
+],
+"G": "279459/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+22,
+15,
+12
+],
+"G": "903/250",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+22,
+19,
+25
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+22,
+19,
+26
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+22,
+19,
+27
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+23,
+14,
+18
+],
+"G": "236151/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+23,
+14,
+3
+],
+"G": "46203/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+23,
+16,
+19
+],
+"G": "92917/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+23,
+18,
+21
+],
+"G": "13611/5000",
+"M0": 2000,
+"sources": [
+"None",
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+23,
+18,
+6
+],
+"G": "49503/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+23,
+20,
+23
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+23,
+20,
+24
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+23,
+20,
+25
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+23,
+5,
+21
+],
+"G": "13611/5000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+24,
+13,
+17
+],
+"G": "256503/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+24,
+14,
+7
+],
+"G": "355639/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+24,
+15,
+10
+],
+"G": "17397/4000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+24,
+16,
+19
+],
+"G": "168237/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+24,
+17,
+20
+],
+"G": "354917/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+24,
+18,
+5
+],
+"G": "49503/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+24,
+19,
+15
+],
+"G": "3/2",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_201519.json"
+]
+},
+{
+"shape": [
+24,
+19,
+21
+],
+"G": "347923/100000",
+"M0": 2000,
+"sources": [
+"None",
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+25,
+14,
+16
+],
+"G": "550487/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+25,
+15,
+9
+],
+"G": "17397/4000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+25,
+17,
+13
+],
+"G": "385811/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+25,
+17,
+17
+],
+"G": "744529/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+25,
+22,
+23
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+25,
+8,
+13
+],
+"G": "385811/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+25,
+8,
+17
+],
+"G": "744529/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+26,
+11,
+15
+],
+"G": "94103/12500",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+26,
+19,
+16
+],
+"G": "92917/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+26,
+20,
+25
+],
+"G": "188129/100000",
+"M0": 2000,
+"sources": [
+"None",
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+26,
+21,
+18
+],
+"G": "13611/5000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+26,
+21,
+19
+],
+"G": "347923/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+26,
+23,
+20
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+26,
+23,
+22
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+27,
+14,
+16
+],
+"G": "165513/25000",
+"M0": 1950,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+27,
+16,
+14
+],
+"G": "550487/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+27,
+18,
+10
+],
+"G": "13356/3125",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+27,
+19,
+16
+],
+"G": "168237/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+27,
+20,
+10
+],
+"G": "177163/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+27,
+20,
+17
+],
+"G": "354917/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+27,
+21,
+25
+],
+"G": "267693/100000",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+27,
+23,
+38
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+27,
+23,
+39
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+27,
+24,
+19
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+27,
+24,
+20
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+27,
+6,
+25
+],
+"G": "267693/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+28,
+14,
+23
+],
+"G": "178631/25000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+28,
+17,
+13
+],
+"G": "256503/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+28,
+17,
+21
+],
+"G": "540089/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+28,
+19,
+10
+],
+"G": "167513/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+28,
+23,
+6
+],
+"G": "5747/20000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+28,
+24,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+28,
+25,
+19
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+28,
+25,
+20
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+29,
+13,
+16
+],
+"G": "439271/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+29,
+15,
+16
+],
+"G": "810171/100000",
+"M0": 3000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+29,
+16,
+14
+],
+"G": "165513/25000",
+"M0": 1950,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+29,
+16,
+16
+],
+"G": "439271/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+29,
+19,
+20
+],
+"G": "810039/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+29,
+20,
+20
+],
+"G": "105793/12500",
+"M0": 5000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+29,
+24,
+6
+],
+"G": "39729/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+29,
+25,
+33
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+29,
+25,
+35
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+29,
+25,
+36
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+29,
+26,
+19
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+3,
+1,
+4
+],
+"G": "7/10",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_324.json"
+]
+},
+{
+"shape": [
+3,
+2,
+4
+],
+"G": "7/10",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_324.json"
+]
+},
+{
+"shape": [
+30,
+10,
+19
+],
+"G": "810039/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+14,
+11
+],
+"G": "550487/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+14,
+13
+],
+"G": "165513/25000",
+"M0": 1950,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+16,
+11
+],
+"G": "550487/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+16,
+13
+],
+"G": "165513/25000",
+"M0": 1950,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+16,
+15
+],
+"G": "810171/100000",
+"M0": 3000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+17,
+11
+],
+"G": "256503/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+17,
+23
+],
+"G": "583183/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+17,
+8
+],
+"G": "385811/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+20,
+19
+],
+"G": "810039/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+20,
+7
+],
+"G": "177163/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+21,
+13
+],
+"G": "255069/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+23,
+10
+],
+"G": "259599/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+24,
+5
+],
+"G": "39729/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+30,
+26,
+33
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+30,
+27,
+19
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+31,
+21,
+12
+],
+"G": "209441/100000",
+"M0": 2000,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+31,
+21,
+12
+],
+"G": "412789/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+31,
+22,
+22
+],
+"G": "206597/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+31,
+23,
+14
+],
+"G": "209801/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+31,
+23,
+28
+],
+"G": "43/10",
+"M0": 2000,
+"sources": [
+"additional_ap_content_312328.json"
+]
+},
+{
+"shape": [
+31,
+25,
+20
+],
+"G": "188129/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+31,
+25,
+21
+],
+"G": "267693/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+31,
+27,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+31,
+27,
+32
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+31,
+27,
+33
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+31,
+28,
+17
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+31,
+28,
+18
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+32,
+18,
+9
+],
+"G": "236151/50000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+32,
+24,
+11
+],
+"G": "185637/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+32,
+24,
+13
+],
+"G": "275589/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+32,
+28,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+33,
+21,
+10
+],
+"G": "412789/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+33,
+23,
+7
+],
+"G": "259599/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+33,
+29,
+30
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+33,
+29,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+34,
+21,
+9
+],
+"G": "255069/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+34,
+29,
+48
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+34,
+29,
+49
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+34,
+30,
+29
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+35,
+19,
+7
+],
+"G": "92917/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+35,
+19,
+8
+],
+"G": "168237/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+35,
+24,
+8
+],
+"G": "185637/50000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+35,
+30,
+46
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+35,
+30,
+47
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+35,
+30,
+48
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+35,
+31,
+27
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+35,
+31,
+28
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+35,
+31,
+29
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+36,
+23,
+17
+],
+"G": "583183/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+36,
+28,
+23
+],
+"G": "43/10",
+"M0": 2000,
+"sources": [
+"additional_ap_content_312328.json"
+]
+},
+{
+"shape": [
+36,
+31,
+45
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+36,
+31,
+46
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+36,
+32,
+27
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+37,
+23,
+14
+],
+"G": "178631/25000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+37,
+23,
+8
+],
+"G": "209801/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+37,
+32,
+42
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+37,
+32,
+43
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+37,
+32,
+44
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+37,
+33,
+25
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+37,
+33,
+26
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+37,
+33,
+27
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+38,
+21,
+11
+],
+"G": "540089/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+38,
+33,
+38
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+38,
+33,
+42
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+38,
+34,
+25
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+39,
+20,
+10
+],
+"G": "810039/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+39,
+34,
+39
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+39,
+34,
+40
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+39,
+34,
+41
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+39,
+35,
+23
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+39,
+35,
+25
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+4,
+2,
+7
+],
+"G": "8639/10000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+4,
+3,
+3
+],
+"G": "1",
+"M0": 2000,
+"sources": [
+"additional_ap_content_433.json"
+]
+},
+{
+"shape": [
+4,
+3,
+4
+],
+"G": "-5607/100000",
+"M0": 2000,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+4,
+3,
+4
+],
+"G": "19667/100000",
+"M0": 2000,
+"sources": [
+"None",
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+4,
+3,
+5
+],
+"G": "1/4",
+"M0": 2000,
+"sources": [
+"additional_ap_content_653.json"
+]
+},
+{
+"shape": [
+40,
+23,
+13
+],
+"G": "583183/100000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+40,
+35,
+39
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+40,
+36,
+25
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+41,
+35,
+57
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+41,
+35,
+58
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+41,
+35,
+59
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+41,
+36,
+38
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+41,
+36,
+39
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+41,
+37,
+24
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+42,
+37,
+32
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+42,
+37,
+38
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+42,
+38,
+23
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+43,
+37,
+52
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+43,
+37,
+55
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+43,
+38,
+33
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+43,
+38,
+36
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+43,
+38,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+44,
+38,
+51
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+44,
+38,
+53
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+44,
+39,
+33
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+44,
+39,
+34
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+44,
+39,
+35
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+44,
+39,
+36
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+45,
+39,
+49
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+45,
+39,
+52
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+45,
+40,
+34
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+46,
+40,
+49
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+46,
+41,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+46,
+41,
+33
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+46,
+41,
+34
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+47,
+40,
+66
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+47,
+41,
+47
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+47,
+41,
+48
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+47,
+41,
+49
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+47,
+42,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+47,
+42,
+32
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+47,
+42,
+33
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+48,
+41,
+66
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+48,
+41,
+67
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+48,
+41,
+68
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+48,
+41,
+69
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+48,
+42,
+47
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+48,
+43,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+48,
+43,
+32
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+42,
+64
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+42,
+65
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+42,
+66
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+42,
+67
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+43,
+47
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+44,
+29
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+44,
+30
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+49,
+44,
+32
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+5,
+2,
+6
+],
+"G": "2279/2000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+5,
+2,
+8
+],
+"G": "51/50",
+"M0": 10000,
+"sources": [
+"content538_certificate.json"
+]
+},
+{
+"shape": [
+5,
+3,
+6
+],
+"G": "2279/2000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+5,
+3,
+8
+],
+"G": "51/50",
+"M0": 10000,
+"sources": [
+"content538_certificate.json"
+]
+},
+{
+"shape": [
+5,
+4,
+2
+],
+"G": "7/10",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_324.json"
+]
+},
+{
+"shape": [
+5,
+4,
+3
+],
+"G": "19667/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+50,
+43,
+63
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+50,
+43,
+64
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+50,
+43,
+65
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+50,
+44,
+45
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+50,
+45,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+44,
+58
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+44,
+59
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+44,
+60
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+44,
+61
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+44,
+62
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+44,
+63
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+45,
+44
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+46,
+28
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+46,
+30
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+51,
+46,
+31
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+52,
+45,
+59
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+52,
+45,
+61
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+52,
+47,
+29
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+52,
+47,
+30
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+46,
+53
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+46,
+56
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+46,
+58
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+46,
+60
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+47,
+41
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+47,
+42
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+47,
+43
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+48,
+29
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+53,
+48,
+30
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+54,
+47,
+54
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+54,
+47,
+56
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+54,
+47,
+57
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+54,
+47,
+58
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+54,
+48,
+41
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+54,
+49,
+29
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+47,
+76
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+47,
+77
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+47,
+78
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+48,
+55
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+48,
+56
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+48,
+57
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+49,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+49,
+38
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+49,
+39
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+49,
+40
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+55,
+49,
+41
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+56,
+48,
+71
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+56,
+48,
+73
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+56,
+48,
+75
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+56,
+49,
+55
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+56,
+50,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+56,
+50,
+39
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+57,
+49,
+71
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+57,
+49,
+72
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+57,
+49,
+73
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+57,
+49,
+74
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+57,
+50,
+54
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+57,
+50,
+55
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+57,
+51,
+38
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+58,
+50,
+67
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+58,
+50,
+69
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+58,
+50,
+73
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+58,
+51,
+53
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+58,
+51,
+54
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+58,
+52,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+58,
+52,
+39
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+51,
+66
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+51,
+67
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+51,
+69
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+51,
+70
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+51,
+71
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+52,
+45
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+52,
+53
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+53,
+35
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+53,
+36
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+53,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+59,
+53,
+38
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+6,
+3,
+11
+],
+"G": "5609/10000",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+6,
+4,
+7
+],
+"G": "9/10",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_647.json"
+]
+},
+{
+"shape": [
+6,
+5,
+3
+],
+"G": "1/4",
+"M0": 2000,
+"sources": [
+"additional_ap_content_653.json"
+]
+},
+{
+"shape": [
+60,
+52,
+67
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+60,
+52,
+69
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+60,
+53,
+46
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+60,
+53,
+51
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+60,
+53,
+52
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+60,
+54,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+52,
+86
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+52,
+87
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+52,
+88
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+53,
+60
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+53,
+61
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+53,
+65
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+53,
+66
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+53,
+67
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+53,
+68
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+54,
+47
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+54,
+50
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+54,
+51
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+55,
+36
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+61,
+55,
+37
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+53,
+86
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+53,
+87
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+53,
+88
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+54,
+61
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+54,
+65
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+54,
+67
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+55,
+48
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+55,
+49
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+62,
+55,
+50
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+54,
+82
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+54,
+83
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+54,
+85
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+54,
+86
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+55,
+62
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+55,
+63
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+55,
+64
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+55,
+65
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+56,
+46
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+56,
+47
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+56,
+48
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+57,
+34
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+63,
+57,
+35
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+55,
+80
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+55,
+81
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+55,
+82
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+55,
+83
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+55,
+84
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+56,
+61
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+56,
+63
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+57,
+43
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+57,
+44
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+57,
+45
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+57,
+46
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+57,
+47
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+57,
+48
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+64,
+58,
+35
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+7,
+3,
+10
+],
+"G": "23789/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+7,
+4,
+1
+],
+"G": "19667/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+7,
+4,
+10
+],
+"G": "23789/25000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+7,
+4,
+6
+],
+"G": "9007/6250",
+"M0": 2000,
+"sources": [
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+7,
+5,
+6
+],
+"G": "5/4",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_756.json"
+]
+},
+{
+"shape": [
+7,
+6,
+9
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+8,
+3,
+12
+],
+"G": "1",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_8512.json"
+]
+},
+{
+"shape": [
+8,
+5,
+1
+],
+"G": "1/4",
+"M0": 2000,
+"sources": [
+"additional_ap_content_653.json"
+]
+},
+{
+"shape": [
+8,
+5,
+12
+],
+"G": "1",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_8512.json"
+]
+},
+{
+"shape": [
+8,
+6,
+3
+],
+"G": "2279/2000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+8,
+6,
+5
+],
+"G": "5/4",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_756.json"
+]
+},
+{
+"shape": [
+8,
+7,
+8
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+9,
+5,
+14
+],
+"G": "146099/100000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+9,
+6,
+2
+],
+"G": "2279/2000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+9,
+6,
+4
+],
+"G": "9007/6250",
+"M0": 2000,
+"sources": [
+"None",
+"relaxed_graph_certificate.json"
+]
+},
+{
+"shape": [
+9,
+7,
+2
+],
+"G": "8639/10000",
+"M0": 2000,
+"sources": [
+"i14_graph_certificate.json"
+]
+},
+{
+"shape": [
+9,
+7,
+4
+],
+"G": "9/10",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_647.json"
+]
+},
+{
+"shape": [
+9,
+7,
+7
+],
+"G": "41/20",
+"M0": 2000,
+"sources": [
+"additional_ap_content_977.json"
+]
+},
+{
+"shape": [
+9,
+8,
+7
+],
+"G": "0",
+"M0": 1,
+"sources": [
+"None"
+]
+},
+{
+"shape": [
+9,
+8,
+8
+],
+"G": "13/10",
+"M0": 2000,
+"sources": [
+"small_middle_product_content_988.json"
+]
+}
+]
+}

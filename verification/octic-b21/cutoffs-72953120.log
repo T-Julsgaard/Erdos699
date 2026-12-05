@@ -1,0 +1,79 @@
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+C:\Users\T_J\Documents\GitHub\Research\Erdos699\verification\octic-b21\cutoffs.py:41: RuntimeWarning: invalid value encountered in subtract
+  acc = np.where(fin, acc * np.exp2(2 * np.where(fin, m - nm, 0)) + np.exp2(2 * np.where(fin, v - nm, 0)), acc)
+corner 4 [2791, 4286, 6516, 1452]: symmetric cone value v=0.99649
+t=675 slack=0: m=[194, 150, 147, 167, 134, 111, 95, 83], curves 8 of degree 428, residual degree 242, symmetric conditions 14875, symmetric monomials 14884, column degree 671, gain 0.226
+column 4 t=675: column-Hadamard 5.6786e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 385 [3029, 4310, 6321, 1390]: symmetric cone value v=0.99677
+t=675 slack=0: m=[191, 147, 146, 168, 134, 112, 96, 84], curves 8 of degree 424, residual degree 249, symmetric conditions 15743, symmetric monomials 15750, column degree 674, gain 0.048
+column 385 t=675: column-Hadamard 6.1954e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 436 [3054, 4310, 6289, 1390]: symmetric cone value v=0.99691
+t=675 slack=0: m=[188, 145, 148, 168, 134, 112, 96, 84], curves 8 of degree 424, residual degree 249, symmetric conditions 15744, symmetric monomials 15750, column degree 674, gain 0.017
+column 436 t=675: column-Hadamard 6.1954e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 873 [4085, 4721, 5792, 612]: symmetric cone value v=0.99575
+t=575 slack=0: m=[140, 121, 131, 142, 114, 95, 81, 71], curves 8 of degree 360, residual degree 210, symmetric conditions 11225, symmetric monomials 11236, column degree 571, gain 0.289
+column 873 t=575: column-Hadamard 3.7220e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 949 [4212, 4121, 5769, 904]: symmetric cone value v=0.99604
+t=600 slack=0: m=[152, 45, 139, 149, 119, 99, 85, 74], curves 8 of degree 364, residual degree 233, symmetric conditions 13799, symmetric monomials 13806, column degree 598, gain 0.288
+column 949 t=600: column-Hadamard 5.0811e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1032 [4372, 4397, 5732, 679]: symmetric cone value v=0.99532
+t=475 slack=0: m=[118, 95, 107, 117, 94, 78, 67, 58], curves 8 of degree 288, residual degree 181, symmetric conditions 8368, symmetric monomials 8372, column degree 470, gain 0.018
+column 1032 t=475: column-Hadamard 2.3871e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1033 [4372, 4397, 5733, 668]: symmetric cone value v=0.99556
+t=500 slack=0: m=[122, 100, 116, 124, 99, 82, 70, 62], curves 8 of degree 304, residual degree 192, symmetric conditions 9407, symmetric monomials 9409, column degree 497, gain 0.165
+column 1033 t=500: column-Hadamard 2.8515e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1076 [4460, 3969, 5896, 650]: symmetric cone value v=0.99648
+t=600 slack=0: m=[146, 44, 138, 149, 119, 99, 85, 74], curves 8 of degree 360, residual degree 236, symmetric conditions 14160, symmetric monomials 14161, column degree 597, gain 0.038
+column 1076 t=600: column-Hadamard 5.2841e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1088 [4505, 3954, 5896, 650]: symmetric cone value v=0.99543
+t=525 slack=0: m=[128, 38, 122, 130, 104, 86, 74, 65], curves 8 of degree 316, residual degree 205, symmetric conditions 10705, symmetric monomials 10712, column degree 522, gain 0.281
+column 1088 t=525: column-Hadamard 3.4682e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1111 [4585, 3922, 6133, 478]: symmetric cone value v=0.99649
+t=625 slack=0: m=[144, 120, 143, 155, 124, 103, 88, 77], curves 8 of degree 370, residual degree 249, symmetric conditions 15749, symmetric monomials 15750, column degree 620, gain 0.109
+column 1111 t=625: column-Hadamard 6.2081e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1117 [4610, 3915, 6133, 478]: symmetric cone value v=0.99604
+t=575 slack=0: m=[133, 111, 133, 142, 114, 95, 81, 71], curves 8 of degree 342, residual degree 228, symmetric conditions 13222, symmetric monomials 13225, column degree 571, gain 0.203
+column 1117 t=575: column-Hadamard 4.7693e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1129 [4757, 3892, 6233, 238]: symmetric cone value v=0.99640
+t=600 slack=0: m=[129, 115, 140, 149, 119, 99, 85, 74], curves 8 of degree 350, residual degree 246, symmetric conditions 15372, symmetric monomials 15376, column degree 597, gain 0.106
+column 1129 t=600: column-Hadamard 5.9876e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1130 [4862, 3767, 6233, 238]: symmetric cone value v=0.99627
+t=575 slack=0: m=[124, 40, 134, 142, 114, 95, 81, 71], curves 8 of degree 332, residual degree 238, symmetric conditions 14399, symmetric monomials 14400, column degree 571, gain 0.102
+column 1130 t=575: column-Hadamard 5.4273e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1137 [4874, 3724, 6233, 238]: symmetric cone value v=0.99599
+t=550 slack=0: m=[116, 38, 128, 136, 109, 91, 78, 68], curves 8 of degree 316, residual degree 230, symmetric conditions 13452, symmetric monomials 13456, column degree 547, gain 0.148
+column 1137 t=550: column-Hadamard 4.9002e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1159 [4928, 3380, 6233, 248]: symmetric cone value v=0.99450
+t=500 slack=0: m=[104, 35, 118, 124, 99, 82, 70, 62], curves 8 of degree 288, residual degree 208, symmetric conditions 11024, symmetric monomials 11025, column degree 497, gain 0.730
+column 1159 t=500: column-Hadamard 3.6281e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1165 [4953, 3337, 6233, 248]: symmetric cone value v=0.99391
+t=375 slack=0: m=[83, 26, 87, 92, 74, 61, 53, 46], curves 8 of degree 218, residual degree 152, symmetric conditions 5926, symmetric monomials 5929, column degree 371, gain 0.149
+column 1165 t=375: column-Hadamard 1.4198e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1169 [4966, 3309, 6233, 248]: symmetric cone value v=0.99360
+t=350 slack=0: m=[75, 24, 81, 86, 69, 57, 49, 43], curves 8 of degree 202, residual degree 143, symmetric conditions 5249, symmetric monomials 5256, column degree 346, gain 0.085
+column 1169 t=350: column-Hadamard 1.1837e+06 bits
+<string>:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+corner 1175 [4990, 3235, 6233, 248]: symmetric cone value v=0.99304
+t=325 slack=0: m=[70, 22, 75, 80, 64, 53, 45, 40], curves 8 of degree 188, residual degree 132, symmetric conditions 4486, symmetric monomials 4489, column degree 321, gain 0.161
+column 1175 t=325: column-Hadamard 9.3210e+05 bits
+77 of 134 covered corners have cutoff <= 2^72953120; median cutoff 2^5.895e+07, max 2^6.205e+10; range needed for all: 6.205e+10 bits
+
+real	4m9.778s
+user	0m0.015s
+sys	0m0.000s

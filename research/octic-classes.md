@@ -176,6 +176,16 @@ The analytic start uses the `log` $\vartheta$ mode. Both thresholds lie below Ch
 
 Every threshold and cutoff lies below $2^{6957356}$.
 
+**Update.** Pencil 16's own regeneration has since finished: nullity 2, and after saturation the same height, 15,340 bits, and the same cutoff, $2^{4725266}$, as its archived kernel. All 20 pencils are now certified from regenerated kernels. A second CRT step extends ES(8) in the class to $2^{11131760}$ (`bootstrap-67376-continued.json`).
+
+**Record frontier, first steps.** `record-chain.py` follows the dependency digests of the record file `weighted89_eight_squarecenter_certified_frontier.json`.
+
+- The chain has 873 files. 302 are in the archive, and every digest of a present file matches.
+- The record is flagged `analytic_extension_not_independently_audited`.
+- Its 23 edge files hold 3,304 edges with 474 distinct content premises. 252 of these are trivial ($G=0$).
+
+`content-certificate.py` certifies all 474 from their recorded $M_0$, with no raised start, in 25 minutes (`record-content.log`). This uses B12's definition of the content, which is the selected-slope prime product of Lemma alt. That definition is confirmed for the Lemma-alt families: B12 matched the $20826$ premise block for block. The 39 premises from the AP-triple families (`small_middle_product_content`, `additional_ap_content`) concern "adjacent coefficient contents" of another Padé variant. For those, the match of definitions still has to be checked. The endpoint inequalities and the frontier refinements of the chain are not yet replayed.
+
 *Consequence.* With B9 and B12, $67376\bmod88200$ is closed at all heights, provided the record frontier for rows $(0,2,1,1)$ holds. That frontier has 948 corners and is shared with $20826$. Every computation is replayed here. The closure also uses four reported proofs:
 
 - Chhoda's finite range $2^{1698583}$ and his Lemma alt for the square-centre edges;

@@ -1,3 +1,6 @@
 pencil 9 (column 90841): degree 100, 5152 conditions x 5151 monomials, nullity 15, 1529.0s
 primitive basis height 18173 bits (recorded 1091)
 gcd of basis: (1, [(Y - 2, 1), (X - 2, 1), (X + Y - 7, 1), (X + Y - 6, 1), (X + Y - 5, 1), (Y - 1, 2), (X - 1, 2), (X + Y - 3, 2)])
+pencil 16 (column 90926): degree 155, 12266 conditions x 12246 monomials, nullity 2, 3908.1s
+primitive basis height 30305 bits (recorded 15357)
+gcd of basis: (1, [(X + Y - 4, 1)])

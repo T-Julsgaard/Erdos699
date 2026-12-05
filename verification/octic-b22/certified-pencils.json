@@ -1076,7 +1076,7 @@
   "degree": 155,
   "kind": "point",
   "nullity": 2,
-  "raw_height_bits": 15342,
+  "raw_height_bits": 30305,
   "saturated": true,
   "lll_heights": [
    15340,
@@ -1108,14 +1108,20 @@
   "recorded_nonzero_for_n_ge_2_power": 394,
   "modp_check": {
    "p": 2147483647,
-   "y0": 517518600,
+   "y0": 788191708,
    "coprime": true
   },
   "pair_sha256": "ffcbb032847a8bb4c12f8f3b1c81eeff84dc41cfbed640bca7e50410ae284fba",
   "multiplicities_checked": true,
-  "seconds": 423.6,
-  "lll_seconds": 59.1,
-  "basis_source": "archived weighted89_eight_block_point_c79774afb46f_reduced.json"
+  "seconds": 448.3,
+  "lll_seconds": 87.9,
+  "basis_source": "regenerated",
+  "archived_kernel_check": {
+   "member_height_bits": 15340,
+   "nonzero_for_n_ge_2_power": 4725266,
+   "pair_sha256": "ffcbb032847a8bb4c12f8f3b1c81eeff84dc41cfbed640bca7e50410ae284fba",
+   "basis_source": "archived weighted89_eight_block_point_c79774afb46f_reduced.json"
+  }
  },
  {
   "pencil": 17,

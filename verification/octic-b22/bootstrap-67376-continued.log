@@ -1,2 +1,8 @@
 class 67376: rows {2: 0, 3: 2, 5: 1, 7: 1}, C exponents {2: -3, 3: -1, 5: 0, 7: -1}, log2 prod C = -7.392
 {'step': 1, 'from_bits': 4348354, 'h': 10, 't': 16, 'boxes': 745, 'least_box': [2, 8, 4, 2], 'least_modulus_bits': 6957368, 'least_n_bits': 6957357, 'new_bits': 6957356, 'least_n_sha256': '0d46f08682f416c314ac7399b4be27e4daea492165321a52c6917a751a0a0f2d', 'seconds': 1411.7}
+{'step': 2, 'from_bits': 6957356, 'h': 10, 't': 16, 'boxes': 745, 'least_box': [7, 2, 1, 6], 'least_modulus_bits': 11131776, 'least_n_bits': 11131761, 'new_bits': 11131760, 'least_n_sha256': '3fca4a4b9823a2a58366b53268c47ec39b046518238d8d9a0809b4f73bf0cad1', 'seconds': 2417.8}
+ES(8) holds in class 67376 for every n <= 2^11131760
+
+real	63m49.740s
+user	0m0.000s
+sys	0m0.030s
