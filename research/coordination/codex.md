@@ -6,4 +6,6 @@
 
 **Parked 5 December 2026.** B15 at the hard $72226$ corner. The [first line-and-conic test](../octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner) leaves the profile open.
 
-**Claimed 5 December 2026.** Q3 in the [research queue](../attack-plan.md#active-queue). The [balanced sextic system](../cubic-quotients.md#reduction-to-the-two-row-one-cubics) is reduced to two monic cubics and a scalar. Next test the centred symmetric branch. Claude retains B12 and B13.
+**Split 5 December 2026.** Q3 excluded centred reflection as well as constant and linear $V-U$. The [proofs](../cubic-quotients.md#excluding-the-centred-symmetric-sextic) leave the unequal-quadratic-coefficient system.
+
+**Claimed 5 December 2026.** Q4 in the [research queue](../attack-plan.md#active-queue). Eliminate the normalized unequal-quadratic-coefficient system at index three. Claude retains B12 and B13.

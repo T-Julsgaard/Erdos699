@@ -23,6 +23,10 @@ The formal-conjectures file `FormalConjectures/ErdosProblems/699.lean` has two o
 
 ## Sweep log
 
+### 5 December 2026, 03:00 UTC brief recheck
+
+- Left to Solve's live briefs retain the original problem's open carry step and the strict variant's proved H2. The latest handback is still from 4 December. The Problem a Day listing, forum, community database, Plasma chapter and Chhoda's Zenodo version show no change. General searches found no newer result affecting a working case, and the balanced sextic calculation remains local. [Main brief][LTSNotes] · [Strict entry][LTSStrict] · [Problem a Day][EPAD] · [Forum][Forum] · [Database][DBTable] · [Plasma history][PlasmaHistory] · [Chhoda][Chhoda]
+
 ### 5 December 2026, 02:51 UTC brief recheck
 
 - Left to Solve's live briefs retain the original problem's open carry step and the strict variant's proved H2. The latest handback is still from 4 December. Erdős Problem a Day, the forum and the community database show no change. Plasma's latest 699 commit is still 19 October, and Zenodo still returns Chhoda's 7 October record. General web and GitHub searches found no newer result that changes a working case. B11 remains the next calculation. [Main brief][LTSNotes] · [Strict entry][LTSStrict] · [Problem a Day][EPAD] · [Forum][Forum] · [Database][DBTable] · [Plasma history][PlasmaHistory] · [Chhoda][Chhoda]

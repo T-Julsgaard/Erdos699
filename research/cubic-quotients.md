@@ -362,7 +362,77 @@ It remains to solve two conditions on $U,V,L$: $\overline J(\overline J-1)(\over
 
 The system has seven unknowns before affine normalization, the six coefficients of $U,V$ and $L$. The cubic identity gives six polynomial remainder equations after clearing denominators, and the second trace gives one more. Any solution of the cleared system must be checked with $L\ne0$ and $\gcd(U,V)=1$. Conditions making the coefficients produce integral admissible columns remain separate. This reduction is algebraic; the rational solutions of the reduced system are open.
 
+#### Excluding the centred symmetric sextic
+
+**Proposition 9.** The balanced sextic system over $\mathbb Q$ has no solution with $V(x)=-U(-x)$ after a rational translation.
+
+Write $U=x(x^2+b)+(a x^2+c)$ and $V=x(x^2+b)-(a x^2+c)$, with $c\ne0$ by coprimality. Put $t=x^2$, $A(t)=t+b$, $E(t)=at+c$ and $P(t)=tA(t)^2-E(t)^2$. Then $n=1+LP(t)$. The row-one interpolant satisfies $J_0(-x)=1-J_0(x)$ by uniqueness. Its multiplication trace in the quotient by the even polynomial $P(x^2)-1/L$ is three, since reflection preserves trace. Thus the trace formula gives $J=J_0+LUV/2$, and $D=2J-n=xF(t)$ for $\deg F\le2$. On the factors $U,V$, $D$ equals $-1,1$ respectively. It follows that $EF-A=kP$ for a constant $k$.
+
+The middle degree-two factor of $n-2$ is the monic $\gcd(n-2,D)$. It is even and has the form $x^2-s$ with $s\in\mathbb Q$. Hence $F(s)=0$, $LP(s)=1$ and $P(t)-P(s)=(t-s)R(t)$ for a monic quadratic $R$. Write $F=(t-s)K(t)$. Substituting at $s$ gives $kP(s)=-A(s)$, and dividing the original identity by $t-s$ gives $EK-1=kR$. The two outer label factors require $R\mid t(t-s)^2 K^2-4$. Consequently
+
+$$
+R\mid t(t-s)^2-4E(t)^2.
+$$
+
+If $a=0$, then $F=A/c$ and $s=-b$. In that case $P(t)-P(s)=t(t+b)^2$, so $D^2$ vanishes modulo $n-2$. The row-two cubic identity $D(D^2-4)=0$ modulo $n-2$ forces $D=0$ there. This is impossible for the nonzero polynomial $D=x(x^2+b)/c$ of degree three.
+
+For $a\ne0$, replace $x$ by $a x$ and renormalize the monic factors to get $a=1$. The excluded common factor $A=E$ gives $b\ne c$. At $t=-c$, $EK-1=kR$ gives $P(s)=(s+b)R(-c)$. With $u=b+s$ and
+
+$$
+R=t^2+(2b+s-1)t+b^2-2c+(2b-1)s+s^2,
+$$
+
+this identity reduces to $u^2-c(u+1)-s=0$ after removing the factor $c-b$. The coefficient of $t$ in the remainder of $t(t-s)^2-4(t+c)^2$ modulo $R$ gives $6c=3u^2+4u-3s-3$. The constant coefficient, after this substitution, is minus one ninth of
+
+$$
+9s^2+(-18u^2-12u+9)s+9u^4+24u^3+22u^2-6u-18.
+$$
+
+The first identity for $u$ now gives $3(u-1)s=3u^3+u^2+u-3$. At $u=1$ the right side is two, so $u\ne1$. Substituting for $s$ in the constant equation and multiplying by $9(u-1)^2$ gives $9u^2(4u-3)(3u^2+4u-3)=0$. The quadratic has nonsquare discriminant $52$. Thus $u$ is zero or $3/4$. The corresponding $(b,c,s)$ are $(-1,-1,1)$ and $(3/16,0,9/16)$, both excluded by coprimality. This settles the centred symmetric case. The asymmetric sextic and the original counterexample problem remain open. $\square$
+
 **Replay.** `node verification/check-cubic-middle-family.mjs 100000 4000` runs in under a second. It proves the nine factorizations and the Bézout identity exactly, by evaluation at 41 points above the degrees. It checks the three-adic class. For each of the 11,111 members it factors $n-1,n-2$ directly and tests every low label, confirms $B$ is the odd part of $y$, and evaluates (22). It finds the dyadic members through $h\le4000$ from the two two-adic roots. A planted label error at $y=98$ makes it fail. [Family checker](../verification/check-cubic-middle-family.mjs)
+
+#### When the row-one cubics have the same quadratic coefficient
+
+Write $T=1/L\ne0$ and let $W=(U+V)/2$. If $V-U=2\delta$ is constant, coprimality gives $\delta\ne0$, and $J_0=-U/(2\delta)$. The algebra $\mathbb Q[x]/(W^2-\delta^2-T)$ is free of rank three over $\mathbb Q[W]/(W^2-\delta^2-T)$ with basis $1,x,x^2$, by monicity of $W$. Therefore multiplication by $W$ has trace zero, even when the quadratic has a double root. The trace formula gives $J=J_0+LUV/2$, so $D=2J-n=-W/\delta$. Its square in the row-two algebra is constant, which rules out the simultaneous eigenvalues $-2,0,2$ required of $D$.
+
+If $V-U$ has degree one, translate its rational zero to the origin and write $U=W-\delta x$, $V=W+\delta x$, $W=x^3+a x^2+b x+c$. Here $\delta c\ne0$ by the degree of the difference and coprimality. The row-one interpolant satisfies
+
+$$
+J_0=\frac{U(x^2+ax+b+\delta)}{2\delta c},\qquad
+2\delta xJ_0=UV/c-W+\delta x.
+$$
+
+Indeed $x(x^2+ax+b+\delta)\equiv-c\pmod V$ and $U\equiv-2\delta x\pmod V$. In the row-two algebra $UV=T$. If $s$ is the constant shift of $J_0$ there, set $q=\delta(2s-1)$ and $A_0=T/c$. Then
+
+$$
+\delta xD=A_0-W+qx,\qquad W^2=\delta^2x^2+T.
+$$
+
+On the row-two factor for label $D=r$, where $r\in\{-2,0,2\}$, the corresponding monic quadratic is a scalar multiple of
+
+$$
+Q_r(x)=\big((q-\delta r)^2-\delta^2\big)x^2+2A_0(q-\delta r)x+A_0^2-T.
+$$
+
+Each leading coefficient is nonzero: its vanishing would make $q-\delta r=\pm\delta$ and leave a nonzero linear term. Their common constant term must also be nonzero, since the three label factors are pairwise coprime. Thus $c^2\ne T$, and the product of the three normalized $Q_r$ equals $W^2-\delta^2x^2-T$. Comparing constant terms and the ratios of the linear to constant coefficients gives
+
+$$
+(q^2-\delta^2)^2(9\delta^2-q^2)=T\left(\frac{T(c^2-T)}{c^3}\right)^2,
+\qquad b=-3q.
+$$
+
+In the linear-difference case put $y=\delta x/c$, $z=q/\delta$, $\lambda=T/c^2$, and write $W/c=A y^3+B y^2-3zy+1$. The conditions above give $\lambda\notin\{0,1\}$. The normalized product identity, before making the quadratics monic, is
+
+$$
+\prod_{r\in\{-2,0,2\}}
+\bigl(((z-r)^2-1)y^2+2\lambda(z-r)y+\lambda(\lambda-1)\bigr)
++\lambda^3(\lambda-1)^2\bigl((A y^3+B y^2-3zy+1)^2-y^2-\lambda\bigr)=0.
+$$
+
+The coefficients of $y^2,y^3$ determine $B,A$ linearly in that order. Their solutions have denominators dividing $2\lambda(\lambda-1)$ and $2\lambda(\lambda-1)^2$, respectively. Substitute them in the coefficients of $y^4,y^5,y^6$. A Gröbner basis computation over $\mathbb Q$ shows that the ideal generated by the resulting three numerators contains $\lambda(z^2-1)$. Thus $z=\pm1$, which makes the middle quadratic lose its leading coefficient. This contradiction proves that the balanced sextic requires $\deg(V-U)=2$. The remaining branch can be normalized over $\mathbb Q$ to $U=x^3+px+q$ and $V=x^3+x^2+rx+s$ by translation and rescaling.
+
+Run `python verification/check-cubic-linear-difference.py` with SymPy to verify the coefficient identities and the ideal membership. This calculation uses the constant term of the product identity to fix its scalar factor, so it remains valid at repeated roots of an individual label factor.
 
 ### Bounded $bd$ and bounded $H/(Q_1A)$
 

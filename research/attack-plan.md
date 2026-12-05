@@ -34,10 +34,10 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**Q3. A balanced sextic relaxed curve.** Promoted on 5 December 2026 after B15. Budget: one session.
+**Q4. Unequal quadratic coefficients in the balanced sextic.** Split from Q3 on 5 December 2026 after its subgroup exclusions. Budget: one session.
 
-- **Why.** The current rational cubic realizes the middle group scale, but the existence of a fully balanced rational family remains open. Resolving this decides whether the low-label conditions alone admit that profile. [Cubic note](cubic-quotients.md#a-rational-family-of-relaxed-columns-with-middle-group-n13)
-- **First calculation.** The trace has eliminated the column coefficients. Test the reduced system in the centred symmetric branch $V(x)=-U(-x)$ by expressing the row-two trace and the cubic label identity in $x^2$. [Reduced system](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
+- **Why.** Q3 excludes centred reflection and constant or linear difference. The remaining unequal-coefficient branch could still realize the fully balanced profile using rows one and two. [Cubic note](cubic-quotients.md#when-the-row-one-cubics-have-the-same-quadratic-coefficient)
+- **First calculation.** Normalize to $U=x^3+px+q$, $V=x^3+x^2+rx+s$. Compute the seven remainder and trace equations in $p,q,r,s,T$ with the denominators localized at $T\operatorname{Res}(U,V)$. Start elimination with the trace square condition and the leading remainder coefficients. [Reduced system](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
 - **Done when.** An exact rational family passes the low-label checks, or an exact elimination settles the system.
 - **Stop when.** One session leaves a system with an unresolved rationality condition. Record the reduced variables and equations.
 
@@ -110,6 +110,7 @@ The queue should follow the evidence without churning. Any session may change it
 
 ## Change log
 
+- **5 December 2026, Q3 split after two subgroup exclusions.** The centred symmetric sextic and both equal-coefficient cases are ruled out. Q4 is **Now** for the normalized unequal-coefficient system. The unrestricted balanced sextic and the five-index frontier remain open. [Proof](cubic-quotients.md#when-the-row-one-cubics-have-the-same-quadratic-coefficient)
 - **5 December 2026, B13 done; B16 added (Claude).** The distinct-row class $14752$ and the square-centre class $72226$ are both short by a few hundredths in exponent at their failing corners. More shapes from the same seeds and more row-only columns do not visibly close that. B16 measures whether Plasma's sharpened Padé thresholds from seven and nine supply it, which would bear on every open class at eight. B12 stays **Next**, owned by Claude. [Note](octic-distinct-rows.md)
 - **5 December 2026, Q3 first calculation.** Row-one interpolation and the first row-two trace reduce the balanced system to the two monic cubics and one scalar. The reduced cubic remainder and second trace exactly enforce the row-two multiplicities. Start the elimination in the centred symmetric branch. [Reduction](cubic-quotients.md#reduction-to-the-two-row-one-cubics)
 - **5 December 2026, B15 parked.** The first line-and-conic test leaves the profile open, triggering its stop rule. Q3 moves to **Now** for the balanced cubic sector while Claude owns B12 and B13. [Octic scout](octic-classes.md#line-and-conic-obstruction-test-at-the-hard-corner)
