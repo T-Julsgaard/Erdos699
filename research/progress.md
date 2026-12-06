@@ -1,5 +1,7 @@
 # Current research progress
 
+**P2 done, 6 December 2026 (Claude): Chhoda's middle range $10\le i\le289$ is replayed for every $n$.** The remaining inputs are reported lemmas: Corollary S, Lemmas `lem:fat`, `lem:vdr`, `lem:interval` and `lem:crt`, BFT Theorem 2.1 and Proposition 6.1, and the archive's Padé lemma. The details are in the P2 list under B22 below. Research is paused at the user's request. **Next action:** write `verification/p2/README.md` with the replay commands, domains and runtimes, then review the queue.
+
 **B22 done, 5 December 2026 (Claude): $67376\bmod88200$ is closed at all heights, with every computation replayed.** The remaining inputs are reported lemmas. [Note](octic-classes.md#a-frontier-for-67376-without-the-record)
 
 - **Endpoints of the 66 archived edges replayed.** `verification/octic-b22/check-archived-edges.py` rebuilds the constants of the archive's unequal-degree Padé lemma (`unbalanced_pade_audit.tex` and the coincident notes) in ball arithmetic. All 66 edges pass at $2^{1698583}$: least large-$m$ margin $.042$, least endpoint margin $132$. The recorded $Z$ values agree.
@@ -51,7 +53,12 @@
     - The resultant is nonzero by the mod-65521 specialization at $u=-1$, and the Sylvester root bound is $2^{368324}<n^2/2$.
     - With the graph saving $1.46$, the fat-point inequality fails by $1.3\cdot10^5$ nats at $2^{10^6}$ and stays failed beyond.
   - **Closed for every $n$ by replay: $10,11,12,13,15,16,18,19,21,22,24,25$** (with $17,23,26\le i\le289$ above). All rest on reported lemmas: Corollary S, Lemmas `lem:fat`/`lem:vdr`, BFT Theorem 2.1 and Proposition 6.1, and the archive's Padé lemma.
-  - **Running:** the enumeration for $i=14$ to $2^{1257}$ (then $i=14$ is closed), and for $i=20$ to $2^{3119}$. The latter replaces the paper's $(17,19)$ alternative: Proposition 6.1 alone covers $i=20$ from $2^{3119}$. Logs: `check-middle-crt.log`, `check-middle-crt-20.log`.
+  - **Done: $i=14$ and $i=20$, by the enumeration with the discriminant stage.**
+    - `check-middle-crt.py 14 1257` (log `check-middle-crt-14.log`, 10 minutes): 78,041,559 CRT solutions and 43,453 candidates, all excluded by Corollary S. No survivors.
+    - `check-middle-crt.py 20 3119` (log `check-middle-crt-20.log`, 4.9 hours): 974,224,915 solutions and 37,999 candidates, all excluded by Corollary S. No survivors.
+    - The candidate counts equal those of the runs to $2^{120}$ ($i=14$) and $2^{400}$ ($i=20$), so no candidate lies above those heights.
+    - For $i=20$ this replaces the paper's $(17,19)$ alternative: Proposition 6.1 covers $[2^{3119},2^{10^6}]$, and the 87-edge graph (minimum $1.80$) covers the tail.
+  - **P2 done: every $10\le i\le289$ is closed for every $n$ by replay**, on the reported lemmas listed at the top. The count differences from the paper (bisection nodes, and the checks of the $i=17$ group) are recorded above; none changes a conclusion. *Replayed computation*, not an algebraic proof of the lemmas.
   - Branch-and-close (start from $(0,0,0,0)$, use certified clauses, close exactly with stored primals, search seeds and shapes for missing clauses) is recorded for Codex at $72226$.
   - At the distinct-row classes, the shortfall is in clause strength, not frontier bookkeeping (B13, B16, B19).
 

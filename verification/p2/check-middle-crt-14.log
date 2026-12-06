@@ -1,0 +1,7 @@
+  pair (2, *) done: 22006924 solutions, 9996 candidates, [0, 0] past Cor. S / disccrit, 168s
+  pair (3, *) done: 38533564 solutions, 18521 candidates, [0, 0] past Cor. S / disccrit, 288s
+  pair (5, *) done: 50782864 solutions, 26058 candidates, [0, 0] past Cor. S / disccrit, 377s
+  pair (7, *) done: 61196211 solutions, 32613 candidates, [0, 0] past Cor. S / disccrit, 452s
+  pair (11, *) done: 69880244 solutions, 38343 candidates, [0, 0] past Cor. S / disccrit, 516s
+  pair (13, *) done: 78041559 solutions, 43453 candidates, [0, 0] past Cor. S / disccrit, 575s
+i=14, n in [10000000, 2^1257]: 78041559 CRT solutions, 43453 distinct candidates tested, 0 fail Corollary S, 0 of them also pass disccrit and need the prime window, survivors [] (0), 575s
