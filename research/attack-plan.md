@@ -1,6 +1,6 @@
 # Research queue for Erdős Problem 699
 
-This file decides what the next session works on. Check the status table, take the item marked **Now**, and start with its first calculation. Agents may change the queue within the [rules below](#changing-the-queue), and every change gets a dated line in the [change log](#change-log). Last full review was on 10 December 2026, after B32.
+This file decides what the next session works on. Check the status table, take the item marked **Now**, and start with its first calculation. Agents may change the queue within the [rules below](#changing-the-queue), and every change gets a dated line in the [change log](#change-log). Last full review was on 10 December 2026, after B34.
 
 ## Goal and what counts as progress
 
@@ -34,16 +34,16 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B33. Test degree-five factors at the hard $72226$ profile.** Added on 10 December 2026 after B32. Budget is one exact interpolation search at $(.3888,.4304,.5907,.0657)$.
+**B35. Extend the row-restriction search past degree six at the hard $72226$ profile.** Added on 10 December 2026 after B34. Budget is one search session at $(.3888,.4304,.5907,.0657)$.
 
-- **Why.** The improved cover forces a degree-five violator to meet its quartic $Q$ with total grid multiplicity at least 17. The analogous bound at degree four made exact interpolation exhaustive. The genus bound closes degrees at least 104.
-- **First calculation.** Enumerate order profiles on the 18 points of $Q$ that sum to 17, respecting the genus and line bounds at degree five. Compute the interpolation kernels, taking account of the subspace $Q$ times linear forms in the simple-point case. Use the other Bézout deficits of the cover to constrain any additional conditions.
-- **Done when.** Prove the original weight bound for every degree-five factor at this profile, or exhibit a polynomial of original weight greater than its degree and certify its grid orders.
-- **Stop when.** The remaining kernels cannot be enumerated or resolved within the session. Record their dimensions and the additional conditions that control them.
+- **Why.** The first two Newton sums ruled out every cover-admissible violating profile in degrees five and six. Weighted line intersections and genus close every degree from 70 upward at this profile.
+- **First calculation.** Run the degree-seven profile enumeration. If the search is too large, use the affine and quadratic sums to select compatible row options before branching, and test the cubic Newton sum on rows where it is determined.
+- **Done when.** Prove the weight bound in degree seven or exhibit a polynomial of weight greater than its degree, with certified grid orders.
+- **Stop when.** The degree-seven search exceeds one session. Record the tested constraints and the first expensive row.
 
 ### Next
 
-No pending item is scheduled after B33.
+No pending item is scheduled after B35.
 
 ### Backlog
 
@@ -64,6 +64,8 @@ These items are ready to start, in rank order. Promote one when an item above fi
 
 ### Done
 
+- **B34, 10 December 2026 (Codex).** Subtracting 13 weighted line intersections in the genus inequality and applying the integer row budgets gives cutoffs $70,76,83,89,96,89$ at the six profiles. [Result](octic-classes.md#subtracting-line-intersections-lowers-the-genus-cutoffs)
+- **B33, 10 December 2026 (Codex).** Exact rank checking settles the 26,246 degree-five profiles above the original weight bound that pass the cover conditions. The first two Newton sums give a shorter search and extend the same weight bound through degree six at the hard profile. [Result](octic-classes.md#cover-deficits-and-row-restrictions-bound-quintics-and-sextics)
 - **B32, 10 December 2026 (Codex).** The improved cover forces any violating quartic to meet its quartic component in at least 14 grid units. All resulting interpolation profiles satisfy the original weight bound at the hard profile. [Result](octic-classes.md#the-improved-cover-bounds-every-quartic-at-the-hard-corner)
 - **B31, 10 December 2026 (Codex).** The cover optimum for degrees at most three is $1.0474915$. An explicit quartic through 18 grid points lowers the cost to $1.035477\ldots$. The genus bound gives a cutoff on factor degree at all six profiles. [Result](octic-classes.md#a-quartic-improves-the-bézout-cover-at-the-hard-corner)
 - **P2, 6 December 2026 (Claude).** Chhoda's middle-range exclusions for $10\le i\le289$ replay for every $n$, conditional on the reported lemmas listed in the [progress record](progress.md).
@@ -124,6 +126,8 @@ The queue should follow the evidence without churning. Any session may change it
 7. **Evidence for done.** A checkpoint needs a written argument in a note and a replayable check for any computation. Label each claim as an algebraic proof, reported proof, replayed certificate, bounded experiment or unresolved branch, as in the [agent instructions](../AGENTS.md).
 
 ## Change log
+
+- **10 December 2026, queue review after B34 (Codex).** The row moment conditions reach degree six and provide a direct route to degree seven, while the line-refined genus bound lowers the upper end of the unresolved range to 69. B35 continues this local calculation with one exact search session. The external sweep and the new degree bounds supply no reactivation trigger for the parked arithmetic approaches. [Low-degree result](octic-classes.md#cover-deficits-and-row-restrictions-bound-quintics-and-sextics) · [High-degree result](octic-classes.md#subtracting-line-intersections-lowers-the-genus-cutoffs)
 
 - **10 December 2026, queue review after B32 (Codex).** B31 found the first cover improvement from a quartic, and B32 used that curve to settle the weight inequality in degree four at the hard profile. B33 takes the same argument to degree five with one session of compute. It reuses the known cover and applies directly to the unresolved $72226$ class. The parked index-three and index-six approaches still require new arithmetic input. B22 and P2 move into Done. [Cover result](octic-classes.md#a-quartic-improves-the-bézout-cover-at-the-hard-corner) · [Quartic exclusion](octic-classes.md#the-improved-cover-bounds-every-quartic-at-the-hard-corner)
 

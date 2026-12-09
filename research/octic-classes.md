@@ -569,6 +569,44 @@ Reducible quartics inherit the sum of the lower-degree bounds. Hence the origina
 
 **Replay.** After the B31 checker, run `python verification/octic-b23/check-quartic-intersections.py` with python-flint. The search uses only the stored rational cover, the 18 simple points of $Q$ and exact interpolation.
 
+#### Cover deficits and row restrictions bound quintics and sextics
+
+Let $m_P$ be the grid multiplicities of an irreducible curve $H$ of degree $d\ge5$. Every curve $C$ in the improved cover is distinct from $H$. Write $I_C=\sum_{P\in C}m_P$, let $b$ be the cover cost, and put $\varepsilon_P=\sum_{C\ni P}a_C-w_P\ge0$. Every grid point on a cover curve is simple. The exact deficit identity is
+
+$$
+db-\sum_Pw_Pm_P=\sum_C a_C(d\deg C-I_C)+\sum_P\varepsilon_Pm_P.
+$$
+
+A violating profile has the right side strictly less than $d(b-1)$. Both sums consist of nonnegative terms. This couples all the cover intersections, including the 17 units on $Q$ required at $d=5$. The search enumerates the orders on one row $X+Y=t$ at a time. Each order is at most $d-1$, since an order-$d$ plane curve at a point factors into lines over an algebraic closure. Each row has total order at most $d$ by Bézout. The sum of the genus costs $\binom{m_P}{2}$ is at most $\binom{d-1}{2}$. For each unassigned row and remaining genus budget, a dynamic program bounds the greatest available weight and, separately, the greatest available intersection with each cover curve. The latter bounds give a lower bound on the deficit terms and permit exact pruning.
+
+At $d=5$ this leaves 26,246 profiles above weight five. Each imposes at least 29 linear conditions on the 21 monomials of degree at most five, and each interpolation matrix has rank 21 modulo 1009.
+
+There is a further restriction on the high-order rows. In coordinates $(t,X)=(X+Y,X)$, the coefficient of $X^{d-k}$ in $H$ is a polynomial in $t$ of degree at most $k$. A row with total order $d$ forces the leading coefficient to be nonzero. Divide through by it, so each row restriction is monic of degree $d$. Its first Newton sum varies affinely in $t$, and its second Newton sum varies quadratically. Two rows of order $d$ determine the affine function $S_1(t)$ from their known roots. A row of order $d-1$ has one remaining root $S_1(t)-\sum_{P\text{ on row }t}m_P X(P)$. Its square contributes to the second Newton sum. Thus all rows with orders $d-1$ or $d$ must give values on one quadratic after this correction. The implementation uses integer cross-multiplication. The weight vector is symmetric under interchange of $X$ and $Y$, so the search with Newton sums can take one profile from each reflection orbit.
+
+With these row restrictions, no multiplicity profile survives in degree five or six. Thus the original weight inequality holds in both degrees at the hard profile. Reducible curves again inherit the sum of the factor bounds.
+
+**Replay.** With Node and python-flint, run `python verification/octic-b23/check-cover-profiles.py 5` and the same command with `6`. Use `5 --cover-only` for the separate 26,246-profile interpolation result.
+
+#### Subtracting line intersections lowers the genus cutoffs
+
+Choose nonnegative rational coefficients $\alpha_L$ on grid lines, set $a=\sum_L\alpha_L$ and write $z_P=w_P-\sum_{L\ni P}\alpha_L$. For an irreducible curve of degree $d>1$, each line gives $\sum_{P\in L}m_P\le d$. Apply Cauchy–Schwarz to $z$ and the centred orders in the genus bound to obtain
+
+$$
+w\cdot m\le ad+\tfrac12\sum_P z_P+\|z\|_2\sqrt{d^2-3d+11}.
+$$
+
+The residual weights $z_P$ can have either sign. For each of the six profiles, 13 lines with rational coefficients give $1-a>\|z\|_2$ and a positive margin at the new cutoff $D$. Explicitly, $2(1-a)D\ge\sum_P z_P$ and the polynomial
+
+$$
+\left(2(1-a)d-\sum_Pz_P\right)^2-4\|z\|_2^2(d^2-3d+11)
+$$
+
+is positive with a nonnegative forward difference at $D$. Its leading coefficient is positive, which proves the bound for all $d\ge D$. This gives the six cutoffs $72,78,85,91,98,90$.
+
+The integrality of $m_P$ handles one or two degrees just below these cutoffs. For a nonnegative genus multiplier $\beta$, price $\binom{m_P}{2}$ at $\beta$. The remaining contribution $z_Pm_P-\beta\binom{m_P}{2}$ is a sum of the first $m_P$ marginals in the list $z_P,z_P-\beta,\ldots,z_P-(d-2)\beta$. Every row has at most $d$ terms across its points, so the sum of its $d$ largest positive marginals bounds the contribution on that row. Adding $ad+\beta\binom{d-1}{2}$ gives an exact upper bound. The resulting cutoffs are $70,76,83,89,96,89$, compared with $104,110,118,123,130,123$ from genus alone.
+
+**Replay.** Run `python verification/octic-b23/check-line-genus.py`. The rational certificates use the same 36 points and original weight vectors as the low-degree bounds.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.

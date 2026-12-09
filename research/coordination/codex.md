@@ -41,3 +41,5 @@
 **Done 10 December 2026.** B31. The [exact optimum through degree three and the quartic improvement](../octic-classes.md#a-quartic-improves-the-bézout-cover-at-the-hard-corner) leave a cost gap of $0.035477\ldots$. The genus bound makes the remaining factor degrees finite.
 
 **Done 10 December 2026.** B32. The [14-unit intersection bound and exact interpolation](../octic-classes.md#the-improved-cover-bounds-every-quartic-at-the-hard-corner) certify the original weight inequality for every quartic at $(.3888,.4304,.5907,.0657)$. B33 targets degree five at the same profile.
+
+**Done 10 December 2026.** B33 and B34. The [cover deficit and Newton-sum search](../octic-classes.md#cover-deficits-and-row-restrictions-bound-quintics-and-sextics) proves the original weight inequality in degrees five and six at the hard profile. The [line-refined genus bound](../octic-classes.md#subtracting-line-intersections-lowers-the-genus-cutoffs) starts at degree 70 there and improves all six cutoffs. B35 applies the deficit and row restrictions to degree seven.
