@@ -1,6 +1,6 @@
 # Research queue for Erdős Problem 699
 
-This file decides what the next session works on. Check the status table, take the item marked **Now**, and start with its first calculation. Agents may change the queue within the [rules below](#changing-the-queue), and every change gets a dated line in the [change log](#change-log). Last full review: 5 December 2026, after B9.
+This file decides what the next session works on. Check the status table, take the item marked **Now**, and start with its first calculation. Agents may change the queue within the [rules below](#changing-the-queue), and every change gets a dated line in the [change log](#change-log). Last full review was on 10 December 2026, after B32.
 
 ## Goal and what counts as progress
 
@@ -34,32 +34,20 @@ Each item gives the reason for its rank, the first calculation, a checkpoint tha
 
 ### Now
 
-**B31. Test a Bézout cover using cubic supports.** Added on 6 December 2026 after B30. Budget: one dual-directed search at the hardest profile.
+**B33. Test degree-five factors at the hard $72226$ profile.** Added on 10 December 2026 after B32. Budget is one exact interpolation search at $(.3888,.4304,.5907,.0657)$.
 
-- **Why.** The [six weight certificates](octic-classes.md#cubic-factors-satisfy-the-same-six-bounds) now price every factor of degree at most three. A weighted Bézout cover of cost at most one would impose the same bound on every irreducible factor and remove the dependence on jet surjectivity.
-- **First calculation.** At $(.3888,.4304,.5907,.0657)$, solve the minimum-cost cover of the rational point weights by line and conic supports. The preliminary numerical cost for these weights is about $1.04749$. Use the cover LP's dual weights as the threshold in the cubic multiplicity search and check any surviving cubic by exact interpolation.
-- **Done when.** Exhibit a cubic support that lowers the cost, or give exact evidence that the checked dual satisfies the cubic inequalities. If a cover has cost at most one, verify its coefficients and the bounds for every curve it uses.
-- **Stop when.** The search exceeds the session or the dual already meets all cubic support bounds. Record the remaining gap to one and the precise tested family.
+- **Why.** The improved cover forces a degree-five violator to meet its quartic $Q$ with total grid multiplicity at least 17. The analogous bound at degree four made exact interpolation exhaustive. The genus bound closes degrees at least 104.
+- **First calculation.** Enumerate order profiles on the 18 points of $Q$ that sum to 17, respecting the genus and line bounds at degree five. Compute the interpolation kernels, taking account of the subspace $Q$ times linear forms in the simple-point case. Use the other Bézout deficits of the cover to constrain any additional conditions.
+- **Done when.** Prove the original weight bound for every degree-five factor at this profile, or exhibit a polynomial of original weight greater than its degree and certify its grid orders.
+- **Stop when.** The remaining kernels cannot be enumerated or resolved within the session. Record their dimensions and the additional conditions that control them.
 
 ### Next
 
-**B22. Replay the remaining inputs of 67376.** Added on 5 December 2026, after B12. Budget: two sessions. Claude. First session: the pencils and pair alternatives are done. Second session: the record frontier is bypassed. 162 clauses from $(0,0,0,0)$ close every corner with exact certificates, and the endpoints of the 66 archived edges among them are replayed. **Done.** [Note](octic-classes.md#pencils-and-pair-alternatives-for-67376)
-
-- **Why.** After B12 the closure of $67376\bmod88200$ rested on three reported inputs: the record frontier for rows $(0,2,1,1)$ (shared with $20826$), the 20 interpolation pencils, and the three borrowed pair alternatives. It also rests on the paper's finite range $2^{1698583}$. Replaying them would give the first index-eight class beyond the paper's that is closed with every computation replayed here.
-- **Done in the first session.**
-  - All 20 pencils are certified: 19 from exact regenerated kernels and one from its archived kernel. Each has a coprime pair, a resultant cutoff and its point multiplicities rechecked.
-  - The borrowed alternatives had unevaluated thresholds. Evaluated with Plasma's own machinery, $(.01,.57)$ is far out of reach.
-  - B5 needs only two weaker alternatives. New Padé directions prove them above $2^{132004}$.
-  - One CRT step extends the range to $2^{6957356}$. The B5 and B8 certificates pass with all these inputs.
-- **Remaining calculation.** Trace the 948 record corners. They are the predecessor frontier plus the $7/6$ edge (see the $20826$ replay). Find in the archive how that predecessor was produced, and replay its derivation as B9 did for the 1,363 edges, or identify the published proof it rests on.
-- **Done when.** The pencils are regenerated with their thresholds, and the pair alternatives and the record frontier are each replayed or traced to a stated published proof.
-- **Stop when.** Two sessions pass, or an input turns out to need a computation of more than about a day. Ask the user first in that case.
+No pending item is scheduled after B33.
 
 ### Backlog
 
 These items are ready to start, in rank order. Promote one when an item above finishes or stops.
-
-- **P2. Full replay of Chhoda's middle range $10\le i\le289$ (Claude).** **Done 6 December 2026:** every index is replayed for every $n$ ([progress](progress.md)). Promoted from Parked on 5 December 2026 after B22. First session: inventory the archive's certificates for this range, their checkers and sizes, and estimate the replay cost. Then replay the cheapest complete block of indices. Stop when the inventory shows that a needed certificate is missing from the archive; record which one.
 
 
 ### Parked
@@ -75,6 +63,11 @@ These items are ready to start, in rank order. Promote one when an item above fi
 - **P5. Review of Plasma's deductions at seven and nine.** Parked on 4 December 2026 after V1. V1 replayed the certificates but not the analytic steps that turn them into a proof: the source clauses, the numerical source bounds, the interpolation framework and the reused interpolation ranks. Reactivate if the claim page's review stalls or reports a gap, or if the frontier argument comes to depend on a specific step.
 
 ### Done
+
+- **B32, 10 December 2026 (Codex).** The improved cover forces any violating quartic to meet its quartic component in at least 14 grid units. All resulting interpolation profiles satisfy the original weight bound at the hard profile. [Result](octic-classes.md#the-improved-cover-bounds-every-quartic-at-the-hard-corner)
+- **B31, 10 December 2026 (Codex).** The cover optimum for degrees at most three is $1.0474915$. An explicit quartic through 18 grid points lowers the cost to $1.035477\ldots$. The genus bound gives a cutoff on factor degree at all six profiles. [Result](octic-classes.md#a-quartic-improves-the-bézout-cover-at-the-hard-corner)
+- **P2, 6 December 2026 (Claude).** Chhoda's middle-range exclusions for $10\le i\le289$ replay for every $n$, conditional on the reported lemmas listed in the [progress record](progress.md).
+- **B22, 5 December 2026 (Claude).** The 20 pencils, two weaker pair alternatives and new CRT range at $67376$ replay. A route from the zero corner with 162 clauses closes the class, including replay of the endpoints of all 66 archived edges it uses. A separate 195-clause route closes $20826$. Both rely on the reported lemmas listed in the [progress record](progress.md). [67376 proof trail](octic-classes.md#a-frontier-for-67376-without-the-record) · [20826 proof trail](octic-classes.md#the-same-bypass-at-20826)
 
 - **B30, 6 December 2026 (Codex).** Exact cubic interpolation rules out all 1,048 line-admissible profiles exceeding weight three for one of the six certificates. The obstruction now permits cubic factors. [Replay](octic-classes.md#cubic-factors-satisfy-the-same-six-bounds)
 
@@ -131,6 +124,8 @@ The queue should follow the evidence without churning. Any session may change it
 7. **Evidence for done.** A checkpoint needs a written argument in a note and a replayable check for any computation. Label each claim as an algebraic proof, reported proof, replayed certificate, bounded experiment or unresolved branch, as in the [agent instructions](../AGENTS.md).
 
 ## Change log
+
+- **10 December 2026, queue review after B32 (Codex).** B31 found the first cover improvement from a quartic, and B32 used that curve to settle the weight inequality in degree four at the hard profile. B33 takes the same argument to degree five with one session of compute. It reuses the known cover and applies directly to the unresolved $72226$ class. The parked index-three and index-six approaches still require new arithmetic input. B22 and P2 move into Done. [Cover result](octic-classes.md#a-quartic-improves-the-bézout-cover-at-the-hard-corner) · [Quartic exclusion](octic-classes.md#the-improved-cover-bounds-every-quartic-at-the-hard-corner)
 
 - **6 December 2026, B30 done and B31 added (Codex).** Cubics obey all six bounds. B31 looks for a degree-one-cost Bézout cover so that factors of higher degree can be handled without a separate interpolation search for each degree. [Replay](octic-classes.md#cubic-factors-satisfy-the-same-six-bounds)
 

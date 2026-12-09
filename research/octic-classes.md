@@ -520,6 +520,55 @@ For each of those 1,048 profiles, the evaluation matrix on the ten cubic monomia
 
 **Replay.** Run `python verification/octic-b23/check-cubic-factor-obstructions.py` with python-flint.
 
+#### A quartic improves the Bézout cover at the hard corner
+
+Fix the original point weights $w_P$ for $(.3888,.4304,.5907,.0657)$. A cover assigns nonnegative rational coefficients $a_C$ to curves so that $\sum_C a_C\operatorname{mult}_P(C)\ge w_P$ on the grid. Its cost is $\sum_C a_C\deg C$. For an irreducible curve $H$ distinct from every curve used, Bézout bounds $\sum_P w_P\operatorname{mult}_P(H)$ by the cost times $\deg H$. Curves used in the cover require their own weight checks.
+
+The minimum cost using curves of degree at most three is exactly $2094983/2000000=1.0474915$. The cover that attains it uses lines and nonsingular conics. Its dual $y_P$ is the reflection average of an optimal line-and-conic dual, with denominator 32. For any proposed cover, $\sum_P w_Py_P$ is a lower bound if $\sum_P y_P\operatorname{mult}_P(C)\le\deg C$ for each allowed curve. The line and conic inequalities hold on the complete support lists, and the five largest dual weights total $27/16$. For cubics the calculation examines all 1,425,718 profiles on the positive-price points that meet the line bounds and exceed dual price three. Every corresponding evaluation and derivative matrix has rank ten over $\mathbb Q$. Orders at zero-price points can be discarded for this check. Reducible curves give the sum of their factors' inequalities.
+
+The symmetric degree-four space has dimension nine. Among the eight-orbit evaluation sets whose dual price exceeds four, interpolation gives the quartic
+
+$$
+\begin{aligned}
+Q(X,Y)={}&X^4+Y^4+2XY(X^2+Y^2)+3X^2Y^2\\
+&-14(X^3+Y^3)-27XY(X+Y)+71(X^2+Y^2)\\
+&+113XY-154(X+Y)+120.
+\end{aligned}
+$$
+
+It meets 18 grid points, each with multiplicity one, and has dual charge $35/8$. The cubic bound forces $Q$ to be absolutely irreducible, since any proper factorization would have total charge at most four. The coefficients of $Q(9+X,9+Y)$ are nonnegative and its constant coefficient is positive, so $Q$ is positive on the physical quadrant $X,Y\ge9$. The original weights charge $Q$ only $3.420376$. Using $Q$ with lines and conics gives a cover of cost $3106433/3000000=1.035477\ldots$. Together with the weight bounds on the curves used, this gives a uniform bound of $1.035477\ldots\deg H$ at this profile. The target for a degree-only obstruction is $\deg H$.
+
+#### The genus inequality bounds the remaining factor degrees
+
+For any irreducible curve of degree $d$ over an algebraic closure, its multiplicities $m_P$ across the grid satisfy $\sum_P m_P(m_P-1)\le(d-1)(d-2)$. There are 36 grid points, so
+
+$$
+\sum_P(m_P-\tfrac12)^2\le d^2-3d+11,\qquad
+\sum_P w_Pm_P\le \tfrac12\sum_P w_P+\|w\|_2\sqrt{d^2-3d+11}.
+$$
+
+For each of the six original weight vectors, $\|w\|_2<1$. To certify the bound $\sum_P w_Pm_P\le d$ for every $d\ge D$, check $2D\ge\sum_P w_P$ and check that $(2d-\sum_P w_P)^2-4\|w\|_2^2(d^2-3d+11)$ is nonnegative and has nonnegative forward difference at $D$. Its leading coefficient is positive, so both inequalities persist. The respective cutoffs are $104,110,118,123,130,123$. Combined with the factor bounds through degree three, this leaves degrees $4$ through $103$ at the hard profile and at most $4$ through $129$ across the six profiles. The genus inequality is classical. [Perrin, Chapter VI, Exercise 2(b)](https://www.math.ens.psl.eu/~obenoist/refs/Perrin.pdf#page=121)
+
+**Replay.** From the root, run `python verification/octic-b23/check-bezout-cover.py` with python-flint. It verifies both rational covers on the 36-point grid, the degree-three dual bound, the quartic and the six genus cutoffs. The conic support inventory is the one established by the exhaustive B29 calculation.
+
+#### The improved cover bounds every quartic at the hard corner
+
+Write $b=3106433/3000000$ for the improved cover cost and $a_Q=144164/3000000$ for its quartic coefficient. For an irreducible quartic $H\ne Q$, define $M_Q=\sum_{P\in Q}\operatorname{mult}_P(H)$ over the 18 grid points on $Q$. Every used curve contributes a nonnegative Bézout deficit, so
+
+$$
+a_Q(16-M_Q)\le 4b-\sum_Pw_P\operatorname{mult}_P(H).
+$$
+
+A violation of the original weight bound makes the right side strictly less than $4(b-1)$. Since $4(b-1)<3a_Q$, it forces $M_Q\ge14$. The known quartic $Q$ already satisfies the original weight bound.
+
+If $H$ is simple at every grid point it meets on $Q$, choose 14 such points. Of the 3,060 choices, 2,844 have evaluation rank 14 on the 15 quartic monomials, and the sole curve through them is $Q$. The other 216 choices have rank 13. A violating $H$ also passes through a point outside the support of $Q$, since the original weights of all 18 points total $3.420376$. Each of the 18 possible additional points imposes an independent equation because $Q$ is nonzero there. The resulting 2,055 distinct curves have full grid weight at most four, counting their actual multiplicities. Equality occurs for the union of the rows $X+Y=3,5,6,7$.
+
+If $H$ has a multiple point on $Q$, truncate its orders on $Q$ to sum to 14 while retaining order at least two at one point. The genus bound allows up to three doubles or one triple. The possible multiplicity types after truncation are $(2,1^{12})$, $(2^2,1^{10})$, $(3,1^{11})$, and $(2^3,1^8)$. After discarding profiles with total multiplicity above four on a line, their counts are 47,628, 251,658, 3,294 and 519,450. Each interpolation kernel has dimension zero or one. Exact evaluation of the resulting curves, including all multiplicities outside $Q$, gives maximum weights $3.587684$, $3.552742$, no curve, and $2.928246$, respectively.
+
+Reducible quartics inherit the sum of the lower-degree bounds. Hence the original point-weight inequality holds for every quartic at the hard profile, where the untested irreducible factor degrees are now $5$ through $103$. [Replay](../verification/octic-b23/check-quartic-intersections.py)
+
+**Replay.** After the B31 checker, run `python verification/octic-b23/check-quartic-intersections.py` with python-flint. The search uses only the stored rational cover, the 18 simple points of $Q$ and exact interpolation.
+
 ### Exact one-coordinate targets at 72226
 
 At the residual corner $(.4503,.4003,.6233,.0196)$, the row gains at rows $2,1,0$ are $.4503,.0236,.0196$. With the other gains fixed, the exact critical values for the full set of 90,933 archived columns are $16682/34375$ on row two, $8969/146000$ on row one and $46041/940000$ on row zero. A positive gap exists precisely when the varied gain exceeds its critical value. The positive witnesses use only columns in the earlier 43,862-column pool. Thus, to eliminate this box with a single disjunction and the present column pool, each prime in the disjunction must have a target at least as large as the corresponding entry below.
